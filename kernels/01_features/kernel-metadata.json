@@ -1,0 +1,13 @@
+{
+  "id": "kralik/animalclef-zcu-features",
+  "title": "animalclef-zcu-features",
+  "code_file": "features.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": ["kralik/animalclef-zcu-weights"],
+  "competition_sources": ["animal-clef-26-zcu-fav"],
+  "kernel_sources": []
+}

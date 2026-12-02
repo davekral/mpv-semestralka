@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLM Playground</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1d2330; --muted: #6b7385; --border: #dfe3ea;
+    --accent: #2f6fde; --accent-text: #ffffff; --sel: #ffb020; --code: #f1f3f7; --err: #c62828; --ok: #2e7d32;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171d; --panel: #1c2028; --text: #e6e9ef; --muted: #9aa3b5; --border: #2d333f;
+      --accent: #5b8ff0; --accent-text: #0d1117; --sel: #ffb020; --code: #232833; --err: #ef6b6b; --ok: #6cc070;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel);
+           display: flex; gap: 12px; align-items: baseline; }
+  header h1 { font-size: 17px; margin: 0; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; min-width: 0; }
+  h2 { font-size: 14px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  select, input, textarea, button { font: inherit; color: var(--text); background: var(--bg);
+           border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+  textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; resize: vertical; }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; padding: 7px 16px; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px;
+          max-height: calc(100vh - 230px); overflow-y: auto; }
+  .tile { position: relative; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer;
+          background: #000; aspect-ratio: 1; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tile .cap { position: absolute; left: 0; right: 0; bottom: 0; font-size: 10.5px; padding: 2px 4px;
+               background: rgba(0,0,0,.65); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile.selected { border-color: var(--sel); }
+  .tile .badge { position: absolute; top: 3px; left: 3px; background: var(--sel); color: #000; font-weight: 700;
+                 border-radius: 4px; padding: 0 6px; font-size: 12px; }
+  .chosen { display: flex; gap: 8px; flex-wrap: wrap; min-height: 40px; }
+  .chip { width: 130px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--bg); }
+  .chip img { width: 100%; height: 110px; object-fit: contain; background: #000; display: block; cursor: zoom-in; }
+  .chip .meta { padding: 3px 5px; font-size: 11px; }
+  .chip .meta b { color: var(--sel); }
+  .chip .ctl { display: flex; justify-content: space-between; padding: 0 5px 4px; }
+  .chip .ctl button { padding: 0 6px; font-size: 12px; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  pre { background: var(--code); border-radius: 6px; padding: 10px; white-space: pre-wrap; word-break: break-word;
+        margin: 6px 0 0; font-size: 12.5px; max-height: 420px; overflow: auto; }
+  .err { color: var(--err); }
+  .ok { color: var(--ok); }
+  label.inline { display: inline-flex; gap: 6px; align-items: center; }
+  .history-item { border-top: 1px solid var(--border); padding: 6px 0; cursor: pointer; font-size: 12.5px; }
+  .history-item:hover { color: var(--accent); }
+  #spots-sec, #cp-sec, #ev-sec { grid-column: 1 / -1; }
+  .ev-table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+  .ev-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ev-table th, .ev-table td { padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .ev-table th { position: sticky; top: 0; background: var(--panel); cursor: default; }
+  .ev-table tbody tr { cursor: pointer; }
+  .ev-table tbody tr:hover { background: var(--code); }
+  .ev-table tr.active { outline: 2px solid var(--sel); outline-offset: -2px; }
+  .ev-table img { height: 38px; width: 52px; object-fit: contain; background: #000; border-radius: 3px; vertical-align: middle; }
+  .stat { display: inline-block; margin-right: 18px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin-top: 8px; }
+  .gallery .card { background: #0d0f14; border-radius: 6px; padding: 4px; text-align: center; font-size: 11.5px; color: #ddd; }
+  .gallery .card svg { width: 100%; aspect-ratio: 1; display: block; }
+  .gallery .card b { font-size: 13px; }
+  .stat b { font-size: 18px; }
+  .canon { background: #0d0f14; border-radius: 6px; margin-top: 8px; }
+  .canon svg { width: 100%; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; margin: 6px 0; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; margin-right: 5px; vertical-align: -2px; }
+  .warn { color: var(--sel); }
+  .sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 16px; margin-bottom: 8px; }
+  .sliders label { display: grid; grid-template-columns: 1fr auto; font-size: 12.5px; }
+  .sliders input[type=range] { grid-column: 1 / -1; width: 100%; padding: 0; }
+  .sliders .val { font-family: ui-monospace, Consolas, monospace; color: var(--accent); }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .views.single { grid-template-columns: 1fr; }
+  /* fixed-size boxes: every photo (tiny turtle crop or 3000 px salamander) is fitted into the same box,
+     the SVG overlay uses the same box + viewBox in image pixels (meet), so it stays aligned */
+  .view { position: relative; background: #000; border-radius: 6px; overflow: hidden; height: min(62vh, 620px); }
+  .views.single .view { height: min(78vh, 820px); }
+  .view img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .view svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .view svg text { paint-order: stroke; stroke: #000; font-weight: 700; }
+  .view .lbl { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.6); color: #fff;
+               font-size: 12px; padding: 1px 8px; border-radius: 4px; }
+  dialog { border: none; border-radius: 10px; padding: 0; background: #000; max-width: 95vw; }
+  dialog img { max-width: 95vw; max-height: 90vh; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>VLM Playground</h1>
+  <span>AnimalCLEF – testování VLM promptů (školní Ollama + Claude)</span>
+</header>
+<main>
+  <section>
+    <h2>Dataset</h2>
+    <div class="row">
+      <select id="f-dataset"></select>
+      <select id="f-split"></select>
+      <select id="f-identity"><option value="">všechny identity</option></select>
+      <select id="f-orientation"><option value="">všechny orientace</option></select>
+      <label class="inline"><input type="checkbox" id="f-shuffle"> náhodně</label>
+    </div>
+    <div class="row">
+      <button id="prev">◀</button><span id="pageinfo" class="muted"></span><button id="next">▶</button>
+      <span class="muted">Klik = vybrat / zrušit (pořadí výběru = A, B, C…)</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>Vybrané obrázky</h2>
+    <div class="chosen" id="chosen"><span class="muted">Zatím nic – klikni na obrázky vlevo.</span></div>
+    <div class="row" style="margin-top:6px"><button id="clear">Zrušit výběr</button></div>
+
+    <h2 style="margin-top:14px">Dotaz</h2>
+    <div class="row">
+      <label class="inline">Model <select id="model"><option>načítám…</option></select></label>
+      <label class="inline">Vzor <select id="preset"></select></label>
+      <label class="inline">Teplota <input id="temp" type="number" min="0" max="2" step="0.1" value="0" style="width:64px"></label>
+    </div>
+    <div id="model-err" class="err muted"></div>
+    <textarea id="prompt" rows="9"></textarea>
+    <div class="muted"><code>{species}</code> se nahradí druhem prvního vybraného obrázku.</div>
+    <div class="row" style="margin-top:8px">
+      <label class="inline"><input type="checkbox" id="use-schema" checked> Výstup v JSON (schéma)</label>
+    </div>
+    <textarea id="schema" rows="8"></textarea>
+    <div id="schema-err" class="err muted"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="run">Spustit</button>
+      <span id="status" class="muted"></span>
+    </div>
+
+    <h2 style="margin-top:14px">Odpověď</h2>
+    <div id="answer" class="muted">—</div>
+
+    <h2 style="margin-top:14px">Historie</h2>
+    <div id="history" class="muted">—</div>
+  </section>
+
+  <section id="spots-sec">
+    <h2>Detekce vzoru: <span id="sp-method">vyber obrázek</span></h2>
+    <div class="row">
+      <label class="inline">Obrázek <select id="sp-img"><option value="">— vyber obrázek vlevo —</option></select></label>
+      <label class="inline"><input type="checkbox" id="sp-show" checked> kroužky</label>
+      <label class="inline"><input type="checkbox" id="sp-side" checked> vedle sebe s originálem</label>
+      <label class="inline"><input type="checkbox" id="sp-shapes"> tvary skvrn (obrysy)</label>
+      <label class="inline" id="sp-align-l" style="display:none"><input type="checkbox" id="sp-align" checked> zarovnat tělo hlavou nahoru</label>
+      <label class="inline">Barva podle <select id="sp-colour">
+        <option value="contrast">kontrastu</option><option value="elongation">protáhlosti</option>
+        <option value="area">plochy</option><option value="orientation">natočení</option>
+        <option value="type">typu (plná / rozeta / přetečená)</option><option value="none">— jednobarevně</option>
+      </select></label>
+      <button id="sp-reset">Výchozí parametry</button>
+      <span id="sp-status" class="muted"></span>
+    </div>
+    <div class="sliders" id="sp-sliders"></div>
+    <div class="muted" style="margin-bottom:6px">Klávesa <b>H</b> (podržet) = schovat kroužky · najetí na skvrnu ukáže její údaje ·
+      barvy: červená = málo, zelená = hodně (kontrastu / protáhlosti / plochy); u typu zelená = plná, fialová = rozeta,
+      oranžová přerušovaně = přetečená do okolí (oříznuto).</div>
+    <div id="sp-stats" class="muted" style="margin-bottom:6px"></div>
+    <div class="views" id="sp-views">
+      <div class="view" id="sp-orig"><img alt=""><span class="lbl">originál</span></div>
+      <div class="view" id="sp-over"><img alt=""><svg></svg><span class="lbl" id="sp-count">detekce</span></div>
+    </div>
+  </section>
+
+  <section id="ev-sec">
+    <h2>Vyhodnocení na dvojicích (trénovací data se známou identitou)</h2>
+    <div class="row">
+      <label class="inline">Druh <select id="ev-ds">
+        <option value="LynxID2025">Rys (LynxID2025)</option>
+        <option value="SalamanderID2025">Mlok (SalamanderID2025)</option>
+        <option value="SeaTurtleID2022">Želva (SeaTurtleID2022)</option>
+      </select></label>
+      <label class="inline">Počet dvojic <input id="ev-n" type="number" min="2" max="1000" step="2" value="40" style="width:80px"></label>
+      <label class="inline">Seed <input id="ev-seed" type="number" min="0" value="0" style="width:70px"></label>
+      <button class="primary" id="ev-run">Spustit vyhodnocení</button>
+      <button id="ev-stop" disabled>Zastavit</button>
+      <span id="ev-status" class="muted"></span>
+    </div>
+    <progress id="ev-prog" value="0" max="1" style="width:100%; display:none"></progress>
+    <div class="muted">Polovina dvojic je stejný jedinec, polovina různí jedinci, vždy se stejnou orientací.
+      Použije se <b>aktuální nastavení</b> posuvníků detekce (pro vybraný druh) a porovnání (režim podle druhu) včetně
+      přepínačů tvaru / transformace. Dvojice „stejný jedinec“ = skóre ≥ práh. Kliknutím na řádek se dvojice otevře v porovnání níže.</div>
+    <div id="ev-summary" style="margin:8px 0"></div>
+    <div class="row" id="ev-controls" style="display:none">
+      <label class="inline" style="flex:1; min-width:260px">Práh: skóre ≥ <b id="ev-thr-v">0</b> → stejný jedinec
+        <input type="range" id="ev-thr" min="0" max="10" step="1" value="0" style="flex:1"></label>
+      <label class="inline"><input type="checkbox" id="ev-auto" checked> nejlepší práh automaticky</label>
+      <label class="inline">Zobrazit <select id="ev-filter">
+        <option value="all">všechny</option><option value="wrong">jen chyby</option>
+        <option value="pos">jen stejný jedinec</option><option value="neg">jen různí</option>
+      </select></label>
+    </div>
+    <div class="ev-table-wrap"><table class="ev-table" id="ev-table"></table></div>
+  </section>
+
+  <section id="cp-sec">
+    <h2>Porovnání A vs B: <span id="cp-method">vyber 2 obrázky</span></h2>
+    <div class="row">
+      <label class="inline">A <select id="cp-a"></select></label>
+      <label class="inline">B <select id="cp-b"></select></label>
+      <span id="cp-canon-opts" class="row" style="margin:0">
+        <label class="inline"><input type="checkbox" id="cp-skel" checked> kostra</label>
+        <label class="inline"><input type="checkbox" id="cp-grid" checked> mřížka trupu</label>
+      </span>
+      <span id="cp-inv-opts" class="row" style="margin:0; display:none">
+        <label class="inline">Metoda <select id="cp-method-sel">
+          <option value="top3">3 největší skvrny (tvar + rozmístění)</option>
+          <option value="shape">tvar skvrn (otáčení kolem středu)</option>
+          <option value="triangles">trojúhelníky (poloha skvrn)</option></select></label>
+        <span id="cp-tri-opts" class="row" style="margin:0">
+          <label class="inline">Transformace <select id="cp-model"><option value="similarity">podobnost</option>
+            <option value="affine">afinní</option></select></label>
+          <label class="inline"><input type="checkbox" id="cp-mirror"> povolit zrcadlení</label>
+        </span>
+        <label class="inline" id="cp-consistent-l"><input type="checkbox" id="cp-consistent" checked> společné otočení / velikost</label>
+        <label class="inline" id="cp-geom-l"><input type="checkbox" id="cp-geom" checked> kontrola rozmístění středů</label>
+        <label class="inline"><input type="checkbox" id="cp-align" checked> mloky zarovnat hlavou nahoru</label>
+      </span>
+      <label class="inline"><input type="checkbox" id="cp-spots" checked> skvrny</label>
+      <label class="inline"><input type="checkbox" id="cp-lines" checked> čáry shod</label>
+      <label class="inline"><input type="checkbox" id="cp-shapes"> tvary skvrn</label>
+      <label class="inline"><input type="checkbox" id="cp-useshape"> využít tvar při párování</label>
+      <button id="cp-run">Porovnat</button>
+      <span id="cp-status" class="muted"></span>
+    </div>
+    <div class="sliders" id="cp-sliders"></div>
+    <div class="muted" id="cp-help"></div>
+    <div id="cp-result" style="margin:6px 0"></div>
+    <div class="legend" id="cp-legend"></div>
+    <div class="views">
+      <div class="view" id="cp-va"><img alt=""><svg></svg><span class="lbl" id="cp-la">A</span></div>
+      <div class="view" id="cp-vb"><img alt=""><svg></svg><span class="lbl" id="cp-lb">B</span></div>
+    </div>
+    <div id="cp-gallery" class="gallery"></div>
+    <div class="canon"><svg id="cp-canon"></svg></div>
+  </section>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+const PRESETS = {
+  "Stejný jedinec? (2 obrázky)": {
+    prompt: `You are an expert in photo identification of individual animals ({species}).
+Do the images A and B show the SAME individual animal?
+Compare the individually unique markings (spot pattern, scales / scutes). Ignore pose, background,
+lighting, camera and image quality. Animals of the same species look alike, so only a matching
+unique pattern means the same individual.
+Answer with a short reason and p_same = probability (0-1) that A and B are the same individual.`,
+    schema: {type: "object", properties: {
+      reason: {type: "string"}, same_individual: {type: "boolean"},
+      p_same: {type: "number", minimum: 0, maximum: 1}},
+      required: ["reason", "same_individual", "p_same"], additionalProperties: false}
+  },
+  "Popis znaků (1 obrázek)": {
+    prompt: `You are an expert in photo identification of individual animals ({species}).
+Describe the individually unique markings visible in the image that could be used to recognise
+this individual again (pattern, positions of distinctive spots / scales, scars).
+Also state which side / part of the body is visible and how good the image quality is.`,
+    schema: {type: "object", properties: {
+      species: {type: "string"}, visible_part: {type: "string"},
+      quality: {type: "string", enum: ["good", "medium", "poor"]},
+      markings: {type: "array", items: {type: "string"}}},
+      required: ["species", "visible_part", "quality", "markings"], additionalProperties: false}
+  },
+  "Shlukování (více obrázků)": {
+    prompt: `You are an expert in photo identification of individual animals ({species}).
+Group the images (A, B, C, …) by individual animal: images of the same individual go into the same group.
+The number of individuals is unknown; an image may be alone in its group.
+Compare the individually unique markings; ignore pose, background, lighting and image quality.
+Return groups as lists of image letters (every letter exactly once) and a short reason.`,
+    schema: {type: "object", properties: {
+      reason: {type: "string"},
+      groups: {type: "array", items: {type: "array", items: {type: "string"}}}},
+      required: ["reason", "groups"], additionalProperties: false}
+  },
+  "Volný dotaz (bez JSON)": {
+    prompt: "What animal is in the image? Describe it in two sentences.",
+    schema: null
+  }
+};
+
+const $ = id => document.getElementById(id);
+let datasets = {}, page = 0, total = 0, selected = [], rowsById = {}, history = [];
+const PAGE = 60;
+
+function opt(sel, values, labels) {
+  sel.innerHTML = values.map((v, i) => `<option value="${v}">${labels ? labels[i] : v}</option>`).join("");
+}
+
+async function init() {
+  datasets = await (await fetch("/api/datasets")).json();
+  opt($("f-dataset"), Object.keys(datasets));
+  onDataset();
+  opt($("preset"), Object.keys(PRESETS));
+  applyPreset();
+  loadModels();
+}
+
+function onDataset() {
+  const d = datasets[$("f-dataset").value];
+  opt($("f-split"), ["", ...d.splits], ["vše", ...d.splits]);
+  opt($("f-identity"), ["", ...d.identities], ["všechny identity", ...d.identities]);
+  opt($("f-orientation"), ["", ...d.orientations], ["všechny orientace", ...d.orientations]);
+  page = 0; loadImages();
+}
+
+async function loadImages() {
+  const p = new URLSearchParams({dataset: $("f-dataset").value, split: $("f-split").value,
+    identity: $("f-identity").value, orientation: $("f-orientation").value, page, size: PAGE});
+  if ($("f-shuffle").checked) p.set("shuffle", $("f-shuffle").dataset.seed || "1");
+  const r = await (await fetch("/api/images?" + p)).json();
+  total = r.total;
+  $("pageinfo").textContent = `${page * PAGE + 1}–${Math.min((page + 1) * PAGE, total)} z ${total}`;
+  r.rows.forEach(x => rowsById[x.image_id] = x);
+  $("grid").innerHTML = r.rows.map(x => `
+    <div class="tile" data-id="${x.image_id}" title="#${x.image_id} ${x.identity || "(test – bez identity)"} ${x.orientation}">
+      <img loading="lazy" src="/img/${x.image_id}?s=220" alt="">
+      <div class="cap">${x.identity ? x.identity.replace(x.dataset + "_", "") : "test"} · ${x.orientation || "?"}</div>
+    </div>`).join("");
+  markSelected();
+}
+
+function letter(k) { return String.fromCharCode(65 + k); }
+
+function markSelected() {
+  document.querySelectorAll(".tile").forEach(t => {
+    const k = selected.indexOf(+t.dataset.id);
+    t.classList.toggle("selected", k >= 0);
+    t.querySelector(".badge")?.remove();
+    if (k >= 0) t.insertAdjacentHTML("beforeend", `<div class="badge">${letter(k)}</div>`);
+  });
+  $("chosen").innerHTML = selected.length ? selected.map((id, k) => {
+    const x = rowsById[id];
+    return `<div class="chip">
+      <img src="/img/${id}?s=260" data-id="${id}" alt="">
+      <div class="meta"><b>${letter(k)}</b> #${id}<br>${x.identity || "test"} · ${x.orientation || "?"}</div>
+      <div class="ctl"><button data-mv="${k}" data-d="-1">◀</button><button data-rm="${k}">✕</button><button data-mv="${k}" data-d="1">▶</button></div>
+    </div>`;
+  }).join("") : `<span class="muted">Zatím nic – klikni na obrázky vlevo.</span>`;
+}
+
+$("grid").addEventListener("click", e => {
+  const t = e.target.closest(".tile"); if (!t) return;
+  const id = +t.dataset.id, k = selected.indexOf(id);
+  k >= 0 ? selected.splice(k, 1) : selected.push(id);
+  markSelected();
+});
+$("chosen").addEventListener("click", e => {
+  const b = e.target;
+  if (b.dataset.rm !== undefined) selected.splice(+b.dataset.rm, 1);
+  else if (b.dataset.mv !== undefined) {
+    const k = +b.dataset.mv, j = k + +b.dataset.d;
+    if (j >= 0 && j < selected.length) [selected[k], selected[j]] = [selected[j], selected[k]];
+  } else if (b.tagName === "IMG") {
+    $("zoom").querySelector("img").src = `/img/${b.dataset.id}?s=1400`;
+    $("zoom").showModal(); return;
+  } else return;
+  markSelected();
+});
+$("zoom").addEventListener("click", () => $("zoom").close());
+$("clear").onclick = () => { selected = []; markSelected(); };
+$("f-dataset").onchange = onDataset;
+["f-split", "f-identity", "f-orientation"].forEach(i => $(i).onchange = () => { page = 0; loadImages(); });
+$("f-shuffle").onchange = () => { $("f-shuffle").dataset.seed = Math.floor(Math.random() * 1e6); page = 0; loadImages(); };
+$("prev").onclick = () => { if (page > 0) { page--; loadImages(); } };
+$("next").onclick = () => { if ((page + 1) * PAGE < total) { page++; loadImages(); } };
+
+function applyPreset() {
+  const p = PRESETS[$("preset").value];
+  $("prompt").value = p.prompt;
+  $("use-schema").checked = !!p.schema;
+  $("schema").value = p.schema ? JSON.stringify(p.schema, null, 2) : "";
+  $("schema").disabled = !p.schema;
+}
+$("preset").onchange = applyPreset;
+$("use-schema").onchange = () => {
+  $("schema").disabled = !$("use-schema").checked;
+  if ($("use-schema").checked && !$("schema").value.trim())
+    $("schema").value = JSON.stringify(PRESETS["Stejný jedinec? (2 obrázky)"].schema, null, 2);
+};
+
+async function loadModels() {
+  const r = await (await fetch("/api/models")).json();
+  opt($("model"), r.models);
+  if (r.models.includes("gemma4:26b")) $("model").value = "gemma4:26b";
+  $("model-err").textContent = r.error || "";
+}
+
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); }
+
+function truthLine(ids) {
+  const xs = ids.map(id => rowsById[id]);
+  if (xs.length < 2 || xs.some(x => !x.identity)) return "";
+  const same = new Set(xs.map(x => x.identity)).size === 1;
+  return `<div class="muted">Skutečnost: ${xs.map((x, k) => `${letter(k)}=${x.identity}`).join(", ")}
+    ${xs.length === 2 ? (same ? " → <b class='ok'>stejný jedinec</b>" : " → <b class='err'>různí jedinci</b>") : ""}</div>`;
+}
+
+function renderResult(h) {
+  if (h.error) return `<div class="err">Chyba (${h.seconds ?? "?"} s): <pre>${esc(h.error)}</pre></div>`;
+  const info = [`${h.model}`, `${h.seconds} s`];
+  if (h.cost_usd_equiv != null) info.push(`≈ ${h.cost_usd_equiv.toFixed(3)} $ (API ekvivalent)`);
+  if (h.eval_tokens != null) info.push(`${h.prompt_tokens} → ${h.eval_tokens} tokenů`);
+  let body = h.parsed ? `<pre>${esc(JSON.stringify(h.parsed, null, 2))}</pre>` : `<pre>${esc(h.raw)}</pre>`;
+  if (h.schema && !h.parsed) body = `<div class="err">Odpověď není validní JSON:</div>` + body;
+  return `<div class="muted">${info.join(" · ")}</div>${truthLine(h.image_ids)}${body}`;
+}
+
+$("run").onclick = async () => {
+  let schema = null;
+  $("schema-err").textContent = "";
+  if ($("use-schema").checked) {
+    try { schema = JSON.parse($("schema").value); }
+    catch (e) { $("schema-err").textContent = "Neplatné JSON schéma: " + e.message; return; }
+  }
+  const species = selected.length ? rowsById[selected[0]].species : "animal";
+  const req = {model: $("model").value, image_ids: [...selected], schema,
+               prompt: $("prompt").value.replaceAll("{species}", species), temperature: +$("temp").value};
+  $("run").disabled = true;
+  const t0 = Date.now();
+  const tick = setInterval(() => $("status").textContent = `běží… ${Math.round((Date.now() - t0) / 1000)} s`, 500);
+  let res;
+  try { res = await (await fetch("/api/run", {method: "POST", headers: {"Content-Type": "application/json"},
+                                              body: JSON.stringify(req)})).json(); }
+  catch (e) { res = {error: String(e)}; }
+  clearInterval(tick); $("run").disabled = false; $("status").textContent = "";
+  const h = {...req, ...res, time: new Date().toLocaleTimeString()};
+  history.unshift(h);
+  $("answer").innerHTML = renderResult(h);
+  $("history").innerHTML = history.map((x, i) =>
+    `<div class="history-item" data-i="${i}">${x.time} · ${x.model} · ${x.image_ids.map(id => "#" + id).join(" ")}
+     · ${x.error ? "chyba" : x.seconds + " s"}</div>`).join("");
+};
+$("history").addEventListener("click", e => {
+  const it = e.target.closest(".history-item"); if (!it) return;
+  const h = history[+it.dataset.i];
+  selected = [...h.image_ids]; markSelected();
+  $("model").value = h.model; $("prompt").value = h.prompt;
+  $("use-schema").checked = !!h.schema; $("schema").disabled = !h.schema;
+  $("schema").value = h.schema ? JSON.stringify(h.schema, null, 2) : "";
+  $("answer").innerHTML = renderResult(h);
+});
+
+// ---------- pattern detection (detector depends on the species) ----------
+const PROFILE = {LynxID2025: "lynx", SalamanderID2025: "salamander", SeaTurtleID2022: "turtle", TexasHornedLizards: "lynx"};
+const METHOD = {
+  lynx: "tmavé skvrny – LoG bloby (tvary na vyžádání)",
+  salamander: "žluté skvrny podle barvy (HSV), jen na černém těle",
+  turtle: "štítky hlavy – watershed mezi světlými švy (Sato ridge filtr)",
+};
+const SP_PROFILES = {  // name, label, min, max, step, default (= detector defaults in spots.py / patterns.py)
+  lynx: [
+    ["min_contrast", "Min. kontrast (střed vs okolí)", 0, 0.5, 0.01, 0.15],
+    ["threshold", "Práh LoG odezvy", 0.01, 0.3, 0.005, 0.08],
+    ["min_sigma", "Min. velikost (sigma, px)", 0.5, 8, 0.5, 2.5],
+    ["max_sigma", "Max. velikost (sigma, px)", 2, 25, 0.5, 10],
+    ["smooth", "Vyhlazení srsti (sigma)", 0, 4, 0.25, 1.0],
+    ["max_side", "Rozlišení detekce (delší strana)", 300, 1600, 50, 800],
+  ],
+  salamander: [
+    ["hue_min", "Odstín od (°, 60 = žlutá)", 0, 90, 1, 25],
+    ["hue_max", "Odstín do (°)", 30, 120, 1, 65],
+    ["min_sat", "Min. sytost barvy", 0, 1, 0.01, 0.5],
+    ["min_val", "Min. jas", 0, 1, 0.01, 0.35],
+    ["min_dark", "Min. podíl černé kolem skvrny", 0, 1, 0.05, 0.35],
+    ["min_area", "Min. plocha skvrny (px při zpracování)", 2, 300, 1, 12],
+    ["close_r", "Morfologie: spojit rozdělené (poloměr, px)", 0, 8, 1, 2],
+    ["split_r", "Morfologie: oddělit slité (poloměr, px; > spojit)", 0, 10, 1, 4],
+    ["max_side", "Rozlišení zpracování (delší strana)", 300, 2400, 50, 1000],
+  ],
+  turtle: [
+    ["ridge", "Percentil švů (nižší = víc švů)", 30, 95, 1, 60],
+    ["min_dist", "Min. vzdálenost středů štítků (podíl strany)", 0.01, 0.1, 0.005, 0.035],
+    ["min_enclosure", "Min. poměr síly švu: hrana / vnitřek", 1, 3, 0.05, 1.4],
+    ["min_edge", "Min. absolutní síla švu (voda < 0.02)", 0, 0.05, 0.001, 0.015],
+    ["min_solidity", "Min. konvexnost štítku", 0.5, 1, 0.01, 0.8],
+    ["min_area_frac", "Min. plocha štítku (podíl obrázku)", 0.0005, 0.02, 0.0005, 0.002],
+    ["max_area_frac", "Max. plocha štítku (podíl obrázku)", 0.01, 0.3, 0.005, 0.08],
+    ["max_side", "Rozlišení zpracování (delší strana)", 300, 1200, 50, 600],
+  ],
+};
+const spVals = {};
+for (const [p, list] of Object.entries(SP_PROFILES)) spVals[p] = Object.fromEntries(list.map(x => [x[0], x[5]]));
+let spProfile = null, spData = null, spTimer = null, spReq = 0;
+const profileOf = id => PROFILE[rowsById[id] && rowsById[id].dataset] || "lynx";
+
+function buildSliders(container, prefix, list, values, onInput) {
+  container.innerHTML = list.map(([k, l, a, b, s]) =>
+    `<label>${l} <span class="val" id="${prefix}v-${k}">${values[k]}</span>
+     <input type="range" id="${prefix}-${k}" min="${a}" max="${b}" step="${s}" value="${values[k]}"></label>`).join("");
+  list.forEach(([k]) => $(`${prefix}-${k}`).oninput = () => {
+    values[k] = $(`${prefix}-${k}`).value; $(`${prefix}v-${k}`).textContent = values[k]; onInput(k);
+  });
+}
+
+function setSpProfile(p) {
+  if (p === spProfile) return;
+  spProfile = p;
+  $("sp-method").textContent = METHOD[p];
+  buildSliders($("sp-sliders"), "sp", SP_PROFILES[p], spVals[p], () => { spSchedule(); cpSchedule(600); });
+  // the region detectors (salamander, turtle) always give shapes
+  $("sp-shapes").disabled = p !== "lynx";
+  if (p !== "lynx") $("sp-shapes").checked = true;
+  $("sp-align-l").style.display = p === "salamander" ? "" : "none";
+}
+const spAligned = () => spProfile === "salamander" && $("sp-align").checked;
+$("sp-reset").onclick = () => {
+  const p = spProfile || "lynx";
+  SP_PROFILES[p].forEach(x => spVals[p][x[0]] = x[5]);
+  spProfile = null; setSpProfile(p); spSchedule(0); cpSchedule(0);
+};
+
+/** image units per screen pixel of an SVG whose viewBox (W x H) is fitted with "meet" */
+function upp(svg, W, H) {
+  const r = svg.getBoundingClientRect();
+  if (!r.width || !r.height) return Math.max(W, H) / 600;
+  return 1 / Math.min(r.width / W, r.height / H);
+}
+
+function spSyncSelect() {
+  const cur = $("sp-img").value;
+  $("sp-img").innerHTML = `<option value="">— vyber obrázek vlevo —</option>` + selected.map((id, k) =>
+    `<option value="${id}">${letter(k)} · #${id} · ${rowsById[id].identity || "test"}</option>`).join("");
+  if (selected.includes(+cur)) $("sp-img").value = cur;
+  else if (selected.length) $("sp-img").value = selected[0];
+  if ($("sp-img").value !== cur) spLoad();
+}
+const _markSelected = markSelected;
+markSelected = function () { _markSelected(); spSyncSelect(); };
+
+function spLoad() {
+  const id = $("sp-img").value;
+  spData = null; drawSpots();
+  if (!id) { document.querySelectorAll("#sp-views img").forEach(i => i.removeAttribute("src")); return; }
+  setSpProfile(profileOf(id));
+  document.querySelectorAll("#sp-views img").forEach(i => i.src = `/img/${id}?s=1400${spAligned() ? "&align=1" : ""}`);
+  spSchedule(0);
+}
+$("sp-img").onchange = spLoad;
+
+function spSchedule(delay = 250) { clearTimeout(spTimer); spTimer = setTimeout(spRun, delay); }
+
+async function spRun() {
+  const id = $("sp-img").value; if (!id) return;
+  const p = new URLSearchParams(Object.entries(spVals[spProfile]));
+  if ($("sp-shapes").checked) p.set("shapes", "1");
+  if (spAligned()) p.set("align", "1");
+  const my = ++spReq;
+  $("sp-status").textContent = "počítám…";
+  const r = await (await fetch(`/api/spots/${id}?${p}`)).json();
+  if (my !== spReq) return;  // a newer request is on its way
+  spData = r;
+  $("sp-status").textContent = `${r.spots.length} prvků · ${r.seconds} s · ${r.width}×${r.height} px`;
+  drawSpots();
+}
+
+const ramp = t => `hsl(${Math.round(Math.min(1, Math.max(0, t)) * 120)}, 95%, 55%)`;  // red -> green
+
+function strengthNorm(c, profile) {  // detector strength -> 0..1 for colouring
+  if (profile === "lynx") return (c - spVals.lynx.min_contrast) / 0.3;
+  if (profile === "turtle") return (c - spVals.turtle.min_enclosure) / 1.5;
+  return (c - 0.3) / 0.6;  // salamander: saturation x value
+}
+
+function spotColour(c, sh) {
+  const mode = $("sp-colour").value;
+  if (mode === "contrast") return ramp(strengthNorm(c, spProfile));
+  if (mode === "none" || !sh) return "#ff3030";
+  if (mode === "elongation") return ramp((sh.elongation - 1) / 2.5);
+  if (mode === "area") return ramp(Math.log(sh.area / 20) / Math.log(60));
+  if (mode === "orientation") return `hsl(${Math.round((sh.orientation + 90) * 2)}, 95%, 60%)`;
+  return sh.leak ? "#ff9800" : sh.rosette ? "#d050ff" : "#3dff7a";
+}
+
+function median(a) { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : NaN; }
+
+function drawSpots() {
+  const svg = document.querySelector("#sp-over svg");
+  if (!spData) { svg.innerHTML = ""; $("sp-count").textContent = "detekce"; $("sp-stats").textContent = ""; return; }
+  const {width: W, height: H} = spData, shapes = spData.shapes;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const u = upp(svg, W, H), sw = 1.6 * u;  // constant on screen, whatever the photo resolution
+  svg.style.display = $("sp-show").checked ? "" : "none";
+  svg.innerHTML = spData.spots.map(([x, y, r, c], i) => {
+    const sh = shapes ? shapes[i] : null, col = spotColour(c, sh);
+    if (sh) {
+      const tip = `síla ${c} · plocha ${sh.area} px² · protáhlost ${sh.elongation} · natočení ${sh.orientation}° · ` +
+                  `konvexnost ${sh.solidity}${sh.rosette ? " · ROZETA" : ""}${sh.leak ? " · přetečená (oříznuto)" : ""}`;
+      return `<polygon points="${sh.contour.map(p => p.join(",")).join(" ")}" fill="${col}" fill-opacity=".18"
+        stroke="${col}" stroke-width="${sw}" ${sh.leak ? `stroke-dasharray="${4 * u} ${3 * u}"` : ""}><title>${tip}</title></polygon>`;
+    }
+    return `<circle cx="${x}" cy="${y}" r="${Math.max(r, 3 * u)}" fill="none" stroke="${col}" stroke-width="${sw}">
+      <title>síla ${c} · r ${r} px${shapes ? " · tvar se nepodařilo vysegmentovat" : ""}</title></circle>`;
+  }).join("");
+  svg.innerHTML += bodyAxisSvg(spData.body, u);
+  $("sp-count").textContent = `detekce: ${spData.spots.length}${spData.aligned ? " · zarovnáno" : ""}`;
+  if (shapes) {
+    const ok = shapes.filter(Boolean);
+    $("sp-stats").textContent = `Tvary: ${ok.length}/${shapes.length} · medián plochy ${median(ok.map(s => s.area))} px² · ` +
+      `medián protáhlosti ${median(ok.map(s => s.elongation))} · protáhlých (>2) ${ok.filter(s => s.elongation > 2).length} · ` +
+      `rozet ${ok.filter(s => s.rosette).length} · přetečených ${ok.filter(s => s.leak).length}`;
+  } else $("sp-stats").textContent = "";
+}
+$("sp-show").onchange = drawSpots;
+$("sp-colour").onchange = () => {
+  if ($("sp-colour").value !== "contrast" && $("sp-colour").value !== "none" && !$("sp-shapes").checked) {
+    $("sp-shapes").checked = true; spSchedule(0);  // colouring by shape needs the shapes
+  } else drawSpots();
+};
+$("sp-shapes").onchange = () => spSchedule(0);
+$("sp-align").onchange = spLoad;
+
+function bodyAxisSvg(body, u) {  // salamander: body axis head -> tail and the head marker
+  if (!body) return "";
+  const [hx, hy] = body.head, [tx, ty] = body.tail;
+  return `<line x1="${hx}" y1="${hy}" x2="${tx}" y2="${ty}" stroke="#00e5ff" stroke-width="${2 * u}"
+      stroke-dasharray="${8 * u} ${5 * u}" stroke-opacity=".8"/>
+    <circle cx="${hx}" cy="${hy}" r="${7 * u}" fill="#00e5ff" stroke="#000" stroke-width="${u}">
+      <title>hlava (osa z ${body.source === "body" ? "masky těla" : "rozložení skvrn"}, jistota směru ${body.confidence})</title></circle>
+    <text x="${hx + 10 * u}" y="${hy + 4 * u}" fill="#00e5ff" font-size="${13 * u}" stroke-width="${3 * u}">hlava</text>`;
+}
+$("sp-side").onchange = () => {
+  $("sp-orig").style.display = $("sp-side").checked ? "" : "none";
+  $("sp-views").classList.toggle("single", !$("sp-side").checked);
+  drawSpots();
+};
+document.addEventListener("keydown", e => {
+  if ((e.key === "h" || e.key === "H") && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))
+    document.querySelectorAll(".view svg").forEach(s => s.style.visibility = "hidden");
+});
+document.addEventListener("keyup", e => {
+  if (e.key === "h" || e.key === "H") document.querySelectorAll(".view svg").forEach(s => s.style.visibility = "");
+});
+
+// ---------- A vs B comparison: canonical torso (lynx) or invariant triangle matching (others) ----------
+const CP_PROFILES = {
+  canonical: [  // canon_match.score / canonical.Torso defaults
+    ["radius", "Hledací okruh pro páry (u/v jednotky)", 0.02, 0.4, 0.01, 0.12],
+    ["thr", "Tolerance RANSAC (u/v jednotky)", 0.005, 0.1, 0.005, 0.03],
+    ["n_spots", "Max. skvrn (nejkontrastnějších)", 10, 200, 5, 80],
+    ["min_score", "Min. jistota keypointu", 0.05, 0.9, 0.05, 0.3],
+    ["area_tol", "Tvar: max. poměr ploch (×)", 1.1, 5, 0.1, 2.0],
+    ["elong_tol", "Tvar: max. poměr protáhlosti (×)", 1.05, 3, 0.05, 1.6],
+    ["orient_tol", "Tvar: max. rozdíl natočení (°)", 5, 90, 5, 35],
+  ],
+  invariant: [  // spot_match.match defaults
+    ["n_spots", "Max. prvků (nejsilnějších)", 5, 200, 5, 60],
+    ["eps", "Tolerance tvaru trojúhelníků", 0.003, 0.06, 0.001, 0.015],
+    ["thr", "Tolerance RANSAC (podíl velikosti vzoru)", 0.005, 0.15, 0.005, 0.03],
+    ["area_tol", "Tvar: max. poměr relativních ploch (×)", 1.1, 5, 0.1, 2.0],
+    ["elong_tol", "Tvar: max. poměr protáhlosti (×)", 1.05, 3, 0.05, 1.6],
+  ],
+};
+CP_PROFILES.top3 = [  // shape_match.top_k defaults
+  ["n_top", "Počet největších skvrn", 2, 6, 1, 3],
+  ["angle_tol", "Tolerance společného otočení (°)", 5, 90, 5, 30],
+  ["geom_tol", "Tolerance rozmístění středů (podíl velikosti)", 0.02, 0.5, 0.01, 0.15],
+  ["step", "Krok otáčení skvrny (°)", 2, 30, 1, 10],
+  ["min_area_px", "Min. plocha skvrny (px², menší se ignorují)", 0, 2000, 10, 0],
+];
+CP_PROFILES.shape = [  // shape_match.match defaults
+  ["iou_thr", "Min. shoda tvaru IoU (po natočení)", 0.5, 0.98, 0.01, 0.9],
+  ["angle_tol", "Tolerance společného otočení (°)", 5, 90, 5, 25],
+  ["scale_tol", "Tolerance poměru velikostí (×)", 1.1, 4, 0.1, 1.6],
+  ["step", "Krok otáčení skvrny (°)", 2, 30, 1, 10],
+  ["min_area_px", "Min. plocha skvrny (px², menší se ignorují)", 0, 2000, 10, 0],
+];
+const CP_TEXT = {
+  top3: {
+    method: "3 největší skvrny – tvar, společné otočení a rozmístění jejich středů",
+    help: `Na každé fotce se vezmou jen N největších skvrn (u mloků typicky příušní žlázy a velké skvrny na hřbetě).
+      Zkusí se všechna jejich přiřazení A ↔ B; každá dvojice se porovná tvarem (otáčení kolem středu, IoU).
+      Skóre (0–1) = průměrné IoU × penalizace za rozdílné úhly otočení × penalizace, když trojúhelník středů
+      nesedí po posunu / otočení / změně měřítka nebo když jeho otočení nesouhlasí s otočením skvrn.
+      Před tím pomáhá morfologie v detekci (spojit rozdělené / oddělit slité skvrny).`,
+    legend: `<span><i style="border-color:#fff; border-style:dashed"></i>N největších skvrn</span>
+      <span>barevné s číslem = přiřazená dvojice</span><span>galerie: <b style="color:#ff5a5a">A otočená</b> × <b style="color:#5aa0ff">B</b></span>`,
+  },
+  canonical: {
+    method: "kanonické souřadnice trupu (keypointy → narovnání → skvrny)",
+    help: `Rys: podle keypointů (ramena, kyčle) a siluety se trup narovná do souřadnic u (rameno→kyčel) × v (hřbet→břicho),
+      skvrny se párují podle polohy na těle. „Využít tvar“ pustí do párování jen skvrny s podobnou plochou (vůči trupu),
+      protáhlostí a natočením vůči ose těla. Parametry detekce = posuvníky v sekci „Detekce vzoru“.`,
+    legend: `<span><i style="border-color:#ff5a5a"></i>skvrny A na trupu</span><span><i style="border-color:#5aa0ff"></i>skvrny B na trupu</span>
+      <span><i style="border-color:#3dff7a"></i>spárované (číslo = dvojice)</span><span><i style="border-color:#777"></i>mimo trup</span>
+      <span style="color:#00e5ff">— kostra</span><span style="color:#ffd400">— mřížka u × v</span>`,
+  },
+  shape: {
+    method: "skvrnu po skvrně podle tvaru – otáčení kolem středu a překryv (IoU)",
+    help: `Každá skvrna z A se vycentruje, normalizuje na stejnou plochu a otáčí po krocích kolem svého středu; s každou
+      skvrnou z B se spočítá překryv (IoU) v nejlepším natočení. Spárují se skvrny s IoU ≥ práh. „Společné otočení /
+      velikost“: páry musí souhlasit na jednom úhlu otočení a poměru velikostí (otáčí se celá fotka, ne každá skvrna zvlášť),
+      náhodné tvarové shody tím vypadnou. Dole je pro každou dvojici překryv tvarů (A otočená červeně, B modře).`,
+    legend: `<span><i style="border-color:#ff5a5a"></i>skvrny A</span><span><i style="border-color:#5aa0ff"></i>skvrny B</span>
+      <span>barevné s číslem = spárovaná dvojice</span><span>galerie: <b style="color:#ff5a5a">A otočená</b> × <b style="color:#5aa0ff">B</b></span>`,
+  },
+  invariant: {
+    method: "párování trojúhelníků + RANSAC (bez narovnání, nezávislé na posunu / otočení / měřítku)",
+    help: `Mlok / želva (a ostatní): z blízkých prvků vzoru se tvoří trojúhelníky, podobné trojúhelníky na A a B hlasují
+      pro dvojice prvků, RANSAC najde jednu transformaci (podobnost nebo afinní – hlava želvy je tuhá). „Využít tvar“
+      započítá hlas jen pro prvky s podobnou plochou (vůči mediánu prvků na fotce) a protáhlostí.
+      Parametry detekce = posuvníky v sekci „Detekce vzoru“ (podle druhu obrázku A).`,
+    legend: `<span><i style="border-color:#ff5a5a"></i>prvky A</span><span><i style="border-color:#5aa0ff"></i>prvky B</span>
+      <span>barevné s číslem = spárovaná dvojice (stejné číslo na A i B)</span>`,
+  },
+};
+const cpVals = {};
+for (const [m, list] of Object.entries(CP_PROFILES)) cpVals[m] = Object.fromEntries(list.map(x => [x[0], x[5]]));
+let cpMode = null, cpData = null, cpTimer = null, cpReq = 0;
+
+function setCpMode(mode) {
+  if (mode === cpMode) return;
+  cpMode = mode;
+  buildSliders($("cp-sliders"), "cp", CP_PROFILES[mode], cpVals[mode], () => cpSchedule());
+  $("cp-method").textContent = CP_TEXT[mode].method;
+  $("cp-help").innerHTML = CP_TEXT[mode].help;
+  $("cp-legend").innerHTML = CP_TEXT[mode].legend;
+  $("cp-canon-opts").style.display = mode === "canonical" ? "" : "none";
+  $("cp-inv-opts").style.display = mode !== "canonical" ? "" : "none";
+  $("cp-tri-opts").style.display = mode === "invariant" ? "" : "none";
+  $("cp-consistent-l").style.display = mode === "shape" || mode === "top3" ? "" : "none";
+  $("cp-geom-l").style.display = mode === "top3" ? "" : "none";
+  $("cp-canon").parentElement.style.display = mode === "canonical" ? "" : "none";
+}
+
+function cpSyncSelect() {
+  for (const [sel, def] of [["cp-a", 0], ["cp-b", 1]]) {
+    const cur = $(sel).value;
+    $(sel).innerHTML = selected.map((id, k) =>
+      `<option value="${id}">${letter(k)} · #${id} · ${rowsById[id].identity || "test"} · ${rowsById[id].orientation || "?"}</option>`).join("");
+    if (selected.includes(+cur)) $(sel).value = cur;
+    else if (selected[def] !== undefined) $(sel).value = selected[def];
+  }
+  cpSchedule(300);
+}
+const _markSelected2 = markSelected;
+markSelected = function () { _markSelected2(); cpSyncSelect(); };
+$("cp-a").onchange = $("cp-b").onchange = () => cpSchedule(0);
+$("cp-run").onclick = () => cpSchedule(0);
+["cp-skel", "cp-grid", "cp-spots", "cp-lines"].forEach(i => $(i).onchange = cpDraw);
+["cp-model", "cp-mirror", "cp-align", "cp-method-sel", "cp-consistent", "cp-geom"].forEach(i => $(i).onchange = () => cpSchedule(0));
+$("cp-shapes").onchange = () => { if (!$("cp-shapes").checked) $("cp-useshape").checked = false; cpSchedule(0); };
+$("cp-useshape").onchange = () => { if ($("cp-useshape").checked) $("cp-shapes").checked = true; cpSchedule(0); };
+
+function cpSchedule(delay = 250) { clearTimeout(cpTimer); cpTimer = setTimeout(cpRun, delay); }
+
+async function cpRun() {
+  const a = $("cp-a").value, b = $("cp-b").value;
+  if (!a || !b || a === b) {
+    cpData = null; cpDraw();
+    $("cp-status").textContent = "Vyber vlevo aspoň 2 různé obrázky (A a B).";
+    return;
+  }
+  const lynx = id => rowsById[id].dataset === "LynxID2025";
+  setCpMode(lynx(a) && lynx(b) ? "canonical" : methodMode());
+  const p = new URLSearchParams([["a", a], ["b", b], ...Object.entries(spVals[profileOf(a)]),
+                                 ...Object.entries(cpVals[cpMode])]);
+  if ($("cp-shapes").checked) p.set("shapes", "1");
+  if ($("cp-useshape").checked) p.set("use_shape", "1");
+  if (cpMode !== "canonical") {
+    p.set("method", cpMode === "invariant" ? "triangles" : cpMode);
+    p.set("geom", $("cp-geom").checked ? "1" : "0");
+    p.set("model", $("cp-model").value);
+    if ($("cp-mirror").checked) p.set("mirror", "1");
+    if ($("cp-align").checked) p.set("align", "1");
+    p.set("consistent", $("cp-consistent").checked ? "1" : "0");
+  }
+  const my = ++cpReq;
+  $("cp-status").textContent = cpMode === "canonical"
+    ? `počítám (keypointy, skvrny${$("cp-shapes").checked ? ", tvary" : ""}, párování)…` : "počítám (prvky vzoru, párování)…";
+  let r;
+  try {
+    const resp = await fetch("/api/canon_pair?" + p);
+    r = await resp.json();
+    if (!resp.ok) throw new Error(JSON.stringify(r));
+  } catch (e) { if (my === cpReq) $("cp-status").textContent = "Chyba: " + e; return; }
+  if (my !== cpReq) return;
+  for (const [v, side] of [["cp-va", r.A], ["cp-vb", r.B]]) {
+    const img = $(v).querySelector("img"), src = `/img/${side.image_id}?s=1400${side.aligned ? "&align=1" : ""}`;
+    if (!img.src.endsWith(src)) img.src = src;
+  }
+  cpData = r;
+  $("cp-status").textContent = `${r.seconds} s`;
+  cpDraw();
+}
+
+function shapeTip(sh) {
+  if (!sh) return "";
+  return ` · plocha ${sh.area} px²${sh.area_rel !== undefined ? ` (${(sh.area_rel * 1000).toFixed(2)} ‰ trupu)` : ""}` +
+    ` · protáhlost ${sh.elongation}${sh.orient_body !== undefined ? ` · natočení vůči tělu ${sh.orient_body}°` : ""}` +
+    `${sh.leak ? " · přetečená (tvar se nepoužije)" : ""}`;
+}
+
+const pairColour = n => `hsl(${(n * 137.5) % 360}, 95%, 60%)`;  // well separated hues for numbered pairs
+
+function cpSideSvg(side, colour, matched, u, top) {
+  // matched: Map spot index -> pair number; all sizes in screen pixels * u
+  const minScore = +(cpVals.canonical.min_score);
+  let s = "";
+  if (cpMode === "canonical" && $("cp-grid").checked)
+    s += side.grid.map(line => `<polyline fill="none" stroke="#ffd400" stroke-opacity=".8" stroke-width="${1.5 * u}"
+          points="${line.map(p => p.join(",")).join(" ")}"/>`).join("");
+  let labels = "";
+  if ($("cp-spots").checked)
+    s += side.spots.map(([x, y, r, c, uu, vv, sh], k) => {
+      const on = cpMode !== "canonical" || uu !== null, m = matched.has(k);
+      const col = m ? pairColour(matched.get(k)) : on ? colour : "#777";
+      const width = (m ? 3 : on ? 1.5 : 1) * u, op = on || m ? 1 : .6;
+      const title = `<title>#${k} síla ${c}${uu !== null ? ` · u=${uu} v=${vv}` : cpMode === "canonical" ? " · mimo trup" : ""}${shapeTip(sh)}</title>`;
+      if (m) labels += `<text x="${x}" y="${y - Math.max(r, 4 * u) - 3 * u}" fill="${col}" font-size="${13 * u}"
+        stroke-width="${3 * u}" text-anchor="middle">${matched.get(k)}</text>`;
+      const isTop = top && top.has(k);
+      if (isTop && sh && !m) labels += `<polygon points="${sh.contour.map(p => p.join(",")).join(" ")}" fill="none"
+        stroke="#fff" stroke-width="${2.5 * u}" stroke-dasharray="${6 * u} ${4 * u}"/>`;
+      if (sh) return `<polygon points="${sh.contour.map(p => p.join(",")).join(" ")}" fill="${col}" fill-opacity="${m ? .35 : .1}"
+        stroke="${col}" stroke-width="${width}" stroke-opacity="${op}" ${sh.leak ? `stroke-dasharray="${4 * u} ${3 * u}"` : ""}>${title}</polygon>`;
+      return `<circle cx="${x}" cy="${y}" r="${Math.max(r, 3 * u)}" fill="none" stroke="${col}"
+        stroke-width="${width}" stroke-opacity="${op}">${title}</circle>`;
+    }).join("");
+  if (cpMode === "canonical" && $("cp-skel").checked) {
+    const kp = side.keypoints;
+    s += side.skeleton.filter(([a, b]) => kp[a][2] >= minScore && kp[b][2] >= minScore).map(([a, b]) =>
+      `<line x1="${kp[a][0]}" y1="${kp[a][1]}" x2="${kp[b][0]}" y2="${kp[b][1]}" stroke="#00e5ff" stroke-width="${2.5 * u}"/>`).join("");
+    s += kp.map(([x, y, sc], i) => `<circle cx="${x}" cy="${y}" r="${4.5 * u}" fill="${sc >= minScore ? "#00e5ff" : "#555"}"
+        stroke="#000" stroke-width="${u}"><title>${side.names[i]} (${sc})</title></circle>`).join("");
+  }
+  return s + bodyAxisSvg(side.body, u) + labels;
+}
+
+function cpGallery() {
+  const info = cpData && cpData.match_info;
+  if (!info || !info.length) { $("cp-gallery").innerHTML = ""; return; }
+  const pts = poly => poly.map(p => p.join(",")).join(" ");
+  $("cp-gallery").innerHTML = info.map((m, n) => `<div class="card">
+      <svg viewBox="-1.6 -1.6 3.2 3.2">
+        <polygon points="${pts(m.poly_b)}" fill="#5aa0ff" fill-opacity=".45" stroke="#5aa0ff" stroke-width="0.04"/>
+        <polygon points="${pts(m.poly_a)}" fill="#ff5a5a" fill-opacity=".45" stroke="#ff5a5a" stroke-width="0.04"/>
+        <circle cx="0" cy="0" r="0.05" fill="#fff"/>
+      </svg>
+      <b style="color:${pairColour(n + 1)}">${n + 1}</b> · IoU ${m.iou}<br>
+      <span class="muted">otočení ${m.angle}° · velikost ×${m.ratio}</span></div>`).join("");
+}
+
+function cpDraw() {
+  const views = [["cp-va", "cp-la", "A"], ["cp-vb", "cp-lb", "B"]];
+  if (!cpData) {
+    views.forEach(([v, l, n]) => { $(v).querySelector("svg").innerHTML = ""; $(l).textContent = n; });
+    $("cp-canon").innerHTML = ""; $("cp-result").innerHTML = ""; $("cp-gallery").innerHTML = ""; return;
+  }
+  const {A, B, matches} = cpData;
+  const mA = new Map(matches.map((m, n) => [m[0], n + 1])), mB = new Map(matches.map((m, n) => [m[1], n + 1]));
+  const tops = cpData.top ? cpData.top.map(t => new Set(t)) : [null, null];
+  [[A, "#ff5a5a", mA, views[0], tops[0]], [B, "#5aa0ff", mB, views[1], tops[1]]].forEach(([side, col, mi, [v, l, n], top]) => {
+    const svg = $(v).querySelector("svg");
+    svg.setAttribute("viewBox", `0 0 ${side.width} ${side.height}`);
+    svg.innerHTML = cpSideSvg(side, col, mi, upp(svg, side.width, side.height), top);
+    $(l).textContent = `${n} · #${side.image_id} · ${side.orientation || "?"} · ${side.width}×${side.height}${side.aligned ? " · zarovnáno" : ""}` +
+                       `${side.torso_ok ? "" : " · TRUP NEZAROVNÁN"}`;
+  });
+
+  const known = A.identity && B.identity, same = A.identity === B.identity;
+  const what = cpMode === "canonical" ? "skvrn na trupu" : "prvků vzoru";
+  cpGallery();
+  let html = `<b style="font-size:16px">Skóre: ${fmtScore(cpData.score)}</b> spárovaných${$("cp-useshape").checked ? " (s filtrem tvaru)" : ""}
+    <span class="muted">(${what}: A ${cpData.n_torso[0]}, B ${cpData.n_torso[1]})</span>`;
+  if (known) html += ` · skutečnost: ${same ? "<b class='ok'>stejný jedinec</b>" : "<b class='err'>různí jedinci</b>"}
+    <span class="muted">(${A.identity} / ${B.identity})</span>`;
+  if (A.orientation && B.orientation && A.orientation !== B.orientation)
+    html += `<div class="warn">⚠ Různá orientace (${A.orientation} vs ${B.orientation}) – jiná strana těla má jiný vzor, porovnání nedává smysl.</div>`;
+  if (!A.torso_ok || !B.torso_ok)
+    html += `<div class="warn">⚠ U ${!A.torso_ok ? "A" : ""}${!A.torso_ok && !B.torso_ok ? " i " : ""}${!B.torso_ok ? "B" : ""} se nepodařilo zarovnat trup (chybí ramena/kyčle/tlapy nad prahem jistoty nebo malé zvíře).</div>`;
+  if (cpData.breakdown) {
+    const b = cpData.breakdown;
+    html += `<div class="muted">průměrné IoU tvarů ${b.mean_iou ?? "–"} · rozptyl úhlů otočení ${b.spread ?? "–"}° (faktor ${b.f_angle ?? "–"})
+      · residuum rozmístění středů ${b.resid ?? "–"}${b.geom_angle !== null ? `, otočení podle středů ${b.geom_angle}°` : ""} (faktor ${b.f_geom ?? "–"})</div>`;
+  }
+  if (cpData.n_usable)
+    html += `<div class="muted">skvrn s použitelným tvarem: A ${cpData.n_usable[0]}, B ${cpData.n_usable[1]}</div>`;
+  if (cpData.n_torso[0] < 4 || cpData.n_torso[1] < 4)
+    html += `<div class="warn">⚠ Méně než 4 prvky vzoru na některé fotce – párování nemá z čeho stavět.</div>`;
+  $("cp-result").innerHTML = html;
+  if (cpMode !== "canonical") { $("cp-canon").innerHTML = ""; return; }
+
+  // canonical plot: u in [-0.2, 1.2], v in [-0.08, 1.1]
+  const svg = $("cp-canon"), U0 = -0.2, U1 = 1.2, V0 = -0.08, V1 = 1.1;
+  svg.setAttribute("viewBox", `${U0} ${V0} ${U1 - U0} ${V1 - V0}`);
+  const k = upp(svg, U1 - U0, V1 - V0);
+  let s = `<rect x="-0.15" y="0" width="1.3" height="1.05" fill="none" stroke="#444" stroke-width="${k}"/>`;
+  for (let u = 0; u <= 1.001; u += 0.25)
+    s += `<line x1="${u}" y1="0" x2="${u}" y2="1.05" stroke="#ffd400" stroke-opacity=".25" stroke-width="${k}"/>`;
+  for (let v = 0; v <= 1.001; v += 0.25)
+    s += `<line x1="-0.15" y1="${v}" x2="1.15" y2="${v}" stroke="#ffd400" stroke-opacity=".25" stroke-width="${k}"/>`;
+  s += `<text x="-0.005" y="-0.02" fill="#aaa" font-size="${12 * k}" text-anchor="middle">rameno</text>
+        <text x="1" y="-0.02" fill="#aaa" font-size="${12 * k}" text-anchor="middle">kyčel</text>
+        <text x="-0.19" y="0.03" fill="#aaa" font-size="${11 * k}">hřbet</text>
+        <text x="-0.19" y="1.04" fill="#aaa" font-size="${11 * k}">břicho</text>`;
+  if ($("cp-lines").checked)
+    s += matches.map(([i, j], n) => {
+      const a = A.spots[i], b = B.spots[j];
+      return `<line x1="${a[4]}" y1="${a[5]}" x2="${b[4]}" y2="${b[5]}" stroke="${pairColour(n + 1)}" stroke-width="${1.5 * k}"/>`;
+    }).join("");
+  const dots = (side, col, mi) => side.spots.map(([x, y, r, c, u, v, sh], i) => {
+    if (u === null) return "";
+    const m = mi.has(i), stroke = m ? pairColour(mi.get(i)) : col, w = (m ? 2.2 : 1.2) * k;
+    const title = `<title>#${i} u=${u} v=${v} kontrast ${c}${shapeTip(sh)}</title>`;
+    if (sh && sh.area_rel !== undefined && !sh.leak) {
+      // ellipse with the spot's relative area, elongation and direction relative to the body axis
+      const b = Math.sqrt(sh.area_rel / (Math.PI * sh.elongation)), a = b * sh.elongation;
+      return `<ellipse cx="${u}" cy="${v}" rx="${Math.max(a, 2 * k)}" ry="${Math.max(b, 1.5 * k)}"
+        transform="rotate(${sh.orient_body} ${u} ${v})" fill="${stroke}" fill-opacity=".15" stroke="${stroke}" stroke-width="${w}">${title}</ellipse>`;
+    }
+    return `<circle cx="${u}" cy="${v}" r="${(3 + 4 * Math.min(1, c)) * k}" fill="none"
+      stroke="${stroke}" stroke-width="${w}" ${sh && sh.leak ? `stroke-dasharray="${3 * k} ${2 * k}"` : ""}>${title}</circle>`;
+  }).join("");
+  s += dots(A, "#ff5a5a", mA) + dots(B, "#5aa0ff", mB);
+  svg.innerHTML = s;
+}
+
+// ---------- evaluation on labelled pairs ----------
+let evJob = null, evRes = [], evPoll = null, evActive = null;
+
+function methodMode() {  // comparison mode for non-lynx pairs, from the method select
+  const v = $("cp-method-sel").value;
+  return v === "triangles" ? "invariant" : v;
+}
+
+function evMode(ds) {
+  return ds === "LynxID2025" ? "canonical" : methodMode();
+}
+
+function evParams(ds) {
+  const mode = evMode(ds);
+  const p = {...spVals[PROFILE[ds]], ...cpVals[mode]};
+  if ($("cp-shapes").checked) p.shapes = "1";
+  if ($("cp-useshape").checked) p.use_shape = "1";
+  if (mode !== "canonical") {
+    p.method = mode === "invariant" ? "triangles" : mode;
+    p.geom = $("cp-geom").checked ? "1" : "0";
+    p.model = $("cp-model").value;
+    if ($("cp-mirror").checked) p.mirror = "1";
+    p.consistent = $("cp-consistent").checked ? "1" : "0";
+  }
+  return p;
+}
+
+$("ev-run").onclick = async () => {
+  const ds = $("ev-ds").value;
+  const body = {dataset: ds, n: +$("ev-n").value, seed: +$("ev-seed").value, params: evParams(ds)};
+  const r = await (await fetch("/api/eval", {method: "POST", headers: {"Content-Type": "application/json"},
+                                             body: JSON.stringify(body)})).json();
+  evJob = {id: r.id, total: r.total, dataset: ds, params: body.params, status: "running", mode: evMode(ds)};
+  evRes = []; evActive = null;
+  $("ev-prog").style.display = ""; $("ev-prog").max = r.total; $("ev-prog").value = 0;
+  $("ev-stop").disabled = false;
+  clearInterval(evPoll); evPoll = setInterval(evFetch, 1000); evFetch();
+};
+$("ev-stop").onclick = () => evJob && fetch(`/api/eval/${evJob.id}/cancel`, {method: "POST"});
+
+async function evFetch() {
+  if (!evJob) return;
+  const job = evJob;
+  const r = await (await fetch(`/api/eval/${job.id}?since=${evRes.length}`)).json();
+  if (job !== evJob) return;
+  if (r.images) Object.entries(r.images).forEach(([id, row]) => rowsById[id] = row);
+  evRes.push(...r.results);
+  job.status = r.status;
+  $("ev-prog").value = r.done;
+  const running = r.status === "running";
+  $("ev-status").textContent = running ? `počítám ${r.done} / ${r.total} …`
+    : r.status === "cancelled" ? `zastaveno po ${r.done} / ${r.total}` : `hotovo (${r.total} dvojic)`;
+  if (!running) { clearInterval(evPoll); $("ev-stop").disabled = true; $("ev-prog").style.display = "none"; }
+  evRender();
+}
+
+function auc(res) {  // probability that a random same-individual pair scores higher than a random different pair
+  const pos = res.filter(x => x.y === 1).map(x => x.score), neg = res.filter(x => x.y === 0).map(x => x.score);
+  if (!pos.length || !neg.length) return NaN;
+  let s = 0;
+  for (const p of pos) for (const n of neg) s += p > n ? 1 : p === n ? 0.5 : 0;
+  return s / (pos.length * neg.length);
+}
+
+function bestThreshold(res) {  // try every distinct score (works for counts and for 0-1 scores)
+  const cands = [...new Set(res.map(x => x.score))].sort((a, b) => a - b);
+  cands.push(cands[cands.length - 1] + 1e-6);
+  let best = cands[0], bestAcc = -1;
+  for (const t of cands) {
+    const acc = res.filter(x => (x.score >= t) === (x.y === 1)).length;
+    if (acc > bestAcc) { bestAcc = acc; best = t; }
+  }
+  return best;
+}
+const fmtScore = v => Number.isInteger(v) ? String(v) : v.toFixed(3);
+
+function evRender() {
+  if (!evJob || !evRes.length) { $("ev-summary").innerHTML = ""; $("ev-table").innerHTML = ""; $("ev-controls").style.display = "none"; return; }
+  $("ev-controls").style.display = "";
+  const integer = evRes.every(x => Number.isInteger(x.score));
+  const maxScore = Math.max(integer ? 1 : 0.01, ...evRes.map(x => x.score));
+  $("ev-thr").step = integer ? 1 : 0.001;
+  $("ev-thr").max = integer ? maxScore + 1 : maxScore + 0.001;
+  if ($("ev-auto").checked) $("ev-thr").value = bestThreshold(evRes);
+  const t = +$("ev-thr").value;
+  $("ev-thr-v").textContent = fmtScore(t);
+  const pred = x => x.score >= t ? 1 : 0;
+  const tp = evRes.filter(x => x.y === 1 && pred(x) === 1).length, fn = evRes.filter(x => x.y === 1 && pred(x) === 0).length;
+  const tn = evRes.filter(x => x.y === 0 && pred(x) === 0).length, fp = evRes.filter(x => x.y === 0 && pred(x) === 1).length;
+  const correct = tp + tn, n = evRes.length, a = auc(evRes);
+  const mean = y => { const s = evRes.filter(x => x.y === y).map(x => x.score); return s.length ? (s.reduce((p, q) => p + q, 0) / s.length).toFixed(1) : "–"; };
+  const errs = evRes.filter(x => x.error).length;
+  $("ev-summary").innerHTML = `
+    <span class="stat">Správně <b>${correct} / ${n}</b> (${(100 * correct / n).toFixed(1)} %)</span>
+    <span class="stat">stejný jedinec poznán <b>${tp} / ${tp + fn}</b></span>
+    <span class="stat">různí jedinci poznáni <b>${tn} / ${tn + fp}</b></span>
+    <span class="stat">AUC <b>${isNaN(a) ? "–" : a.toFixed(3)}</b> <span class="muted">(0.5 = náhoda, 1 = dokonalé)</span></span>
+    <span class="stat muted">průměrné skóre: stejný ${mean(1)} · různí ${mean(0)}</span>
+    ${errs ? `<span class="stat err">chyba výpočtu u ${errs} dvojic (skóre 0)</span>` : ""}
+    <div class="muted">${EVAL_NAME[evJob.dataset]} · režim ${{canonical: "kanonický trup", invariant: "trojúhelníky + RANSAC", shape: "tvar skvrn (otáčení)",
+    top3: "N největších skvrn"}[evJob.mode]} ·
+      parametry: ${Object.entries(evJob.params).map(([k, v]) => `${k}=${v}`).join(", ")}</div>`;
+  const f = $("ev-filter").value;
+  const rows = evRes.map((x, i) => ({...x, i})).filter(x =>
+    f === "all" || (f === "wrong" && pred(x) !== x.y) || (f === "pos" && x.y === 1) || (f === "neg" && x.y === 0));
+  const name = id => { const r = rowsById[id]; return r ? `${(r.identity || "").replace(r.dataset + "_", "")} · ${r.orientation || "?"}` : ""; };
+  $("ev-table").innerHTML = `<thead><tr><th>#</th><th>A</th><th></th><th>B</th><th></th><th>Skutečnost</th>
+      <th>Skóre</th><th>Prvků A / B</th><th>Predikce</th><th></th></tr></thead><tbody>` +
+    rows.map(x => `<tr data-i="${x.i}" class="${evActive === x.i ? "active" : ""}">
+      <td>${x.i + 1}</td>
+      <td><img loading="lazy" src="/img/${x.a}?s=120" alt=""></td><td>#${x.a}<br><span class="muted">${name(x.a)}</span></td>
+      <td><img loading="lazy" src="/img/${x.b}?s=120" alt=""></td><td>#${x.b}<br><span class="muted">${name(x.b)}</span></td>
+      <td>${x.y ? "stejný jedinec" : "různí"}</td>
+      <td><b>${fmtScore(x.score)}</b></td><td>${x.n[0]} / ${x.n[1]}</td>
+      <td>${pred(x) ? "stejný" : "různí"}</td>
+      <td>${pred(x) === x.y ? "<b class='ok'>✓</b>" : "<b class='err'>✗</b>"}${x.error ? ` <span class="err" title="${esc(x.error)}">!</span>` : ""}</td>
+    </tr>`).join("") + "</tbody>";
+}
+const EVAL_NAME = {LynxID2025: "Rys", SalamanderID2025: "Mlok", SeaTurtleID2022: "Želva"};
+$("ev-thr").oninput = () => { $("ev-auto").checked = false; evRender(); };
+$("ev-auto").onchange = evRender;
+$("ev-filter").onchange = evRender;
+$("ev-table").addEventListener("click", e => {
+  const tr = e.target.closest("tbody tr"); if (!tr) return;
+  evActive = +tr.dataset.i;
+  const x = evRes[evActive];
+  selected = [x.a, x.b];
+  markSelected();
+  $("cp-a").value = x.a; $("cp-b").value = x.b; cpSchedule(0);
+  evRender();
+  $("cp-sec").scrollIntoView({behavior: "smooth", block: "start"});
+});
+
+// overlays are drawn in screen pixels -> redraw when the boxes change size
+const resizeObs = new ResizeObserver(() => { drawSpots(); cpDraw(); });
+document.querySelectorAll(".view, .canon").forEach(el => resizeObs.observe(el));
+setSpProfile("lynx");
+setCpMode("canonical");
+
+init();
+</script>
+</body>
+</html>

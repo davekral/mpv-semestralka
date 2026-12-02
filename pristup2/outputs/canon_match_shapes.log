@@ -1,0 +1,18 @@
+images 0 508 10 s
+images 50 508 108 s
+images 100 508 216 s
+images 150 508 365 s
+images 200 508 490 s
+images 250 508 627 s
+images 300 508 764 s
+images 350 508 919 s
+images 400 508 1047 s
+images 450 508 1175 s
+images 500 508 1282 s
+
+torso alignment failed on 41 / 508 images
+position only          pairs both aligned: 255 (pos 123, neg 132)  AUC=0.498  mean score pos=11.7 neg=11.1   AUC all (failed=0)=0.468
++ shape (default)      pairs both aligned: 255 (pos 123, neg 132)  AUC=0.519  mean score pos=9.2 neg=8.4   AUC all (failed=0)=0.483
++ shape strict         pairs both aligned: 255 (pos 123, neg 132)  AUC=0.504  mean score pos=8.1 neg=7.7   AUC all (failed=0)=0.472
++ shape loose          pairs both aligned: 255 (pos 123, neg 132)  AUC=0.508  mean score pos=10.1 neg=9.4   AUC all (failed=0)=0.475
++ shape, radius 0.2    pairs both aligned: 255 (pos 123, neg 132)  AUC=0.514  mean score pos=8.6 neg=8.0   AUC all (failed=0)=0.479

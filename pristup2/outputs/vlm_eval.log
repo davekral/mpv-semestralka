@@ -1,0 +1,83 @@
+vlm_pairs.jsonl: 0 done, 60 to run
+opus/LynxID2025/0 {'ds': 'LynxID2025', 'a': 2197, 'b': 2521, 'y': 1, 'p_same': 0.65, 'cost': 0.0143538}
+opus/LynxID2025/1 {'ds': 'LynxID2025', 'a': 355, 'b': 151, 'y': 1, 'p_same': 0.55, 'cost': 0.0488256}
+opus/LynxID2025/2 {'ds': 'LynxID2025', 'a': 3319, 'b': 2828, 'y': 1, 'p_same': 0.55, 'cost': 0.0794286}
+opus/LynxID2025/3 {'ds': 'LynxID2025', 'a': 2651, 'b': 2911, 'y': 1, 'p_same': 0.7, 'cost': 0.0416536}
+opus/LynxID2025/4 {'ds': 'LynxID2025', 'a': 2366, 'b': 2201, 'y': 1, 'p_same': 0.55, 'cost': 0.1014862}
+opus/LynxID2025/5 {'ds': 'LynxID2025', 'a': 1422, 'b': 2931, 'y': 1, 'p_same': 0.62, 'cost': 0.0630082}
+opus/LynxID2025/6 {'ds': 'LynxID2025', 'a': 1113, 'b': 3458, 'y': 1, 'p_same': 0.3, 'cost': 0.039917999999999995}
+opus/LynxID2025/7 {'ds': 'LynxID2025', 'a': 2243, 'b': 3105, 'y': 1, 'p_same': 0.62, 'cost': 0.0343438}
+opus/LynxID2025/8 {'ds': 'LynxID2025', 'a': 590, 'b': 358, 'y': 1, 'p_same': 0.5, 'cost': 0.0737448}
+opus/LynxID2025/9 {'ds': 'LynxID2025', 'a': 464, 'b': 1697, 'y': 1, 'p_same': 0.6, 'cost': 0.035430199999999995}
+opus/LynxID2025/10 {'ds': 'LynxID2025', 'a': 1933, 'b': 1745, 'y': 0, 'p_same': 0.08, 'cost': 0.0737786}
+opus/LynxID2025/11 {'ds': 'LynxID2025', 'a': 1640, 'b': 112, 'y': 0, 'p_same': 0.12, 'cost': 0.07917859999999999}
+opus/LynxID2025/12 {'ds': 'LynxID2025', 'a': 21, 'b': 463, 'y': 0, 'p_same': 0.07, 'cost': 0.049345}
+opus/LynxID2025/13 {'ds': 'LynxID2025', 'a': 31, 'b': 2637, 'y': 0, 'p_same': 0.15, 'cost': 0.0355124}
+opus/LynxID2025/14 {'ds': 'LynxID2025', 'a': 2104, 'b': 2571, 'y': 0, 'p_same': 0.12, 'cost': 0.0754376}
+opus/LynxID2025/15 {'ds': 'LynxID2025', 'a': 1041, 'b': 2481, 'y': 0, 'p_same': 0.12, 'cost': 0.0302906}
+opus/LynxID2025/16 {'ds': 'LynxID2025', 'a': 3002, 'b': 1549, 'y': 0, 'p_same': 0.12, 'cost': 0.0407222}
+opus/LynxID2025/17 {'ds': 'LynxID2025', 'a': 1852, 'b': 3884, 'y': 0, 'p_same': 0.1, 'cost': 0.0394912}
+opus/LynxID2025/18 {'ds': 'LynxID2025', 'a': 3163, 'b': 3832, 'y': 0, 'p_same': 0.15, 'cost': 0.055756}
+opus/LynxID2025/19 {'ds': 'LynxID2025', 'a': 1536, 'b': 2699, 'y': 0, 'p_same': 0.12, 'cost': 0.0321762}
+opus/SalamanderID2025/1 {'ds': 'SalamanderID2025', 'a': 3986, 'b': 3985, 'y': 1, 'p_same': 0.88, 'cost': 0.0579722}
+opus/SalamanderID2025/2 {'ds': 'SalamanderID2025', 'a': 4263, 'b': 4265, 'y': 1, 'p_same': 0.95, 'cost': 0.0517564}
+opus/SalamanderID2025/0 {'ds': 'SalamanderID2025', 'a': 5163, 'b': 5162, 'y': 1, 'p_same': 0.35, 'cost': 0.0844174}
+opus/SalamanderID2025/3 {'ds': 'SalamanderID2025', 'a': 4119, 'b': 4120, 'y': 1, 'p_same': 0.75, 'cost': 0.06787599999999999}
+opus/SalamanderID2025/5 {'ds': 'SalamanderID2025', 'a': 4898, 'b': 4893, 'y': 1, 'p_same': 0.72, 'cost': 0.06500500000000001}
+opus/SalamanderID2025/4 {'ds': 'SalamanderID2025', 'a': 5075, 'b': 5076, 'y': 1, 'p_same': 0.55, 'cost': 0.074893}
+opus/SalamanderID2025/6 {'ds': 'SalamanderID2025', 'a': 5012, 'b': 5013, 'y': 1, 'p_same': 0.95, 'cost': 0.0592728}
+opus/SalamanderID2025/7 {'ds': 'SalamanderID2025', 'a': 4882, 'b': 4885, 'y': 1, 'p_same': 0.75, 'cost': 0.0640246}
+opus/SalamanderID2025/8 {'ds': 'SalamanderID2025', 'a': 5160, 'b': 5159, 'y': 1, 'p_same': 0.72, 'cost': 0.0750176}
+opus/SalamanderID2025/9 {'ds': 'SalamanderID2025', 'a': 5175, 'b': 5176, 'y': 1, 'p_same': 0.5, 'cost': 0.0701486}
+opus/SalamanderID2025/11 {'ds': 'SalamanderID2025', 'a': 4570, 'b': 4404, 'y': 0, 'p_same': 0.03, 'cost': 0.0491692}
+opus/SalamanderID2025/10 {'ds': 'SalamanderID2025', 'a': 4014, 'b': 4437, 'y': 0, 'p_same': 0.12, 'cost': 0.0562056}
+opus/SalamanderID2025/13 {'ds': 'SalamanderID2025', 'a': 3910, 'b': 4050, 'y': 0, 'p_same': 0.02, 'cost': 0.0531256}
+opus/SalamanderID2025/12 {'ds': 'SalamanderID2025', 'a': 4462, 'b': 3958, 'y': 0, 'p_same': 0.2, 'cost': 0.08254420000000001}
+opus/SalamanderID2025/14 {'ds': 'SalamanderID2025', 'a': 3914, 'b': 4752, 'y': 0, 'p_same': 0.03, 'cost': 0.054980600000000004}
+opus/SalamanderID2025/15 {'ds': 'SalamanderID2025', 'a': 4632, 'b': 4702, 'y': 0, 'p_same': 0.02, 'cost': 0.0465094}
+opus/SalamanderID2025/16 {'ds': 'SalamanderID2025', 'a': 4260, 'b': 4662, 'y': 0, 'p_same': 0.02, 'cost': 0.053560800000000006}
+opus/SalamanderID2025/17 {'ds': 'SalamanderID2025', 'a': 4963, 'b': 4352, 'y': 0, 'p_same': 0.03, 'cost': 0.054573}
+opus/SalamanderID2025/18 {'ds': 'SalamanderID2025', 'a': 4542, 'b': 5288, 'y': 0, 'p_same': 0.03, 'cost': 0.07181599999999999}
+opus/SalamanderID2025/19 {'ds': 'SalamanderID2025', 'a': 5020, 'b': 5269, 'y': 0, 'p_same': 0.08, 'cost': 0.0567102}
+opus/SeaTurtleID2022/0 {'ds': 'SeaTurtleID2022', 'a': 13290, 'b': 13288, 'y': 1, 'p_same': 0.7, 'cost': 0.0240036}
+opus/SeaTurtleID2022/2 {'ds': 'SeaTurtleID2022', 'a': 7645, 'b': 7643, 'y': 1, 'p_same': 0.6, 'cost': 0.024311799999999998}
+opus/SeaTurtleID2022/1 {'ds': 'SeaTurtleID2022', 'a': 8475, 'b': 8473, 'y': 1, 'p_same': 0.6, 'cost': 0.028643799999999997}
+opus/SeaTurtleID2022/3 {'ds': 'SeaTurtleID2022', 'a': 10794, 'b': 10805, 'y': 1, 'p_same': 0.85, 'cost': 0.0239316}
+opus/SeaTurtleID2022/5 {'ds': 'SeaTurtleID2022', 'a': 8324, 'b': 8327, 'y': 1, 'p_same': 0.85, 'cost': 0.025319799999999996}
+opus/SeaTurtleID2022/6 {'ds': 'SeaTurtleID2022', 'a': 9058, 'b': 9057, 'y': 1, 'p_same': 0.7, 'cost': 0.023003600000000003}
+opus/SeaTurtleID2022/4 {'ds': 'SeaTurtleID2022', 'a': 11764, 'b': 11767, 'y': 1, 'p_same': 0.6, 'cost': 0.025331600000000003}
+opus/SeaTurtleID2022/7 {'ds': 'SeaTurtleID2022', 'a': 12760, 'b': 12759, 'y': 1, 'p_same': 0.9, 'cost': 0.0228152}
+opus/SeaTurtleID2022/9 {'ds': 'SeaTurtleID2022', 'a': 6891, 'b': 6890, 'y': 1, 'p_same': 0.93, 'cost': 0.0248352}
+opus/SeaTurtleID2022/8 {'ds': 'SeaTurtleID2022', 'a': 6939, 'b': 6936, 'y': 1, 'p_same': 0.6, 'cost': 0.023759000000000002}
+opus/SeaTurtleID2022/10 {'ds': 'SeaTurtleID2022', 'a': 9669, 'b': 9373, 'y': 0, 'p_same': 0.07, 'cost': 0.0248118}
+opus/SeaTurtleID2022/11 {'ds': 'SeaTurtleID2022', 'a': 6227, 'b': 5997, 'y': 0, 'p_same': 0.1, 'cost': 0.024115400000000002}
+opus/SeaTurtleID2022/12 {'ds': 'SeaTurtleID2022', 'a': 7064, 'b': 6051, 'y': 0, 'p_same': 0.1, 'cost': 0.0501598}
+opus/SeaTurtleID2022/13 {'ds': 'SeaTurtleID2022', 'a': 11833, 'b': 10189, 'y': 0, 'p_same': 0.08, 'cost': 0.0224594}
+opus/SeaTurtleID2022/15 {'ds': 'SeaTurtleID2022', 'a': 11351, 'b': 12292, 'y': 0, 'p_same': 0.1, 'cost': 0.021951200000000004}
+opus/SeaTurtleID2022/14 {'ds': 'SeaTurtleID2022', 'a': 11629, 'b': 8279, 'y': 0, 'p_same': 0.06, 'cost': 0.029608000000000002}
+opus/SeaTurtleID2022/16 {'ds': 'SeaTurtleID2022', 'a': 9329, 'b': 10140, 'y': 0, 'p_same': 0.06, 'cost': 0.025247600000000002}
+opus/SeaTurtleID2022/17 {'ds': 'SeaTurtleID2022', 'a': 14684, 'b': 13289, 'y': 0, 'p_same': 0.1, 'cost': 0.022515600000000004}
+opus/SeaTurtleID2022/18 {'ds': 'SeaTurtleID2022', 'a': 14541, 'b': 8897, 'y': 0, 'p_same': 0.1, 'cost': 0.0236118}
+opus/SeaTurtleID2022/19 {'ds': 'SeaTurtleID2022', 'a': 11964, 'b': 14293, 'y': 0, 'p_same': 0.1, 'cost': 0.026259400000000002}
+pairs  opus     LynxID2025         n= 20  acc=0.900  auc=1.000
+pairs  opus     SalamanderID2025   n= 20  acc=0.900  auc=1.000
+pairs  opus     SeaTurtleID2022    n= 20  acc=1.000  auc=1.000
+vlm_groups.jsonl: 0 done, 15 to run
+opus/LynxID2025/0 {'ds': 'LynxID2025', 'image_ids': [2911, 2651, 1695, 2229, 416, 2211, 3514], 'true': ['LynxID2025_lynx_47', 'LynxID2025_lynx_47', 'LynxID2025_lynx_81', 'LynxID2025_lynx_60', 'LynxID2025_lynx_29', 'LynxID2025_lynx_60', 'LynxID2025_lynx_81'], 'pred': [0, 0, 1, 2, 2, 3, 1], 'ari': 0.6111111111111112, 'cost': 0.0594242}
+opus/LynxID2025/2 {'ds': 'LynxID2025', 'image_ids': [1384, 2620, 3707, 2924, 1503, 1765, 2799, 3392, 2632], 'true': ['LynxID2025_lynx_43', 'LynxID2025_lynx_37', 'LynxID2025_lynx_56', 'LynxID2025_lynx_56', 'LynxID2025_lynx_74', 'LynxID2025_lynx_43', 'LynxID2025_lynx_74', 'LynxID2025_lynx_37', 'LynxID2025_lynx_74'], 'pred': [3, 0, 2, 1, 4, 5, 2, 0, 1], 'ari': 0.125, 'cost': 0.0745842}
+opus/LynxID2025/1 {'ds': 'LynxID2025', 'image_ids': [493, 1707, 1210, 1649, 3105, 2243], 'true': ['LynxID2025_lynx_73', 'LynxID2025_lynx_49', 'LynxID2025_lynx_75', 'LynxID2025_lynx_49', 'LynxID2025_lynx_02', 'LynxID2025_lynx_02'], 'pred': [2, 0, 0, 3, 1, 1], 'ari': 0.4230769230769231, 'cost': 0.06550420000000001}
+opus/LynxID2025/4 {'ds': 'LynxID2025', 'image_ids': [2500, 2572, 3228, 1534, 2141, 351, 2974, 1662, 663], 'true': ['LynxID2025_lynx_76', 'LynxID2025_lynx_86', 'LynxID2025_lynx_86', 'LynxID2025_lynx_68', 'LynxID2025_lynx_76', 'LynxID2025_lynx_76', 'LynxID2025_lynx_68', 'LynxID2025_lynx_25', 'LynxID2025_lynx_86'], 'pred': [2, 3, 0, 1, 4, 2, 1, 5, 0], 'ari': 0.5471698113207547, 'cost': 0.0406732}
+opus/LynxID2025/3 {'ds': 'LynxID2025', 'image_ids': [2249, 689, 1486, 3454, 2210, 1144, 1181, 2642], 'true': ['LynxID2025_lynx_72', 'LynxID2025_lynx_27', 'LynxID2025_lynx_72', 'LynxID2025_lynx_33', 'LynxID2025_lynx_27', 'LynxID2025_lynx_72', 'LynxID2025_lynx_33', 'LynxID2025_lynx_57'], 'pred': [0, 1, 0, 2, 1, 0, 1, 2], 'ari': 0.5789473684210527, 'cost': 0.0354932}
+opus/SalamanderID2025/0 {'ds': 'SalamanderID2025', 'image_ids': [5157, 5155, 4830, 4828, 4829, 5156, 4052, 4538], 'true': ['SalamanderID2025_535', 'SalamanderID2025_535', 'SalamanderID2025_340', 'SalamanderID2025_340', 'SalamanderID2025_340', 'SalamanderID2025_535', 'SalamanderID2025_41', 'SalamanderID2025_205'], 'pred': [0, 1, 2, 3, 4, 0, 5, 6], 'ari': 0.2391304347826087, 'cost': 0.0429314}
+opus/SalamanderID2025/2 {'ds': 'SalamanderID2025', 'image_ids': [5031, 4201, 4179, 4002, 4204, 5032, 4001, 4203], 'true': ['SalamanderID2025_449', 'SalamanderID2025_88', 'SalamanderID2025_80', 'SalamanderID2025_26', 'SalamanderID2025_88', 'SalamanderID2025_449', 'SalamanderID2025_26', 'SalamanderID2025_88'], 'pred': [3, 0, 4, 1, 2, 2, 1, 0], 'ari': 0.422680412371134, 'cost': 0.0338314}
+opus/SalamanderID2025/1 {'ds': 'SalamanderID2025', 'image_ids': [5169, 4340, 5168, 4269, 4870, 4339], 'true': ['SalamanderID2025_541', 'SalamanderID2025_131', 'SalamanderID2025_541', 'SalamanderID2025_108', 'SalamanderID2025_356', 'SalamanderID2025_131'], 'pred': [0, 1, 0, 2, 3, 4], 'ari': 0.6341463414634146, 'cost': 0.0342114}
+opus/SalamanderID2025/3 {'ds': 'SalamanderID2025', 'image_ids': [4616, 4825, 4618, 5061, 4826, 4614, 4937, 5062], 'true': ['SalamanderID2025_235', 'SalamanderID2025_339', 'SalamanderID2025_235', 'SalamanderID2025_469', 'SalamanderID2025_339', 'SalamanderID2025_235', 'SalamanderID2025_378', 'SalamanderID2025_469'], 'pred': [0, 0, 2, 1, 3, 4, 5, 1], 'ari': 0.20454545454545456, 'cost': 0.033331400000000004}
+opus/SeaTurtleID2022/0 {'ds': 'SeaTurtleID2022', 'image_ids': [13259, 13258, 11771, 8247, 11768, 10862, 10857, 13263, 11772, 10861], 'true': ['SeaTurtleID2022_t415', 'SeaTurtleID2022_t415', 'SeaTurtleID2022_t313', 'SeaTurtleID2022_t135', 'SeaTurtleID2022_t313', 'SeaTurtleID2022_t252', 'SeaTurtleID2022_t252', 'SeaTurtleID2022_t415', 'SeaTurtleID2022_t313', 'SeaTurtleID2022_t252'], 'pred': [2, 4, 5, 2, 0, 1, 1, 6, 0, 3], 'ari': 0.25925925925925924, 'cost': 0.0417416}
+opus/SalamanderID2025/4 {'ds': 'SalamanderID2025', 'image_ids': [4507, 5050, 5113, 5210, 5051, 4506, 5211, 5112], 'true': ['SalamanderID2025_192', 'SalamanderID2025_461', 'SalamanderID2025_504', 'SalamanderID2025_577', 'SalamanderID2025_461', 'SalamanderID2025_192', 'SalamanderID2025_577', 'SalamanderID2025_504'], 'pred': [0, 3, 4, 1, 2, 0, 5, 1], 'ari': 0.2631578947368421, 'cost': 0.0365914}
+opus/SeaTurtleID2022/1 {'ds': 'SeaTurtleID2022', 'image_ids': [13917, 13761, 9150, 9154, 9344, 9345, 9347, 6303, 6301, 6038], 'true': ['SeaTurtleID2022_t201', 'SeaTurtleID2022_t003', 'SeaTurtleID2022_t201', 'SeaTurtleID2022_t201', 'SeaTurtleID2022_t211', 'SeaTurtleID2022_t211', 'SeaTurtleID2022_t211', 'SeaTurtleID2022_t016', 'SeaTurtleID2022_t016', 'SeaTurtleID2022_t003'], 'pred': [0, 1, 0, 4, 2, 2, 2, 3, 3, 1], 'ari': 0.8314606741573034, 'cost': 0.0472216}
+opus/SeaTurtleID2022/2 {'ds': 'SeaTurtleID2022', 'image_ids': [14349, 12228, 11066, 8877, 8859, 11070, 11067, 8858], 'true': ['SeaTurtleID2022_t490', 'SeaTurtleID2022_t331', 'SeaTurtleID2022_t262', 'SeaTurtleID2022_t175', 'SeaTurtleID2022_t175', 'SeaTurtleID2022_t262', 'SeaTurtleID2022_t262', 'SeaTurtleID2022_t175'], 'pred': [2, 3, 1, 0, 4, 1, 5, 0], 'ari': 0.44, 'cost': 0.0461616}
+opus/SeaTurtleID2022/3 {'ds': 'SeaTurtleID2022', 'image_ids': [12185, 8703, 8686, 12191, 6613, 13972, 12194, 13802, 8716, 13797, 11311], 'true': ['SeaTurtleID2022_t329', 'SeaTurtleID2022_t166', 'SeaTurtleID2022_t166', 'SeaTurtleID2022_t329', 'SeaTurtleID2022_t029', 'SeaTurtleID2022_t283', 'SeaTurtleID2022_t329', 'SeaTurtleID2022_t029', 'SeaTurtleID2022_t166', 'SeaTurtleID2022_t029', 'SeaTurtleID2022_t283'], 'pred': [2, 0, 0, 3, 4, 5, 6, 1, 0, 1, 7], 'ari': 0.5217391304347826, 'cost': 0.0424016}
+opus/SeaTurtleID2022/4 {'ds': 'SeaTurtleID2022', 'image_ids': [9375, 6507, 6483, 9409, 7728, 10714, 7736, 9410, 10720, 6521, 7729, 10706], 'true': ['SeaTurtleID2022_t213', 'SeaTurtleID2022_t025', 'SeaTurtleID2022_t025', 'SeaTurtleID2022_t213', 'SeaTurtleID2022_t093', 'SeaTurtleID2022_t246', 'SeaTurtleID2022_t093', 'SeaTurtleID2022_t213', 'SeaTurtleID2022_t246', 'SeaTurtleID2022_t025', 'SeaTurtleID2022_t093', 'SeaTurtleID2022_t246'], 'pred': [0, 1, 1, 0, 4, 5, 6, 0, 1, 2, 7, 3], 'ari': 0.367816091954023, 'cost': 0.0461616}
+groups opus     LynxID2025         n=  5  mean ARI=0.457
+groups opus     SalamanderID2025   n=  5  mean ARI=0.353
+groups opus     SeaTurtleID2022    n=  5  mean ARI=0.484

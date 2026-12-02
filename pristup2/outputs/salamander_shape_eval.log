@@ -1,0 +1,9 @@
+shapes close=0 split=0: 332 images (3 s)
+  triangles                                            AUC=0.582  pos=4.440 neg=1.820
+  all spots by shape, IoU>=0.9 + common rotation       AUC=0.647  pos=2.650 neg=0.750
+  top 2: shape + rotation + triangle of centres        AUC=0.534  pos=0.365 neg=0.307
+  top 3: shape + rotation + triangle of centres        AUC=0.582  pos=0.136 neg=0.033
+  top 4: shape + rotation + triangle of centres        AUC=0.581  pos=0.104 neg=0.029
+  top 3: shape only (no rotation / geometry check)     AUC=0.742  pos=0.711 neg=0.608
+  top 3: shape + rotation (no geometry)                AUC=0.568  pos=0.270 neg=0.176
+  top 3: geom_tol 0.08, angle_tol 20                   AUC=0.586  pos=0.106 neg=0.018

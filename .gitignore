@@ -1,0 +1,14 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Dataset archive and extracted images (exceed GitHub size limits)
+data/data.zip
+data/images/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

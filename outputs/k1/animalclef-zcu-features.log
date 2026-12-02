@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":75.84757717,"data":"/kaggle/input/competitions/animal-clef-26-zcu-fav 15483\n"}
+,{"stream_name":"stderr","time":91.980728623,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":91.982381232,"data":"  File \"/kaggle/src/script.py\", line 62, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":91.982415272,"data":"    m = m.to(dev).half().eval()\n"}
+,{"stream_name":"stderr","time":91.982440895,"data":"        ~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":91.982449087,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1384, in to\n"}
+,{"stream_name":"stderr","time":91.982454898,"data":"    return self._apply(convert)\n"}
+,{"stream_name":"stderr","time":91.982459779,"data":"           ~~~~~~~~~~~^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":91.982464358,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 934, in _apply\n"}
+,{"stream_name":"stderr","time":91.982468781,"data":"    module._apply(fn)\n"}
+,{"stream_name":"stderr","time":91.982474578,"data":"    ~~~~~~~~~~~~~^^^^\n"}
+,{"stream_name":"stderr","time":91.98249416,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 934, in _apply\n"}
+,{"stream_name":"stderr","time":91.982500152,"data":"    module._apply(fn)\n"}
+,{"stream_name":"stderr","time":91.982505078,"data":"    ~~~~~~~~~~~~~^^^^\n"}
+,{"stream_name":"stderr","time":91.98251882,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 965, in _apply\n"}
+,{"stream_name":"stderr","time":91.982525623,"data":"    param_applied = fn(param)\n"}
+,{"stream_name":"stderr","time":91.982590924,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1370, in convert\n"}
+,{"stream_name":"stderr","time":91.982615767,"data":"    return t.to(\n"}
+,{"stream_name":"stderr","time":91.982620651,"data":"           ~~~~^\n"}
+,{"stream_name":"stderr","time":91.982624773,"data":"        device,\n"}
+,{"stream_name":"stderr","time":91.982629506,"data":"        ^^^^^^^\n"}
+,{"stream_name":"stderr","time":91.982634642,"data":"        dtype if t.is_floating_point() or t.is_complex() else None,\n"}
+,{"stream_name":"stderr","time":91.982639555,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":91.982644408,"data":"        non_blocking,\n"}
+,{"stream_name":"stderr","time":91.982649214,"data":"        ^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":91.98265324,"data":"    )\n"}
+,{"stream_name":"stderr","time":91.982658115,"data":"    ^\n"}
+,{"stream_name":"stderr","time":91.982664582,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 471, in _lazy_init\n"}
+,{"stream_name":"stderr","time":91.982669889,"data":"    raise AssertionError(\"Torch not compiled with CUDA enabled\")\n"}
+,{"stream_name":"stderr","time":91.982841622,"data":"AssertionError: Torch not compiled with CUDA enabled\n"}
+,{"stream_name":"stderr","time":97.347922933,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":97.347990838,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":97.822385492,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":97.822460401,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":99.220170705,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":100.822628794,"data":"[NbConvertApp] Writing 290368 bytes to __results__.html\n"}
+]

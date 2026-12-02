@@ -1,0 +1,16 @@
+images 0 508 9 s
+images 50 508 67 s
+images 100 508 127 s
+images 150 508 195 s
+images 200 508 263 s
+images 250 508 354 s
+images 300 508 453 s
+images 350 508 564 s
+images 400 508 660 s
+images 450 508 746 s
+images 500 508 824 s
+
+torso alignment failed on 41 / 508 images
+pairs: 300, both aligned: 255 (pos 123, neg 132)
+AUC (both aligned) = 0.498   mean score pos=11.7 neg=11.1
+AUC (all, failed = 0) = 0.468

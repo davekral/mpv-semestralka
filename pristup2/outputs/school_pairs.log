@@ -1,0 +1,63 @@
+opus/LynxID2025/0 1 0.1
+opus/LynxID2025/1 1 1.0
+opus/LynxID2025/2 1 0.1
+opus/LynxID2025/3 1 1.0
+opus/LynxID2025/4 1 0.1
+opus/LynxID2025/5 1 0.85
+opus/LynxID2025/6 1 0.1
+opus/LynxID2025/7 1 0.1
+opus/LynxID2025/8 1 0.1
+opus/LynxID2025/9 1 0.1
+opus/LynxID2025/10 0 0.1
+opus/LynxID2025/11 0 0.95
+opus/LynxID2025/12 0 0.1
+opus/LynxID2025/13 0 0.1
+opus/LynxID2025/14 0 0.1
+opus/LynxID2025/15 0 0.05
+opus/LynxID2025/16 0 0.99
+opus/LynxID2025/17 0 0.98
+opus/LynxID2025/18 0 1.0
+opus/LynxID2025/19 0 0.1
+opus/SalamanderID2025/1 1 1.0
+opus/SalamanderID2025/2 1 1.0
+opus/SalamanderID2025/0 1 0.2
+opus/SalamanderID2025/3 1 0.99
+opus/SalamanderID2025/5 1 0.98
+opus/SalamanderID2025/4 1 1.0
+opus/SalamanderID2025/6 1 0.5
+opus/SalamanderID2025/7 1 0.95
+opus/SalamanderID2025/8 1 0
+FAIL opus/SalamanderID2025/9 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SalamanderID2025/11 0 0.98
+opus/SalamanderID2025/10 0 0.1
+FAIL opus/SalamanderID2025/13 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SalamanderID2025/12 0 0.85
+FAIL opus/SalamanderID2025/14 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SalamanderID2025/15 0 0.05
+opus/SalamanderID2025/16 0 0.05
+opus/SalamanderID2025/17 0 0.2
+opus/SalamanderID2025/18 0 1.0
+opus/SalamanderID2025/19 0 1.0
+opus/SeaTurtleID2022/0 1 0.5
+FAIL opus/SeaTurtleID2022/2 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SeaTurtleID2022/1 1 0.95
+opus/SeaTurtleID2022/3 1 1.0
+opus/SeaTurtleID2022/5 1 1.0
+FAIL opus/SeaTurtleID2022/6 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL opus/SeaTurtleID2022/4 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SeaTurtleID2022/7 1 1.0
+FAIL opus/SeaTurtleID2022/9 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SeaTurtleID2022/8 1 0.98
+opus/SeaTurtleID2022/10 0 0.1
+opus/SeaTurtleID2022/11 0 0.98
+opus/SeaTurtleID2022/12 0 0.95
+FAIL opus/SeaTurtleID2022/13 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+FAIL opus/SeaTurtleID2022/15 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SeaTurtleID2022/14 0 1.0
+opus/SeaTurtleID2022/16 0 0.98
+FAIL opus/SeaTurtleID2022/17 JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+opus/SeaTurtleID2022/18 0 0.98
+opus/SeaTurtleID2022/19 0 0.98
+LynxID2025         n= 20  gemma4:26b: acc=0.450 auc=0.495   | claude: acc=0.900 auc=1.000
+SalamanderID2025   n= 17  gemma4:26b: acc=0.588 auc=0.625   | claude: acc=0.941 auc=1.000
+SeaTurtleID2022    n= 13  gemma4:26b: acc=0.462 auc=0.619   | claude: acc=1.000 auc=1.000

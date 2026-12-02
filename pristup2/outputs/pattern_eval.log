@@ -1,0 +1,15 @@
+SalamanderID2025 images 0 332 0 s
+SalamanderID2025 images 100 332 33 s
+SalamanderID2025 images 200 332 75 s
+SalamanderID2025 images 300 332 107 s
+
+SalamanderID2025: 200 pairs, elements per image median 17, images with < 4 elements: 2%
+  similarity                 AUC=0.582   mean score pos=4.4 neg=1.8
+  affine                     AUC=0.585   mean score pos=5.2 neg=2.7
+  similarity + shape         AUC=0.582   mean score pos=4.0 neg=1.3
+  affine + shape             AUC=0.572   mean score pos=4.5 neg=2.0
+  similarity + shape strict  AUC=0.581   mean score pos=3.3 neg=0.8
+SeaTurtleID2022 images 0 388 1 s
+SeaTurtleID2022 images 100 388 96 s
+SeaTurtleID2022 images 200 388 182 s
+SeaTurtleID2022 images 300 388 295 s
