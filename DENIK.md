@@ -573,3 +573,7 @@ python -m venv .venv
 - `presentation/`: prezentace, která se otevře přímo z disku (data jsou vložená v HTML), a `slides.pdf`
   (12 snímků 1920×1080, vyrenderováno headless Chromem přes `exp/build_presentation.py`).
 - `README.md`: návod, výsledky, struktura repozitáře. `requirements.txt` má zafixované verze.
+- Plný běh (`run.py --full`) ověřený v čisté kopii z GitHubu za 57 min.
+  - Embeddingy a lokální shody rysů i ještěrek vyšly bitově stejně.
+  - U mloků se u 1 063 z 56 575 dvojic počet inlierů liší o ±1, protože RANSAC má 500 iterací a nemá pevný seed.
+  - Výsledek proti `submission_v3.csv`: ARI 1,000 / 0,989 / 1,000 / 1,000 (rys / mlok / želva / ještěrka).

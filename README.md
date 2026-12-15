@@ -69,8 +69,10 @@ python run.py --full --train                # navíc znovu natrénuje 3 modely (
 6. `src/lizard_local.py`: ještěrky, RootSIFT na břiše, RANSAC pro všechny dvojice
 7. `src/predict.py --params outputs/params_v3.json`: kombinovaná podobnost a shlukování
 
-Po přepočtu na GPU se výsledek může od odevzdaného souboru nepatrně lišit.
-Výpis ARI na konci ukáže, nakolik se shoduje.
+Ověřeno v čisté kopii repozitáře (RTX 5070, 57 min). Embeddingy i lokální shody rysů a ještěrek vyšly bitově stejně.
+Výsledek proti odevzdanému souboru: rys, želva a ještěrka ARI 1.000, mlok 0.989. RANSAC u mloků
+používá 500 náhodných iterací, takže se u ~2 % dvojic počet inlierů liší o ±1. Přesně ty lokální shody,
+ze kterých vzniklo odevzdání, jsou v `outputs/sal_local_pairs.csv` (rychlý režim je používá).
 
 ## Jak to funguje
 
