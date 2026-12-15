@@ -1,0 +1,47 @@
+{
+  "LynxID2025": {
+    "w": 0.0,
+    "flank_penalty": 0.0,
+    "t_known": 0.9,
+    "t_new": 0.225,
+    "local_alpha": 0.6,
+    "local_csv": "lynx_local_pairs.csv",
+    "local_cap": 100.0,
+    "local_col": "inliers",
+    "val_ari": 0.589,
+    "ft": "LynxID2025_full.npz",
+    "ft_w": 0.75,
+    "note": "MiewID fine-tuned on lynx train (ArcFace, finetune.py), mixed 0.75 ft + 0.25 MiewID; held-out splits 0-4: 0.487 -> 0.589"
+  },
+  "SalamanderID2025": {
+    "w": 0.0,
+    "sim": "rot_miew",
+    "date_bonus": 0.0,
+    "local_alpha": 0.8,
+    "local_csv": "sal_local_pairs.csv",
+    "local_cap": 20,
+    "t_known": 0.8,
+    "t_new": 0.7,
+    "val_ari": 0.562,
+    "ft": "SalamanderID2025_B_full.npz",
+    "ft_w": 0.5,
+    "note": "rot-MiewID + 0.5 MiewID fine-tuned on salamander train (rot 180, all ids, 25 ep) + RootSIFT inliers; held-out 0-2: 0.513 -> 0.562"
+  },
+  "SeaTurtleID2022": {
+    "w": 0.25,
+    "date_bonus": 0.2,
+    "t_known": 1.1,
+    "t_new": 0.225,
+    "val_ari": 0.944,
+    "ft": "SeaTurtleID2022_full.npz",
+    "ft_w": 0.5,
+    "note": "MiewID fine-tuned on turtle train mixed 0.5 + size-capped HAC (5 images per test individual); held-out 0-2: 0.875 -> 0.944",
+    "cap": 5
+  },
+  "TexasHornedLizards": {
+    "method": "local_cc",
+    "local_csv": "liz_local_pairs.csv",
+    "min_inliers": 12,
+    "note": "connected components of RootSIFT+RANSAC matches on the belly (lizard_local.py)"
+  }
+}

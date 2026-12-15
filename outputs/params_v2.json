@@ -1,0 +1,40 @@
+{
+  "LynxID2025": {
+    "w": 0.0,
+    "flank_penalty": 0.0,
+    "t_known": 0.9,
+    "t_new": 0.225,
+    "local_alpha": 0.6,
+    "local_csv": "lynx_local_pairs.csv",
+    "local_cap": 100.0,
+    "local_col": "inliers",
+    "val_ari": 0.589,
+    "ft": "LynxID2025_full.npz",
+    "ft_w": 0.75,
+    "note": "MiewID fine-tuned on lynx train (ArcFace, finetune.py), mixed 0.75 ft + 0.25 MiewID; held-out splits 0-4: 0.487 -> 0.589"
+  },
+  "SalamanderID2025": {
+    "w": 0.0,
+    "sim": "rot_miew",
+    "date_bonus": 0.0,
+    "local_alpha": 0.5,
+    "local_csv": "sal_local_pairs.csv",
+    "local_cap": 15,
+    "t_known": 1.0,
+    "t_new": 0.85,
+    "val_ari": 0.5218
+  },
+  "SeaTurtleID2022": {
+    "w": 0.25,
+    "date_bonus": 0.2,
+    "t_known": 1.1,
+    "t_new": 0.45,
+    "val_ari": 0.8766
+  },
+  "TexasHornedLizards": {
+    "method": "local_cc",
+    "local_csv": "liz_local_pairs.csv",
+    "min_inliers": 12,
+    "note": "connected components of RootSIFT+RANSAC matches on the belly (lizard_local.py)"
+  }
+}

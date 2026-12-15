@@ -1,0 +1,415 @@
+vlm_pairs100.jsonl: 0 done, 400 to run
+LynxID2025/2 {'ds': 'LynxID2025', 'a': 72, 'b': 660, 'y': 1, 'miew': 0.35831063985824585, 'oa': 'unknown', 'ob': 'right', 'p_same': 0.3, 'cost': 0.08228099999999999}
+LynxID2025/1 {'ds': 'LynxID2025', 'a': 1174, 'b': 119, 'y': 1, 'miew': 0.4965229630470276, 'oa': 'right', 'ob': 'right', 'p_same': 0.72, 'cost': 0.0962974}
+LynxID2025/3 {'ds': 'LynxID2025', 'a': 2818, 'b': 3514, 'y': 1, 'miew': 0.44932645559310913, 'oa': 'right', 'ob': 'right', 'p_same': 0.5, 'cost': 0.0893246}
+LynxID2025/0 {'ds': 'LynxID2025', 'a': 2521, 'b': 2185, 'y': 1, 'miew': 0.42916226387023926, 'oa': 'left', 'ob': 'right', 'p_same': 0.55, 'cost': 0.0827484}
+LynxID2025/5 {'ds': 'LynxID2025', 'a': 3154, 'b': 2735, 'y': 1, 'miew': 0.5156275033950806, 'oa': 'left', 'ob': 'left', 'p_same': 0.6, 'cost': 0.055194400000000005}
+LynxID2025/4 {'ds': 'LynxID2025', 'a': 2911, 'b': 2651, 'y': 1, 'miew': 0.5501832365989685, 'oa': 'left', 'ob': 'left', 'p_same': 0.6, 'cost': 0.0535816}
+LynxID2025/7 {'ds': 'LynxID2025', 'a': 3208, 'b': 1933, 'y': 1, 'miew': 0.30463358759880066, 'oa': 'left', 'ob': 'right', 'p_same': 0.68, 'cost': 0.051306000000000004}
+LynxID2025/6 {'ds': 'LynxID2025', 'a': 2743, 'b': 3705, 'y': 1, 'miew': 0.4325525760650635, 'oa': 'right', 'ob': 'left', 'p_same': 0.5, 'cost': 0.1114792}
+LynxID2025/8 {'ds': 'LynxID2025', 'a': 2684, 'b': 3458, 'y': 1, 'miew': 0.36217200756073, 'oa': 'front', 'ob': 'left', 'p_same': 0.2, 'cost': 0.0428744}
+LynxID2025/11 {'ds': 'LynxID2025', 'a': 3364, 'b': 87, 'y': 1, 'miew': 0.6808815002441406, 'oa': 'unknown', 'ob': 'unknown', 'p_same': 0.88, 'cost': 0.0419272}
+LynxID2025/10 {'ds': 'LynxID2025', 'a': 3320, 'b': 586, 'y': 1, 'miew': 0.28639093041419983, 'oa': 'left', 'ob': 'right', 'p_same': 0.45, 'cost': 0.08639060000000001}
+LynxID2025/9 {'ds': 'LynxID2025', 'a': 60, 'b': 3015, 'y': 1, 'miew': 0.4388035535812378, 'oa': 'right', 'ob': 'right', 'p_same': 0.55, 'cost': 0.049853600000000005}
+LynxID2025/13 {'ds': 'LynxID2025', 'a': 1762, 'b': 1736, 'y': 1, 'miew': 0.5398873090744019, 'oa': 'left', 'ob': 'left', 'p_same': 0.8, 'cost': 0.0405588}
+LynxID2025/12 {'ds': 'LynxID2025', 'a': 639, 'b': 1484, 'y': 1, 'miew': 0.326291561126709, 'oa': 'left', 'ob': 'left', 'p_same': 0.55, 'cost': 0.035131}
+LynxID2025/14 {'ds': 'LynxID2025', 'a': 2243, 'b': 3105, 'y': 1, 'miew': 0.5096279978752136, 'oa': 'right', 'ob': 'back', 'p_same': 0.35, 'cost': 0.0403358}
+LynxID2025/15 {'ds': 'LynxID2025', 'a': 304, 'b': 2723, 'y': 1, 'miew': 0.3950674533843994, 'oa': 'left', 'ob': 'left', 'p_same': 0.55, 'cost': 0.0459612}
+LynxID2025/16 {'ds': 'LynxID2025', 'a': 2678, 'b': 1091, 'y': 1, 'miew': 0.5353956818580627, 'oa': 'right', 'ob': 'right', 'p_same': 0.8, 'cost': 0.0683214}
+LynxID2025/18 {'ds': 'LynxID2025', 'a': 3872, 'b': 3088, 'y': 1, 'miew': 0.3957623243331909, 'oa': 'right', 'ob': 'left', 'p_same': 0.6, 'cost': 0.06552060000000001}
+LynxID2025/17 {'ds': 'LynxID2025', 'a': 2825, 'b': 1671, 'y': 1, 'miew': 0.2622833847999573, 'oa': 'left', 'ob': 'back', 'p_same': 0.5, 'cost': 0.050678}
+LynxID2025/19 {'ds': 'LynxID2025', 'a': 1014, 'b': 2050, 'y': 1, 'miew': 0.48559242486953735, 'oa': 'left', 'ob': 'left', 'p_same': 0.55, 'cost': 0.08089400000000001}
+LynxID2025/20 {'ds': 'LynxID2025', 'a': 1905, 'b': 2681, 'y': 1, 'miew': 0.6171389818191528, 'oa': 'right', 'ob': 'right', 'p_same': 0.7, 'cost': 0.07266600000000001}
+LynxID2025/21 {'ds': 'LynxID2025', 'a': 2359, 'b': 1274, 'y': 1, 'miew': 0.4697650969028473, 'oa': 'right', 'ob': 'right', 'p_same': 0.6, 'cost': 0.0773844}
+LynxID2025/23 {'ds': 'LynxID2025', 'a': 3320, 'b': 1635, 'y': 1, 'miew': 0.33089086413383484, 'oa': 'left', 'ob': 'left', 'p_same': 0.45, 'cost': 0.0861134}
+LynxID2025/22 {'ds': 'LynxID2025', 'a': 778, 'b': 2526, 'y': 1, 'miew': 0.4145507514476776, 'oa': 'left', 'ob': 'right', 'p_same': 0.6, 'cost': 0.0716512}
+LynxID2025/25 {'ds': 'LynxID2025', 'a': 2837, 'b': 3623, 'y': 1, 'miew': 0.3158737123012543, 'oa': 'front', 'ob': 'front', 'p_same': 0.8, 'cost': 0.0342614}
+LynxID2025/24 {'ds': 'LynxID2025', 'a': 1258, 'b': 2023, 'y': 1, 'miew': 0.42096227407455444, 'oa': 'left', 'ob': 'left', 'p_same': 0.6, 'cost': 0.0488604}
+LynxID2025/26 {'ds': 'LynxID2025', 'a': 3721, 'b': 2365, 'y': 1, 'miew': 0.34588170051574707, 'oa': 'unknown', 'ob': 'right', 'p_same': 0.3, 'cost': 0.0719232}
+LynxID2025/27 {'ds': 'LynxID2025', 'a': 2982, 'b': 2703, 'y': 1, 'miew': 0.49726471304893494, 'oa': 'right', 'ob': 'right', 'p_same': 0.55, 'cost': 0.0902254}
+LynxID2025/28 {'ds': 'LynxID2025', 'a': 1169, 'b': 2682, 'y': 1, 'miew': 0.5635378360748291, 'oa': 'left', 'ob': 'right', 'p_same': 0.6, 'cost': 0.0448338}
+LynxID2025/29 {'ds': 'LynxID2025', 'a': 2360, 'b': 2148, 'y': 1, 'miew': 0.3704420030117035, 'oa': 'right', 'ob': 'right', 'p_same': 0.4, 'cost': 0.076854}
+LynxID2025/30 {'ds': 'LynxID2025', 'a': 1292, 'b': 1066, 'y': 1, 'miew': 0.4888605773448944, 'oa': 'left', 'ob': 'left', 'p_same': 0.58, 'cost': 0.04761}
+LynxID2025/31 {'ds': 'LynxID2025', 'a': 1842, 'b': 1051, 'y': 1, 'miew': 0.3005062937736511, 'oa': 'left', 'ob': 'right', 'p_same': 0.55, 'cost': 0.0777526}
+LynxID2025/32 {'ds': 'LynxID2025', 'a': 2249, 'b': 1144, 'y': 1, 'miew': 0.3125515878200531, 'oa': 'left', 'ob': 'left', 'p_same': 0.55, 'cost': 0.0763678}
+LynxID2025/33 {'ds': 'LynxID2025', 'a': 1720, 'b': 3328, 'y': 1, 'miew': 0.6625757217407227, 'oa': 'unknown', 'ob': 'unknown', 'p_same': 0.55, 'cost': 0.0554652}
+LynxID2025/34 {'ds': 'LynxID2025', 'a': 3812, 'b': 3185, 'y': 1, 'miew': 0.4239041209220886, 'oa': 'back', 'ob': 'back', 'p_same': 0.68, 'cost': 0.053146799999999994}
+LynxID2025/36 {'ds': 'LynxID2025', 'a': 180, 'b': 2864, 'y': 1, 'miew': 0.48043209314346313, 'oa': 'unknown', 'ob': 'unknown', 'p_same': 0.5, 'cost': 0.040827}
+LynxID2025/35 {'ds': 'LynxID2025', 'a': 3227, 'b': 3498, 'y': 1, 'miew': 0.575270414352417, 'oa': 'left', 'ob': 'left', 'p_same': 0.7, 'cost': 0.044697600000000004}
+LynxID2025/37 {'ds': 'LynxID2025', 'a': 1952, 'b': 892, 'y': 1, 'miew': 0.3189857602119446, 'oa': 'right', 'ob': 'right', 'p_same': 0.5, 'cost': 0.0610624}
+LynxID2025/38 {'ds': 'LynxID2025', 'a': 2475, 'b': 3811, 'y': 1, 'miew': 0.6464914083480835, 'oa': 'right', 'ob': 'left', 'p_same': 0.55, 'cost': 0.06322620000000001}
+LynxID2025/39 {'ds': 'LynxID2025', 'a': 2560, 'b': 1978, 'y': 1, 'miew': 0.297653466463089, 'oa': 'left', 'ob': 'left', 'p_same': 0.5, 'cost': 0.047285600000000004}
+LynxID2025/40 {'ds': 'LynxID2025', 'a': 351, 'b': 2500, 'y': 1, 'miew': 0.48551201820373535, 'oa': 'front', 'ob': 'front', 'p_same': 0.5, 'cost': 0.0445642}
+LynxID2025/41 {'ds': 'LynxID2025', 'a': 3885, 'b': 883, 'y': 1, 'miew': 0.25185099244117737, 'oa': 'back', 'ob': 'right', 'p_same': 0.5, 'cost': 0.0473296}
+LynxID2025/42 {'ds': 'LynxID2025', 'a': 301, 'b': 1863, 'y': 1, 'miew': 0.5089458227157593, 'oa': 'right', 'ob': 'right', 'p_same': 0.62, 'cost': 0.083983}
+LynxID2025/43 {'ds': 'LynxID2025', 'a': 3689, 'b': 1487, 'y': 1, 'miew': 0.2642853856086731, 'oa': 'left', 'ob': 'front', 'p_same': 0.55, 'cost': 0.0850848}
+LynxID2025/44 {'ds': 'LynxID2025', 'a': 2915, 'b': 3417, 'y': 1, 'miew': 0.3304729163646698, 'oa': 'right', 'ob': 'left', 'p_same': 0.9, 'cost': 0.0803746}
+LynxID2025/45 {'ds': 'LynxID2025', 'a': 2739, 'b': 2719, 'y': 1, 'miew': 0.670760989189148, 'oa': 'left', 'ob': 'left', 'p_same': 0.8, 'cost': 0.0683652}
+LynxID2025/46 {'ds': 'LynxID2025', 'a': 1347, 'b': 2384, 'y': 1, 'miew': 0.3103664815425873, 'oa': 'left', 'ob': 'back', 'p_same': 0.3, 'cost': 0.0384852}
+LynxID2025/47 {'ds': 'LynxID2025', 'a': 1711, 'b': 2066, 'y': 1, 'miew': 0.42977792024612427, 'oa': 'right', 'ob': 'left', 'p_same': 0.3, 'cost': 0.0447774}
+LynxID2025/48 {'ds': 'LynxID2025', 'a': 3527, 'b': 1292, 'y': 1, 'miew': 0.5070626139640808, 'oa': 'left', 'ob': 'left', 'p_same': 0.62, 'cost': 0.0458576}
+LynxID2025/49 {'ds': 'LynxID2025', 'a': 2300, 'b': 3394, 'y': 1, 'miew': 0.45571231842041016, 'oa': 'right', 'ob': 'right', 'p_same': 0.68, 'cost': 0.1093248}
+LynxID2025/51 {'ds': 'LynxID2025', 'a': 2010, 'b': 2939, 'y': 0, 'miew': 0.5894889831542969, 'oa': 'left', 'ob': 'right', 'p_same': 0.15, 'cost': 0.0400932}
+LynxID2025/50 {'ds': 'LynxID2025', 'a': 809, 'b': 982, 'y': 0, 'miew': 0.49238038063049316, 'oa': 'left', 'ob': 'left', 'p_same': 0.3, 'cost': 0.057430800000000004}
+LynxID2025/52 {'ds': 'LynxID2025', 'a': 206, 'b': 3031, 'y': 0, 'miew': 0.5754678845405579, 'oa': 'right', 'ob': 'right', 'p_same': 0.1, 'cost': 0.068322}
+LynxID2025/53 {'ds': 'LynxID2025', 'a': 1722, 'b': 2457, 'y': 0, 'miew': 0.5589706301689148, 'oa': 'right', 'ob': 'unknown', 'p_same': 0.1, 'cost': 0.06853}
+LynxID2025/54 {'ds': 'LynxID2025', 'a': 3713, 'b': 2120, 'y': 0, 'miew': 0.5078710913658142, 'oa': 'left', 'ob': 'right', 'p_same': 0.15, 'cost': 0.0387684}
+LynxID2025/56 {'ds': 'LynxID2025', 'a': 1418, 'b': 309, 'y': 0, 'miew': 0.5958502888679504, 'oa': 'left', 'ob': 'right', 'p_same': 0.2, 'cost': 0.0385102}
+LynxID2025/55 {'ds': 'LynxID2025', 'a': 2462, 'b': 3095, 'y': 0, 'miew': 0.6366062760353088, 'oa': 'right', 'ob': 'right', 'p_same': 0.12, 'cost': 0.06620340000000001}
+LynxID2025/58 {'ds': 'LynxID2025', 'a': 2407, 'b': 1460, 'y': 0, 'miew': 0.5267213582992554, 'oa': 'right', 'ob': 'right', 'p_same': 0.12, 'cost': 0.039286600000000005}
+LynxID2025/57 {'ds': 'LynxID2025', 'a': 3884, 'b': 2323, 'y': 0, 'miew': 0.5428829193115234, 'oa': 'left', 'ob': 'right', 'p_same': 0.1, 'cost': 0.0497632}
+LynxID2025/59 {'ds': 'LynxID2025', 'a': 3724, 'b': 922, 'y': 0, 'miew': 0.6752541065216064, 'oa': 'left', 'ob': 'left', 'p_same': 0.07, 'cost': 0.08990580000000001}
+LynxID2025/60 {'ds': 'LynxID2025', 'a': 71, 'b': 495, 'y': 0, 'miew': 0.58723384141922, 'oa': 'left', 'ob': 'left', 'p_same': 0.2, 'cost': 0.0758146}
+LynxID2025/61 {'ds': 'LynxID2025', 'a': 1850, 'b': 807, 'y': 0, 'miew': 0.6555416584014893, 'oa': 'right', 'ob': 'right', 'p_same': 0.12, 'cost': 0.0738094}
+LynxID2025/62 {'ds': 'LynxID2025', 'a': 3279, 'b': 1833, 'y': 0, 'miew': 0.6696495413780212, 'oa': 'unknown', 'ob': 'back', 'p_same': 0.12, 'cost': 0.048642200000000003}
+LynxID2025/64 {'ds': 'LynxID2025', 'a': 1656, 'b': 2636, 'y': 0, 'miew': 0.6245347857475281, 'oa': 'right', 'ob': 'right', 'p_same': 0.12, 'cost': 0.057393799999999995}
+LynxID2025/63 {'ds': 'LynxID2025', 'a': 2979, 'b': 2098, 'y': 0, 'miew': 0.5681853294372559, 'oa': 'right', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0431416}
+LynxID2025/65 {'ds': 'LynxID2025', 'a': 1999, 'b': 116, 'y': 0, 'miew': 0.7450270652770996, 'oa': 'right', 'ob': 'left', 'p_same': 0.2, 'cost': 0.0560538}
+LynxID2025/66 {'ds': 'LynxID2025', 'a': 1706, 'b': 518, 'y': 0, 'miew': 0.5968263149261475, 'oa': 'left', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0422756}
+LynxID2025/68 {'ds': 'LynxID2025', 'a': 932, 'b': 2929, 'y': 0, 'miew': 0.7316585779190063, 'oa': 'left', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0546934}
+LynxID2025/67 {'ds': 'LynxID2025', 'a': 2122, 'b': 728, 'y': 0, 'miew': 0.5964809656143188, 'oa': 'right', 'ob': 'left', 'p_same': 0.1, 'cost': 0.0487672}
+LynxID2025/69 {'ds': 'LynxID2025', 'a': 3088, 'b': 3396, 'y': 0, 'miew': 0.6204559206962585, 'oa': 'left', 'ob': 'left', 'p_same': 0.2, 'cost': 0.077282}
+LynxID2025/70 {'ds': 'LynxID2025', 'a': 310, 'b': 1037, 'y': 0, 'miew': 0.6315363049507141, 'oa': 'right', 'ob': 'right', 'p_same': 0.12, 'cost': 0.0583418}
+LynxID2025/71 {'ds': 'LynxID2025', 'a': 1685, 'b': 421, 'y': 0, 'miew': 0.6015329957008362, 'oa': 'right', 'ob': 'right', 'p_same': 0.1, 'cost': 0.0571058}
+LynxID2025/73 {'ds': 'LynxID2025', 'a': 2890, 'b': 2355, 'y': 0, 'miew': 0.545026957988739, 'oa': 'back', 'ob': 'front', 'p_same': 0.12, 'cost': 0.0377626}
+LynxID2025/74 {'ds': 'LynxID2025', 'a': 2943, 'b': 2994, 'y': 0, 'miew': 0.5286880135536194, 'oa': 'right', 'ob': 'front', 'p_same': 0.22, 'cost': 0.049142599999999995}
+LynxID2025/72 {'ds': 'LynxID2025', 'a': 1146, 'b': 2236, 'y': 0, 'miew': 0.590765655040741, 'oa': 'right', 'ob': 'left', 'p_same': 0.15, 'cost': 0.1107762}
+LynxID2025/75 {'ds': 'LynxID2025', 'a': 2799, 'b': 2362, 'y': 0, 'miew': 0.6202794909477234, 'oa': 'right', 'ob': 'left', 'p_same': 0.15, 'cost': 0.055033200000000004}
+LynxID2025/77 {'ds': 'LynxID2025', 'a': 3661, 'b': 1833, 'y': 0, 'miew': 0.544350266456604, 'oa': 'unknown', 'ob': 'back', 'p_same': 0.05, 'cost': 0.050568}
+LynxID2025/76 {'ds': 'LynxID2025', 'a': 3629, 'b': 2596, 'y': 0, 'miew': 0.4812275171279907, 'oa': 'unknown', 'ob': 'left', 'p_same': 0.12, 'cost': 0.043778}
+LynxID2025/78 {'ds': 'LynxID2025', 'a': 756, 'b': 278, 'y': 0, 'miew': 0.5624215602874756, 'oa': 'unknown', 'ob': 'front', 'p_same': 0.05, 'cost': 0.039117400000000004}
+LynxID2025/82 {'ds': 'LynxID2025', 'a': 3799, 'b': 2332, 'y': 0, 'miew': 0.6063494682312012, 'oa': 'right', 'ob': 'right', 'p_same': 0.1, 'cost': 0.0391392}
+LynxID2025/79 {'ds': 'LynxID2025', 'a': 447, 'b': 3818, 'y': 0, 'miew': 0.5877742767333984, 'oa': 'left', 'ob': 'right', 'p_same': 0.15, 'cost': 0.0693014}
+LynxID2025/80 {'ds': 'LynxID2025', 'a': 523, 'b': 638, 'y': 0, 'miew': 0.5706010460853577, 'oa': 'unknown', 'ob': 'right', 'p_same': 0.2, 'cost': 0.055005200000000004}
+LynxID2025/81 {'ds': 'LynxID2025', 'a': 2870, 'b': 1922, 'y': 0, 'miew': 0.5976914763450623, 'oa': 'left', 'ob': 'right', 'p_same': 0.15, 'cost': 0.05068979999999999}
+LynxID2025/83 {'ds': 'LynxID2025', 'a': 3640, 'b': 3291, 'y': 0, 'miew': 0.5973578095436096, 'oa': 'left', 'ob': 'left', 'p_same': 0.05, 'cost': 0.054601800000000006}
+LynxID2025/84 {'ds': 'LynxID2025', 'a': 2641, 'b': 661, 'y': 0, 'miew': 0.5388193726539612, 'oa': 'right', 'ob': 'left', 'p_same': 0.1, 'cost': 0.0930546}
+LynxID2025/85 {'ds': 'LynxID2025', 'a': 3790, 'b': 1067, 'y': 0, 'miew': 0.4957599937915802, 'oa': 'left', 'ob': 'right', 'p_same': 0.15, 'cost': 0.0658306}
+LynxID2025/86 {'ds': 'LynxID2025', 'a': 3421, 'b': 75, 'y': 0, 'miew': 0.49236831068992615, 'oa': 'left', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0854376}
+LynxID2025/88 {'ds': 'LynxID2025', 'a': 462, 'b': 2371, 'y': 0, 'miew': 0.5748398303985596, 'oa': 'right', 'ob': 'right', 'p_same': 0.15, 'cost': 0.0704124}
+LynxID2025/87 {'ds': 'LynxID2025', 'a': 59, 'b': 2471, 'y': 0, 'miew': 0.5752602219581604, 'oa': 'left', 'ob': 'back', 'p_same': 0.12, 'cost': 0.0829938}
+LynxID2025/90 {'ds': 'LynxID2025', 'a': 327, 'b': 1396, 'y': 0, 'miew': 0.7067306637763977, 'oa': 'right', 'ob': 'right', 'p_same': 0.12, 'cost': 0.0626872}
+LynxID2025/89 {'ds': 'LynxID2025', 'a': 3391, 'b': 2025, 'y': 0, 'miew': 0.5363042950630188, 'oa': 'right', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0776502}
+LynxID2025/91 {'ds': 'LynxID2025', 'a': 3834, 'b': 978, 'y': 0, 'miew': 0.5165256857872009, 'oa': 'right', 'ob': 'right', 'p_same': 0.2, 'cost': 0.0818864}
+LynxID2025/92 {'ds': 'LynxID2025', 'a': 3248, 'b': 867, 'y': 0, 'miew': 0.6643015146255493, 'oa': 'right', 'ob': 'left', 'p_same': 0.12, 'cost': 0.061673}
+LynxID2025/93 {'ds': 'LynxID2025', 'a': 3754, 'b': 384, 'y': 0, 'miew': 0.5963118076324463, 'oa': 'front', 'ob': 'left', 'p_same': 0.2, 'cost': 0.040233200000000004}
+LynxID2025/94 {'ds': 'LynxID2025', 'a': 1467, 'b': 2177, 'y': 0, 'miew': 0.5873332619667053, 'oa': 'left', 'ob': 'right', 'p_same': 0.12, 'cost': 0.069462}
+LynxID2025/96 {'ds': 'LynxID2025', 'a': 2071, 'b': 2277, 'y': 0, 'miew': 0.577796220779419, 'oa': 'back', 'ob': 'back', 'p_same': 0.1, 'cost': 0.0368466}
+LynxID2025/97 {'ds': 'LynxID2025', 'a': 3806, 'b': 76, 'y': 0, 'miew': 0.6059247851371765, 'oa': 'right', 'ob': 'right', 'p_same': 0.15, 'cost': 0.07977}
+LynxID2025/98 {'ds': 'LynxID2025', 'a': 1489, 'b': 3653, 'y': 0, 'miew': 0.6019940376281738, 'oa': 'right', 'ob': 'left', 'p_same': 0.12, 'cost': 0.0871592}
+LynxID2025/95 {'ds': 'LynxID2025', 'a': 601, 'b': 3131, 'y': 0, 'miew': 0.5325835347175598, 'oa': 'left', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0489884}
+LynxID2025/99 {'ds': 'LynxID2025', 'a': 3499, 'b': 1415, 'y': 0, 'miew': 0.5980931520462036, 'oa': 'right', 'ob': 'left', 'p_same': 0.15, 'cost': 0.0613442}
+SalamanderID2025/1 {'ds': 'SalamanderID2025', 'a': 4539, 'b': 4537, 'y': 1, 'miew': 0.6696808338165283, 'oa': 'right', 'ob': 'right', 'p_same': 0.93, 'cost': 0.09536900000000001}
+SalamanderID2025/2 {'ds': 'SalamanderID2025', 'a': 4324, 'b': 4325, 'y': 1, 'miew': 0.1862563192844391, 'oa': 'top', 'ob': 'right', 'p_same': 0.8, 'cost': 0.09670440000000001}
+SalamanderID2025/0 {'ds': 'SalamanderID2025', 'a': 5162, 'b': 5163, 'y': 1, 'miew': 0.1609998196363449, 'oa': 'right', 'ob': 'top', 'p_same': 0.6, 'cost': 0.08937339999999999}
+SalamanderID2025/3 {'ds': 'SalamanderID2025', 'a': 5134, 'b': 5133, 'y': 1, 'miew': 0.4799872636795044, 'oa': 'right', 'ob': 'right', 'p_same': 0.75, 'cost': 0.07494139999999999}
+SalamanderID2025/6 {'ds': 'SalamanderID2025', 'a': 4875, 'b': 4877, 'y': 1, 'miew': 0.2082108110189438, 'oa': 'right', 'ob': 'top', 'p_same': 0.55, 'cost': 0.068005}
+SalamanderID2025/7 {'ds': 'SalamanderID2025', 'a': 3983, 'b': 3981, 'y': 1, 'miew': 0.6006030440330505, 'oa': 'right', 'ob': 'right', 'p_same': 0.93, 'cost': 0.0759248}
+SalamanderID2025/4 {'ds': 'SalamanderID2025', 'a': 4119, 'b': 4120, 'y': 1, 'miew': 0.6124417185783386, 'oa': 'top', 'ob': 'top', 'p_same': 0.7, 'cost': 0.07918}
+SalamanderID2025/5 {'ds': 'SalamanderID2025', 'a': 4203, 'b': 4202, 'y': 1, 'miew': 0.3489004373550415, 'oa': 'top', 'ob': 'right', 'p_same': 0.6, 'cost': 0.0806446}
+SalamanderID2025/8 {'ds': 'SalamanderID2025', 'a': 3925, 'b': 3930, 'y': 1, 'miew': 0.5647979974746704, 'oa': 'top', 'ob': 'top', 'p_same': 0.8, 'cost': 0.07358120000000001}
+SalamanderID2025/11 {'ds': 'SalamanderID2025', 'a': 4443, 'b': 4450, 'y': 1, 'miew': 0.517395555973053, 'oa': 'right', 'ob': 'right', 'p_same': 0.9, 'cost': 0.0717776}
+SalamanderID2025/9 {'ds': 'SalamanderID2025', 'a': 4882, 'b': 4886, 'y': 1, 'miew': 0.22298820316791534, 'oa': 'top', 'ob': 'right', 'p_same': 0.62, 'cost': 0.0800806}
+SalamanderID2025/10 {'ds': 'SalamanderID2025', 'a': 5076, 'b': 5075, 'y': 1, 'miew': 0.19628073275089264, 'oa': 'right', 'ob': 'top', 'p_same': 0.8, 'cost': 0.091141}
+SalamanderID2025/14 {'ds': 'SalamanderID2025', 'a': 4691, 'b': 4692, 'y': 1, 'miew': 0.6424665451049805, 'oa': 'right', 'ob': 'right', 'p_same': 0.85, 'cost': 0.0492648}
+SalamanderID2025/12 {'ds': 'SalamanderID2025', 'a': 4271, 'b': 4269, 'y': 1, 'miew': 0.29671186208724976, 'oa': 'right', 'ob': 'top', 'p_same': 0.62, 'cost': 0.10543640000000001}
+SalamanderID2025/13 {'ds': 'SalamanderID2025', 'a': 4583, 'b': 4584, 'y': 1, 'miew': 0.42496731877326965, 'oa': 'right', 'ob': 'right', 'p_same': 0.75, 'cost': 0.09191679999999999}
+SalamanderID2025/16 {'ds': 'SalamanderID2025', 'a': 4846, 'b': 4844, 'y': 1, 'miew': 0.8980525732040405, 'oa': 'right', 'ob': 'right', 'p_same': 0.98, 'cost': 0.0546044}
+SalamanderID2025/15 {'ds': 'SalamanderID2025', 'a': 4384, 'b': 4387, 'y': 1, 'miew': 0.08754043281078339, 'oa': 'right', 'ob': 'top', 'p_same': 0.5, 'cost': 0.10133220000000001}
+SalamanderID2025/17 {'ds': 'SalamanderID2025', 'a': 4049, 'b': 4048, 'y': 1, 'miew': 0.8321971893310547, 'oa': 'top', 'ob': 'top', 'p_same': 0.8, 'cost': 0.0730578}
+SalamanderID2025/19 {'ds': 'SalamanderID2025', 'a': 5128, 'b': 5127, 'y': 1, 'miew': 0.16173282265663147, 'oa': 'top', 'ob': 'right', 'p_same': 0.68, 'cost': 0.09361340000000001}
+SalamanderID2025/20 {'ds': 'SalamanderID2025', 'a': 4660, 'b': 4661, 'y': 1, 'miew': 0.1602253019809723, 'oa': 'top', 'ob': 'right', 'p_same': 0.4, 'cost': 0.0880292}
+SalamanderID2025/18 {'ds': 'SalamanderID2025', 'a': 4668, 'b': 4670, 'y': 1, 'miew': 0.22526220977306366, 'oa': 'right', 'ob': 'top', 'p_same': 0.75, 'cost': 0.1020808}
+SalamanderID2025/21 {'ds': 'SalamanderID2025', 'a': 4055, 'b': 4054, 'y': 1, 'miew': 0.3394920825958252, 'oa': 'top', 'ob': 'top', 'p_same': 0.85, 'cost': 0.07656059999999999}
+SalamanderID2025/22 {'ds': 'SalamanderID2025', 'a': 5055, 'b': 5056, 'y': 1, 'miew': 0.6489343047142029, 'oa': 'right', 'ob': 'right', 'p_same': 0.92, 'cost': 0.09153380000000001}
+SalamanderID2025/23 {'ds': 'SalamanderID2025', 'a': 5195, 'b': 5196, 'y': 1, 'miew': 0.26877111196517944, 'oa': 'top', 'ob': 'right', 'p_same': 0.55, 'cost': 0.0735486}
+SalamanderID2025/25 {'ds': 'SalamanderID2025', 'a': 4845, 'b': 4844, 'y': 1, 'miew': 0.5362678170204163, 'oa': 'right', 'ob': 'right', 'p_same': 0.93, 'cost': 0.0741122}
+SalamanderID2025/24 {'ds': 'SalamanderID2025', 'a': 4037, 'b': 4038, 'y': 1, 'miew': 0.7363036870956421, 'oa': 'top', 'ob': 'top', 'p_same': 0.82, 'cost': 0.07630980000000001}
+SalamanderID2025/27 {'ds': 'SalamanderID2025', 'a': 4094, 'b': 4104, 'y': 1, 'miew': 0.43961167335510254, 'oa': 'right', 'ob': 'right', 'p_same': 0.93, 'cost': 0.1043212}
+SalamanderID2025/26 {'ds': 'SalamanderID2025', 'a': 4722, 'b': 4724, 'y': 1, 'miew': 0.49781322479248047, 'oa': 'right', 'ob': 'right', 'p_same': 0.75, 'cost': 0.08931700000000001}
+SalamanderID2025/28 {'ds': 'SalamanderID2025', 'a': 4859, 'b': 4861, 'y': 1, 'miew': 0.3823254406452179, 'oa': 'right', 'ob': 'right', 'p_same': 0.78, 'cost': 0.0791652}
+SalamanderID2025/29 {'ds': 'SalamanderID2025', 'a': 4910, 'b': 4911, 'y': 1, 'miew': 0.03443073481321335, 'oa': 'top', 'ob': 'right', 'p_same': 0.6, 'cost': 0.06766939999999999}
+SalamanderID2025/31 {'ds': 'SalamanderID2025', 'a': 4825, 'b': 4826, 'y': 1, 'miew': 0.6273441314697266, 'oa': 'right', 'ob': 'right', 'p_same': 0.9, 'cost': 0.0743922}
+SalamanderID2025/30 {'ds': 'SalamanderID2025', 'a': 5067, 'b': 5066, 'y': 1, 'miew': 0.18866035342216492, 'oa': 'right', 'ob': 'top', 'p_same': 0.68, 'cost': 0.0683922}
+SalamanderID2025/32 {'ds': 'SalamanderID2025', 'a': 5097, 'b': 5098, 'y': 1, 'miew': 0.28242844343185425, 'oa': 'right', 'ob': 'top', 'p_same': 0.2, 'cost': 0.0942048}
+SalamanderID2025/33 {'ds': 'SalamanderID2025', 'a': 4605, 'b': 4603, 'y': 1, 'miew': 0.5369819402694702, 'oa': 'right', 'ob': 'right', 'p_same': 0.68, 'cost': 0.086121}
+SalamanderID2025/34 {'ds': 'SalamanderID2025', 'a': 4501, 'b': 4500, 'y': 1, 'miew': 0.13796201348304749, 'oa': 'top', 'ob': 'right', 'p_same': 0.68, 'cost': 0.0934614}
+SalamanderID2025/35 {'ds': 'SalamanderID2025', 'a': 4967, 'b': 4968, 'y': 1, 'miew': 0.6355879306793213, 'oa': 'right', 'ob': 'right', 'p_same': 0.8, 'cost': 0.08952120000000001}
+SalamanderID2025/37 {'ds': 'SalamanderID2025', 'a': 4694, 'b': 4691, 'y': 1, 'miew': 0.5637078285217285, 'oa': 'right', 'ob': 'right', 'p_same': 0.72, 'cost': 0.0724524}
+SalamanderID2025/36 {'ds': 'SalamanderID2025', 'a': 4002, 'b': 4001, 'y': 1, 'miew': 0.5618307590484619, 'oa': 'top', 'ob': 'top', 'p_same': 0.78, 'cost': 0.08329700000000001}
+SalamanderID2025/40 {'ds': 'SalamanderID2025', 'a': 4909, 'b': 4914, 'y': 1, 'miew': 0.18925833702087402, 'oa': 'right', 'ob': 'top', 'p_same': 0.65, 'cost': 0.0928776}
+SalamanderID2025/38 {'ds': 'SalamanderID2025', 'a': 4515, 'b': 4514, 'y': 1, 'miew': 0.19812244176864624, 'oa': 'right', 'ob': 'top', 'p_same': 0.75, 'cost': 0.09797700000000001}
+SalamanderID2025/39 {'ds': 'SalamanderID2025', 'a': 4307, 'b': 4305, 'y': 1, 'miew': 0.5301877856254578, 'oa': 'right', 'ob': 'right', 'p_same': 0.85, 'cost': 0.1047534}
+SalamanderID2025/42 {'ds': 'SalamanderID2025', 'a': 4076, 'b': 4075, 'y': 1, 'miew': 0.9761998057365417, 'oa': 'top', 'ob': 'top', 'p_same': 0.99, 'cost': 0.0773968}
+SalamanderID2025/43 {'ds': 'SalamanderID2025', 'a': 4507, 'b': 4506, 'y': 1, 'miew': 0.709286630153656, 'oa': 'top', 'ob': 'right', 'p_same': 0.95, 'cost': 0.079985}
+SalamanderID2025/41 {'ds': 'SalamanderID2025', 'a': 4755, 'b': 4754, 'y': 1, 'miew': 0.08818353712558746, 'oa': 'right', 'ob': 'top', 'p_same': 0.72, 'cost': 0.0835564}
+SalamanderID2025/44 {'ds': 'SalamanderID2025', 'a': 4301, 'b': 4300, 'y': 1, 'miew': 0.1149434819817543, 'oa': 'top', 'ob': 'right', 'p_same': 0.6, 'cost': 0.08884460000000001}
+SalamanderID2025/45 {'ds': 'SalamanderID2025', 'a': 4243, 'b': 4250, 'y': 1, 'miew': 0.2925806939601898, 'oa': 'top', 'ob': 'right', 'p_same': 0.6, 'cost': 0.0696328}
+SalamanderID2025/47 {'ds': 'SalamanderID2025', 'a': 4038, 'b': 4035, 'y': 1, 'miew': 0.10535803437232971, 'oa': 'top', 'ob': 'bottom', 'p_same': 0.6, 'cost': 0.0678824}
+SalamanderID2025/46 {'ds': 'SalamanderID2025', 'a': 4344, 'b': 4343, 'y': 1, 'miew': 0.6675540804862976, 'oa': 'top', 'ob': 'top', 'p_same': 0.78, 'cost': 0.0577578}
+SalamanderID2025/48 {'ds': 'SalamanderID2025', 'a': 3919, 'b': 3918, 'y': 1, 'miew': 0.8696619272232056, 'oa': 'top', 'ob': 'top', 'p_same': 0.97, 'cost': 0.0766336}
+SalamanderID2025/49 {'ds': 'SalamanderID2025', 'a': 4096, 'b': 4102, 'y': 1, 'miew': 0.35102567076683044, 'oa': 'right', 'ob': 'right', 'p_same': 0.88, 'cost': 0.1068608}
+SalamanderID2025/51 {'ds': 'SalamanderID2025', 'a': 3970, 'b': 3988, 'y': 0, 'miew': 0.6396448612213135, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0638886}
+SalamanderID2025/50 {'ds': 'SalamanderID2025', 'a': 5210, 'b': 5119, 'y': 0, 'miew': 0.7315623760223389, 'oa': 'right', 'ob': 'right', 'p_same': 0.06, 'cost': 0.0657656}
+SalamanderID2025/52 {'ds': 'SalamanderID2025', 'a': 4409, 'b': 4568, 'y': 0, 'miew': 0.7559575438499451, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.077762}
+SalamanderID2025/54 {'ds': 'SalamanderID2025', 'a': 4049, 'b': 4418, 'y': 0, 'miew': 0.7908371090888977, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.0666092}
+SalamanderID2025/53 {'ds': 'SalamanderID2025', 'a': 4786, 'b': 4627, 'y': 0, 'miew': 0.626609206199646, 'oa': 'right', 'ob': 'right', 'p_same': 0.06, 'cost': 0.09552180000000002}
+SalamanderID2025/55 {'ds': 'SalamanderID2025', 'a': 4610, 'b': 5158, 'y': 0, 'miew': 0.5930300354957581, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0454768}
+SalamanderID2025/56 {'ds': 'SalamanderID2025', 'a': 4776, 'b': 4820, 'y': 0, 'miew': 0.7545119524002075, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0696612}
+SalamanderID2025/57 {'ds': 'SalamanderID2025', 'a': 4963, 'b': 5222, 'y': 0, 'miew': 0.6677103042602539, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.067869}
+SalamanderID2025/58 {'ds': 'SalamanderID2025', 'a': 5189, 'b': 5078, 'y': 0, 'miew': 0.6622413992881775, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0782444}
+SalamanderID2025/60 {'ds': 'SalamanderID2025', 'a': 4514, 'b': 4190, 'y': 0, 'miew': 0.7642728090286255, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0801762}
+SalamanderID2025/59 {'ds': 'SalamanderID2025', 'a': 4471, 'b': 4509, 'y': 0, 'miew': 0.6783733367919922, 'oa': 'right', 'ob': 'right', 'p_same': 0.1, 'cost': 0.094749}
+SalamanderID2025/61 {'ds': 'SalamanderID2025', 'a': 4561, 'b': 4025, 'y': 0, 'miew': 0.7118160128593445, 'oa': 'top', 'ob': 'top', 'p_same': 0.08, 'cost': 0.0709848}
+SalamanderID2025/64 {'ds': 'SalamanderID2025', 'a': 4596, 'b': 4833, 'y': 0, 'miew': 0.6888123750686646, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.094065}
+SalamanderID2025/63 {'ds': 'SalamanderID2025', 'a': 4174, 'b': 4206, 'y': 0, 'miew': 0.8245469331741333, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.06790120000000001}
+SalamanderID2025/62 {'ds': 'SalamanderID2025', 'a': 5227, 'b': 5131, 'y': 0, 'miew': 0.6265485286712646, 'oa': 'right', 'ob': 'right', 'p_same': 0.25, 'cost': 0.056885000000000005}
+SalamanderID2025/65 {'ds': 'SalamanderID2025', 'a': 3972, 'b': 4144, 'y': 0, 'miew': 0.7308481931686401, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.07062120000000001}
+SalamanderID2025/67 {'ds': 'SalamanderID2025', 'a': 5215, 'b': 5071, 'y': 0, 'miew': 0.6911978125572205, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.0490888}
+SalamanderID2025/68 {'ds': 'SalamanderID2025', 'a': 4763, 'b': 5249, 'y': 0, 'miew': 0.7629534006118774, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.046348600000000004}
+SalamanderID2025/69 {'ds': 'SalamanderID2025', 'a': 4388, 'b': 4509, 'y': 0, 'miew': 0.6133206486701965, 'oa': 'right', 'ob': 'right', 'p_same': 0.04, 'cost': 0.1025492}
+SalamanderID2025/70 {'ds': 'SalamanderID2025', 'a': 5284, 'b': 5057, 'y': 0, 'miew': 0.8787424564361572, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0778524}
+SalamanderID2025/66 {'ds': 'SalamanderID2025', 'a': 4493, 'b': 4715, 'y': 0, 'miew': 0.6172513961791992, 'oa': 'right', 'ob': 'right', 'p_same': 0.35, 'cost': 0.098373}
+SalamanderID2025/71 {'ds': 'SalamanderID2025', 'a': 4741, 'b': 4897, 'y': 0, 'miew': 0.5283370018005371, 'oa': 'right', 'ob': 'right', 'p_same': 0.06, 'cost': 0.073089}
+SalamanderID2025/72 {'ds': 'SalamanderID2025', 'a': 5220, 'b': 5232, 'y': 0, 'miew': 0.7175783514976501, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0541812}
+SalamanderID2025/73 {'ds': 'SalamanderID2025', 'a': 3925, 'b': 4065, 'y': 0, 'miew': 0.802763819694519, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0736802}
+SalamanderID2025/74 {'ds': 'SalamanderID2025', 'a': 4541, 'b': 4771, 'y': 0, 'miew': 0.7060484290122986, 'oa': 'right', 'ob': 'right', 'p_same': 0.08, 'cost': 0.0921204}
+SalamanderID2025/76 {'ds': 'SalamanderID2025', 'a': 4954, 'b': 4584, 'y': 0, 'miew': 0.6035188436508179, 'oa': 'right', 'ob': 'right', 'p_same': 0.05, 'cost': 0.0645366}
+SalamanderID2025/75 {'ds': 'SalamanderID2025', 'a': 5061, 'b': 5142, 'y': 0, 'miew': 0.5941804647445679, 'oa': 'right', 'ob': 'top', 'p_same': 0.1, 'cost': 0.0802968}
+SalamanderID2025/77 {'ds': 'SalamanderID2025', 'a': 4468, 'b': 5284, 'y': 0, 'miew': 0.8401727676391602, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.0869444}
+SalamanderID2025/78 {'ds': 'SalamanderID2025', 'a': 4593, 'b': 4649, 'y': 0, 'miew': 0.6896262764930725, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.07642460000000001}
+SalamanderID2025/79 {'ds': 'SalamanderID2025', 'a': 4486, 'b': 4198, 'y': 0, 'miew': 0.7713713049888611, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.0652714}
+SalamanderID2025/80 {'ds': 'SalamanderID2025', 'a': 4637, 'b': 4164, 'y': 0, 'miew': 0.6693665981292725, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0621848}
+SalamanderID2025/81 {'ds': 'SalamanderID2025', 'a': 4222, 'b': 4898, 'y': 0, 'miew': 0.7398824691772461, 'oa': 'right', 'ob': 'right', 'p_same': 0.06, 'cost': 0.0856406}
+SalamanderID2025/82 {'ds': 'SalamanderID2025', 'a': 4993, 'b': 5078, 'y': 0, 'miew': 0.7234909534454346, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.07417320000000001}
+SalamanderID2025/83 {'ds': 'SalamanderID2025', 'a': 4010, 'b': 4507, 'y': 0, 'miew': 0.6687535643577576, 'oa': 'right', 'ob': 'top', 'p_same': 0.08, 'cost': 0.09705640000000001}
+SalamanderID2025/84 {'ds': 'SalamanderID2025', 'a': 4478, 'b': 4198, 'y': 0, 'miew': 0.8129700422286987, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0667766}
+SalamanderID2025/85 {'ds': 'SalamanderID2025', 'a': 4294, 'b': 4485, 'y': 0, 'miew': 0.7724552750587463, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0754172}
+SalamanderID2025/86 {'ds': 'SalamanderID2025', 'a': 4922, 'b': 5004, 'y': 0, 'miew': 0.7067264318466187, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.06452540000000001}
+SalamanderID2025/87 {'ds': 'SalamanderID2025', 'a': 4943, 'b': 4441, 'y': 0, 'miew': 0.7696244716644287, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.07322500000000001}
+SalamanderID2025/88 {'ds': 'SalamanderID2025', 'a': 4890, 'b': 4198, 'y': 0, 'miew': 0.7343186140060425, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0654646}
+SalamanderID2025/89 {'ds': 'SalamanderID2025', 'a': 5186, 'b': 3923, 'y': 0, 'miew': 0.7036944031715393, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.059124399999999994}
+SalamanderID2025/90 {'ds': 'SalamanderID2025', 'a': 5196, 'b': 5142, 'y': 0, 'miew': 0.6318560838699341, 'oa': 'right', 'ob': 'top', 'p_same': 0.04, 'cost': 0.0670602}
+SalamanderID2025/91 {'ds': 'SalamanderID2025', 'a': 4159, 'b': 5237, 'y': 0, 'miew': 0.8725162744522095, 'oa': 'top', 'ob': 'top', 'p_same': 0.02, 'cost': 0.062825}
+SalamanderID2025/92 {'ds': 'SalamanderID2025', 'a': 4062, 'b': 4025, 'y': 0, 'miew': 0.7772163152694702, 'oa': 'top', 'ob': 'top', 'p_same': 0.05, 'cost': 0.0762774}
+SalamanderID2025/93 {'ds': 'SalamanderID2025', 'a': 4086, 'b': 4820, 'y': 0, 'miew': 0.7553307414054871, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.074106}
+SalamanderID2025/94 {'ds': 'SalamanderID2025', 'a': 4914, 'b': 4198, 'y': 0, 'miew': 0.7705144882202148, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.0687286}
+SalamanderID2025/95 {'ds': 'SalamanderID2025', 'a': 5190, 'b': 5284, 'y': 0, 'miew': 0.8776187300682068, 'oa': 'top', 'ob': 'top', 'p_same': 0.04, 'cost': 0.09778060000000001}
+SalamanderID2025/96 {'ds': 'SalamanderID2025', 'a': 4830, 'b': 4321, 'y': 0, 'miew': 0.8883764147758484, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.06068520000000001}
+SalamanderID2025/97 {'ds': 'SalamanderID2025', 'a': 5246, 'b': 5142, 'y': 0, 'miew': 0.6381909847259521, 'oa': 'right', 'ob': 'top', 'p_same': 0.05, 'cost': 0.0717168}
+SalamanderID2025/99 {'ds': 'SalamanderID2025', 'a': 3923, 'b': 4065, 'y': 0, 'miew': 0.791999101638794, 'oa': 'top', 'ob': 'top', 'p_same': 0.03, 'cost': 0.0722194}
+SalamanderID2025/98 {'ds': 'SalamanderID2025', 'a': 5112, 'b': 4445, 'y': 0, 'miew': 0.6718056797981262, 'oa': 'right', 'ob': 'right', 'p_same': 0.08, 'cost': 0.07782159999999999}
+SeaTurtleID2022/0 {'ds': 'SeaTurtleID2022', 'a': 13289, 'b': 13288, 'y': 1, 'miew': 0.5201320052146912, 'oa': 'left', 'ob': 'left', 'p_same': 0.5, 'cost': 0.0337276}
+SeaTurtleID2022/2 {'ds': 'SeaTurtleID2022', 'a': 7646, 'b': 7640, 'y': 1, 'miew': 0.34129050374031067, 'oa': 'top', 'ob': 'right', 'p_same': 0.5, 'cost': 0.03266380000000001}
+FAIL SeaTurtleID2022/4 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/3 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+SeaTurtleID2022/1 {'ds': 'SeaTurtleID2022', 'a': 6389, 'b': 6391, 'y': 1, 'miew': 0.7450520396232605, 'oa': 'left', 'ob': 'topright', 'p_same': 0.55, 'cost': 0.038815}
+FAIL SeaTurtleID2022/5 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/7 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/8 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/9 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/10 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/11 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/6 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/12 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/13 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/14 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/15 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/16 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/17 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/18 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/19 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/20 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/21 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/22 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/23 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/24 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/25 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/26 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/27 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/28 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/29 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/30 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/31 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/32 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/33 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/34 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/35 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/36 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/37 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/38 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/39 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/40 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/41 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/42 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/43 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/44 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAILFAIL  SeaTurtleID2022/45SeaTurtleID2022/46  RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+
+FAIL SeaTurtleID2022/47 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/48 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/50 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/49 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/51 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/52 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/54 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/53 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/55 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/56 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/57 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/58 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/59 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/60 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/61 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/62 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/63 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/64 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/65 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/66 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/67 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/68 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/69 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/70 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/71 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/72 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/73 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/74 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/75 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/76 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/77 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/78 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/79 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/80 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/81 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/82 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/83 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/84 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/85 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/86 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/87 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/88 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/89 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/90 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/91 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/92 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/93 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/94 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/95 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/96 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/97 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/98 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL SeaTurtleID2022/99 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/0 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/1 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/2 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/3 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/4 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/5 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/6 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/7 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/8 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/10 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/9 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/11 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/12 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/13 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/14 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/15 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/16 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/17 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/18 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/19 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/20 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/21 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/22 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/23 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/24 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/25 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/26 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/27 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/28 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/29 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/30 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/31 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/32 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/33 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/34 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/35 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/36 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/38 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/37 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/39 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/40 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/41 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/42 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/43 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/44 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/45 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/46 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/47 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/48 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/49 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/50 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/51 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/52 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/53 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/54 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/56 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/55 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/57 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/58 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/59 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/60 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/61 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/62 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/63 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/64 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/65 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/66 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/67 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/68 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/69 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/70 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/71 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/72 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/73 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/74 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/75 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/76 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/77 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/78 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/79 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/80 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/81 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/82 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/83 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/84 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/85 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/86 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/87 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/88 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/89 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/90 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/92 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/91 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/93 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/94 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/95 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/96 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/97 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/98 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+FAIL TexasHornedLizards/99 RuntimeError("You've hit your 5-hour limit · resets 11:30am (Europe/Prague)")
+druh                    n  Opus acc  Opus AUC  MiewID AUC  MiewID acc*   TPR   TNR      $
+LynxID2025            100     0.830     0.997       0.127        0.500  0.66  1.00   6.17
+SalamanderID2025      100     0.970     0.999       0.129        0.520  0.94  1.00   7.79
+D:\Škola\MPV\mpv-semestralka\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+D:\Škola\MPV\mpv-semestralka\.venv\Lib\site-packages\sklearn\metrics\_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+D:\Škola\MPV\mpv-semestralka\exp\vlm_pairs100.py:118: RuntimeWarning: Mean of empty slice
+  f"{(p[y] > .5).mean():5.2f} {(p[~y] <= .5).mean():5.2f} {g.cost.sum():6.2f}")
+D:\Škola\MPV\mpv-semestralka\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+SeaTurtleID2022         3     0.333       nan         nan        0.667  0.33   nan   0.11
+mlok, pozitivní páry: stejnı pohled TPR 1.00 (n=27), shora x hlava TPR 0.87 (n=23)
+* práh zvolenı na tìche párech (pro MiewID optimistické)

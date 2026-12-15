@@ -1,0 +1,19 @@
+top 768 512 sim 0.015 pos med 9.0 neg p99.9 9.00200000000018 neg max 11 recall@>negmax 0.40 recall@>=15 0.36 fp@>=15 0 25s
+top 768 512 sim 0.03 pos med 11.0 neg p99.9 11.00100000000009 neg max 12 recall@>negmax 0.47 recall@>=15 0.42 fp@>=15 0 27s
+top 768 512 aff 0.015 pos med 10.0 neg p99.9 9.00100000000009 neg max 10 recall@>negmax 0.47 recall@>=15 0.35 fp@>=15 0 29s
+top 768 512 hom 0.02 pos med 10.5 neg p99.9 11.00100000000009 neg max 12 recall@>negmax 0.43 recall@>=15 0.39 fp@>=15 0 38s
+top 1024 1024 sim 0.015 pos med 11.0 neg p99.9 9.00100000000009 neg max 10 recall@>negmax 0.52 recall@>=15 0.44 fp@>=15 0 38s
+top 1024 1024 sim 0.03 pos med 15.0 neg p99.9 12.00200000000018 neg max 14 recall@>negmax 0.51 recall@>=15 0.51 fp@>=15 0 41s
+top 1024 1024 aff 0.015 pos med 12.0 neg p99.9 9.00100000000009 neg max 10 recall@>negmax 0.55 recall@>=15 0.43 fp@>=15 0 43s
+top 1024 1024 hom 0.02 pos med 14.0 neg p99.9 12.0 neg max 12 recall@>negmax 0.54 recall@>=15 0.49 fp@>=15 0 64s
+top 1536 2048 sim 0.015 pos med 11.0 neg p99.9 10.00100000000009 neg max 11 recall@>negmax 0.49 recall@>=15 0.45 fp@>=15 0 64s
+top 1536 2048 sim 0.03 pos med 15.0 neg p99.9 14.00100000000009 neg max 15 recall@>negmax 0.49 recall@>=15 0.51 fp@>=15 1 69s
+top 1536 2048 aff 0.015 pos med 12.0 neg p99.9 10.00100000000009 neg max 11 recall@>negmax 0.51 recall@>=15 0.47 fp@>=15 0 74s
+Traceback (most recent call last):
+  File "D:\Škola\MPV\mpv-semestralka\exp\sal_sameview.py", line 23, in <module>
+    sp = np.array([inliers(F[a],F[b],model=model,thr=thr) for a,b in P]); sn = np.array([inliers(F[a],F[b],model=model,thr=thr) for a,b in N])
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Škola\MPV\mpv-semestralka\exp\sal_xview.py", line 24, in inliers
+    S = da @ db.T; j = S.argmax(1); i2 = S.argmax(0); srt = np.sort(S, 1)
+                                         ^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.78 MiB for an array with shape (868, 841) and data type float32

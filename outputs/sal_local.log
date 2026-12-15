@@ -1,0 +1,23 @@
+extracted 2077 66 s; median keypoints 287.0
+bottom 3
+  match 0 3
+bottom verified 3 73 s
+left 3
+  match 0 3
+left verified 3 73 s
+right 896
+  match 0 896
+  match 200 896
+  match 400 896
+  match 600 896
+  match 800 896
+right verified 24367 169 s
+top 1175
+  match 0 1175
+  match 200 1175
+  match 400 1175
+  match 600 1175
+  match 800 1175
+  match 1000 1175
+top verified 32202 315 s
+done 316 s

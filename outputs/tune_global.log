@@ -1,0 +1,54 @@
+LynxID2025 done
+SalamanderID2025 done
+SeaTurtleID2022 done
+        ds    w  t_known  t_new   mean    std
+LynxID2025 0.25     0.50   0.25 0.2793 0.2115
+LynxID2025 0.25     0.60   0.35 0.2830 0.1516
+LynxID2025 0.25     0.55   0.30 0.2837 0.1626
+LynxID2025 0.00     0.65   0.40 0.2951 0.1108
+LynxID2025 0.00     0.60   0.35 0.3149 0.1402
+LynxID2025 best per weight: {0.0: 0.315, 0.25: 0.284, 0.5: 0.266, 0.75: 0.227, 1.0: 0.216} 
+
+              ds    w  t_known  t_new   mean    std
+SalamanderID2025 0.25     0.70   0.65 0.1341 0.0342
+SalamanderID2025 0.00     0.80   0.70 0.1403 0.0305
+SalamanderID2025 0.25     0.70   0.60 0.1441 0.0192
+SalamanderID2025 0.00     0.70   0.65 0.1451 0.0331
+SalamanderID2025 0.00     0.75   0.65 0.1459 0.0397
+SalamanderID2025 best per weight: {0.0: 0.146, 0.25: 0.144, 0.5: 0.104, 0.75: 0.099, 1.0: 0.092} 
+
+             ds    w  t_known  t_new   mean    std
+SeaTurtleID2022 0.25     1.10   0.40 0.8177 0.0312
+SeaTurtleID2022 0.50     1.10   0.40 0.8193 0.0260
+SeaTurtleID2022 0.25     0.55   0.40 0.8254 0.0246
+SeaTurtleID2022 0.50     1.10   0.35 0.8283 0.0324
+SeaTurtleID2022 0.25     1.10   0.45 0.8307 0.0167
+SeaTurtleID2022 best per weight: {0.0: 0.761, 0.25: 0.831, 0.5: 0.828, 0.75: 0.774, 1.0: 0.75} 
+
+{
+  "LynxID2025": {
+    "w": 0.0,
+    "t_known": 0.6,
+    "t_new": 0.35,
+    "val_ari": 0.3149
+  },
+  "SalamanderID2025": {
+    "w": 0.0,
+    "t_known": 0.75,
+    "t_new": 0.65,
+    "val_ari": 0.1459
+  },
+  "SeaTurtleID2022": {
+    "w": 0.25,
+    "t_known": 1.1,
+    "t_new": 0.45,
+    "val_ari": 0.8307
+  },
+  "TexasHornedLizards": {
+    "w": 0.0,
+    "t_known": 0.75,
+    "t_new": 0.65,
+    "val_ari": null,
+    "note": "copied from salamander"
+  }
+}

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnimalCLEF26 prezentace</title>
+<meta name="claude:search" content="Presentation of a semester project on recognising individual animals in photos (AnimalCLEF 2026). Arrow keys move through twelve slides: title and outline, the task with photos of four species, a four-step solution, a 3D map of test photos that zooms into one fire salamander and its spot matches, then Kaggle results, dead ends and lessons learned. Dark night scene with coloured dots and large figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: slides for an 8-minute talk, large type, a few short points per slide, the speaker says the rest
+   IDEA from four species to one salamander: photos of the task → four steps → a star map of species → one salamander → its spots
+   PICTURE photos of the animals, and one 3D scene that the camera dives into between slides
+   COLOUR night #0b0f14 in both themes, light ink, species colours from the cluster map, cyan for spot matches
+   TYPE Figtree 800 headings + Figtree text, sizes follow the canvas height
+   LAYOUT wide screen: main text alternates left and right, big figures on the other side, scene in the middle; phone: scene on top, text below */
+:root{color-scheme:dark;--bg:#0b0f14;--ink:#e8edf2;--mute:#a3afbe;--rule:#2a3848;--sal:#ff5a4f;--match:#6fe7ff;--mw:clamp(340px,32vw,580px);--aw:clamp(240px,22vw,400px);--xw:clamp(320px,38vw,720px);--g:clamp(24px,3vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;opacity:0}
+.scrim{position:fixed;top:0;bottom:0;width:calc(var(--mw) + 280px);pointer-events:none;opacity:0}
+.scrim.l{left:0;background:linear-gradient(90deg,rgba(11,15,20,.94) 0,rgba(11,15,20,.8) calc(var(--mw) + 40px),rgba(11,15,20,0))}
+.scrim.r{right:0;background:linear-gradient(270deg,rgba(11,15,20,.94) 0,rgba(11,15,20,.8) calc(var(--mw) + 40px),rgba(11,15,20,0))}
+#edges,#matches{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#matches{z-index:2000}
+#edges text{font:800 17px Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:6px;fill:var(--ink)}
+#edges .hit{cursor:pointer;stroke:transparent;stroke-width:24px}
+.ph{position:fixed;left:0;top:0;border-radius:10px;opacity:0;will-change:transform;pointer-events:none}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 0 0 2px var(--c,#fff),0 10px 34px rgba(0,0,0,.6);background:#111}
+.ph .cap{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:7px;font-size:clamp(14px,1.9vh,18px);font-weight:600;white-space:nowrap;background:rgba(11,15,20,.88);padding:1px 8px;border-radius:5px;font-variant-numeric:tabular-nums}
+.slide{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:3000}
+.slide[data-i="0"]{opacity:1}
+.col{position:absolute;top:clamp(24px,5vh,56px);bottom:88px;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;scrollbar-width:none}
+.slide.on .col{pointer-events:auto}
+.main{width:var(--mw)}
+.aux{width:var(--aw)}
+.media{width:var(--xw)}
+.left{left:max(var(--g),env(safe-area-inset-left,0px))}
+.right{right:max(var(--g),env(safe-area-inset-right,0px))}
+.wide{left:max(var(--g),env(safe-area-inset-left,0px));right:max(var(--g),env(safe-area-inset-right,0px))}
+.kicker{color:var(--mute);font-size:clamp(15px,2.3vh,22px);font-weight:600;margin:0 0 .6em}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.02;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(38px,min(4.8vw,9vh),88px)}
+h2{font-size:clamp(32px,min(4vw,7.6vh),72px)}
+h3{font-weight:800;line-height:1.15}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:.55em;font-size:clamp(18px,min(1.7vw,3.35vh),30px);line-height:1.25}
+.pts li{position:relative;padding-left:1.05em}
+.pts li::before{content:"";position:absolute;left:0;top:.42em;width:.42em;height:.42em;border-radius:50%;background:var(--acc,var(--sal))}
+.pts b{font-weight:800}
+.pts .m{color:var(--mute)}
+.wide .pts{font-size:clamp(17px,min(1.45vw,2.9vh),26px)}
+.stats{display:grid;border-top:3px solid var(--ink)}
+.stats div{padding:.55em 0;border-bottom:1px solid var(--rule)}
+.stats b{display:block;font-size:clamp(32px,min(3.4vw,7vh),64px);font-weight:800;line-height:1.02;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stats span{display:block;font-size:clamp(15px,min(1.25vw,2.5vh),22px);color:var(--mute);line-height:1.25;margin-top:.15em}
+.stats.row{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 .9em}
+.stats.row div+div{padding-left:.6em;border-left:1px solid var(--rule)}
+.stats.row b{font-size:clamp(26px,min(2.6vw,5.4vh),48px)}
+.legend{list-style:none;margin:0 0 1em;padding:0;border-top:3px solid var(--ink)}
+.legend li{display:grid;grid-template-columns:.7em minmax(0,1fr) auto;gap:.6em;align-items:center;padding:.45em 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,min(1.5vw,3vh),26px)}
+.legend i{width:.7em;height:.7em;border-radius:50%}
+.legend b{font-weight:800;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:clamp(15px,min(1.2vw,2.4vh),20px);margin:0;line-height:1.35}
+.key{display:flex;gap:1.2em;flex-wrap:wrap;font-size:clamp(15px,2.2vh,19px);color:var(--mute);margin:1em 0 0}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:26px;height:0;border-top:3px solid var(--match)}
+.key i.out{border-top:1px solid rgba(255,90,79,.8)}
+.pairnav{display:flex;gap:8px;margin:1em 0 0;flex-wrap:wrap}
+/* slide 1: four species */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end;margin:0 0 clamp(18px,3.6vh,40px)}
+.title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,80px);align-items:center}
+.title h1{font-size:clamp(40px,min(5vw,9.5vh),96px);margin:0 0 .35em}
+.title .author{font-size:clamp(22px,min(2.4vw,4.6vh),44px);color:var(--ink);font-weight:700;margin:0 0 1.1em}
+.sp-dots{display:flex;flex-wrap:wrap;gap:.5em 1.3em;color:var(--mute);font-size:clamp(15px,min(1.3vw,2.6vh),22px);font-weight:600}
+.sp-dots span{display:flex;align-items:center;gap:.45em}.sp-dots span::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c)}
+.title figure{margin:0}.title img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:12px}
+.title figcaption{margin-top:.6em;color:var(--mute);font-size:clamp(13px,min(1vw,2vh),17px)}
+.outline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vh,34px) clamp(24px,4vw,80px);max-width:1500px}
+.outline button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.8em;width:100%;padding:.5em 0;border-top:2px solid var(--rule);font-size:clamp(22px,min(2.2vw,4.4vh),42px);font-weight:800;line-height:1.1}
+.outline button:hover{border-top-color:var(--ink)}.outline button:focus-visible{outline:2px solid var(--match);outline-offset:4px}
+.outline button b{display:grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.75em}
+.outline small{display:block;margin-top:.25em;color:var(--mute);font-weight:600;font-size:.5em;line-height:1.3}
+.author{margin:.45em 0 0;font-size:clamp(18px,min(1.8vw,3.4vh),32px);font-weight:600;color:var(--mute)}
+.agenda{list-style:none;margin:0 0 clamp(14px,2.6vh,32px);padding:0;display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,16px)}
+.agenda button{display:flex;align-items:center;gap:.55em;min-height:0;padding:.35em .9em .35em .4em;border-radius:999px;background:#111821;border:1px solid var(--rule);font-size:clamp(14px,min(1.15vw,2.3vh),20px);font-weight:600}
+.agenda button b{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:.85em}
+.cols3.lessons .pts{font-size:clamp(22px,min(2.2vw,4.4vh),40px);gap:1em;line-height:1.3}
+.cols3.lessons h3{font-size:clamp(24px,min(2.2vw,4.2vh),40px);margin-bottom:.8em}
+.intro h1{font-size:clamp(36px,min(4.2vw,7.6vh),80px);margin:0}
+.species{display:flex;gap:clamp(10px,1.2vw,22px);width:100%;max-width:calc(50vh * 3.53 + 66px)}
+.species figure{margin:0;flex:var(--a) 1 0;min-width:0}
+.species img{display:block;width:100%;height:auto;aspect-ratio:var(--a);object-fit:cover;border-radius:10px;background:#000;box-shadow:0 0 0 2px var(--c)}
+.species figcaption{display:flex;justify-content:space-between;gap:.5em;margin-top:.4em;font-size:clamp(15px,min(1.3vw,2.6vh),22px);font-weight:600}
+.species figcaption b{font-weight:800;font-variant-numeric:tabular-nums}
+/* slide 2: four steps */
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.2vw,40px)}
+.step{border-top:3px solid var(--ink);padding-top:.7em}
+.step .pic{height:clamp(140px,37vh,420px);border-radius:10px;overflow:hidden;background:#111821;margin-bottom:.8em}
+.step .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.step .pic.fit{background:none}.step .pic.fit img{object-fit:contain}
+.step .pic.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
+.step .pic.four img{min-height:0}
+.step .pic svg{display:block;width:100%;height:100%}
+.step .pic.nn{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:8px;background:none;border-radius:0}
+.nn .q{position:relative;min-height:0}.nn .q img{border-radius:10px}
+.nn .q span{position:absolute;left:6px;top:6px;background:rgba(11,15,20,.85);padding:1px 8px;border-radius:5px;font-size:clamp(12px,1vw,15px);font-weight:700}
+.nn ol{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;min-height:0}
+.nn li{display:grid;grid-template-columns:minmax(0,auto) minmax(5.2em,1fr);gap:8px;align-items:center;min-height:0}
+.step .pic.nn li img{height:100%;width:auto;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 0 0 2px var(--k);min-height:0}
+.nn li b{display:block;font-weight:800;font-size:clamp(15px,min(1.35vw,2.6vh),24px);line-height:1;color:var(--k);font-variant-numeric:tabular-nums}
+.nn li small{display:block;color:var(--mute);font-size:clamp(10px,min(.8vw,1.6vh),14px);line-height:1.2;margin-top:.2em}
+.step h3{font-size:clamp(19px,min(1.6vw,3.1vh),28px);margin:0 0 .5em}
+.step .pts{font-size:clamp(15px,min(1.25vw,2.6vh),23px);gap:.4em}
+/* dead ends: VLM + hand-crafted, revealed step by step */
+.dead{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(24px,3vw,60px);align-items:start}
+.dh{font-size:clamp(22px,min(2vw,3.8vh),36px);margin:0 0 .5em;padding-top:.4em;border-top:3px solid var(--ink)}
+.dl{font-size:clamp(13px,min(1.1vw,2.2vh),21px);gap:.4em}
+.dl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:.8em;padding-left:0}
+.dl li::before{display:none}
+.dl li>span{color:var(--mute);font-weight:600}
+.dl b{font-weight:800;font-variant-numeric:tabular-nums}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,30px);margin-top:clamp(10px,1.8vh,26px)}
+.slide[data-i="10"] h2{font-size:clamp(28px,min(3.2vw,6.2vh),60px);margin-bottom:.3em}
+.slide[data-i="10"] .kicker{margin-bottom:.3em}
+.nw{white-space:nowrap}
+.fbox{background:#111821;border-radius:10px;padding:clamp(10px,1.4vh,18px) clamp(12px,1vw,20px)}
+.ft{margin:0 0 .5em;color:var(--mute);font-weight:600;font-size:clamp(13px,min(1vw,2.1vh),18px);text-transform:uppercase;letter-spacing:.06em}
+.prompt{margin:0;font:500 clamp(10px,min(.8vw,1.6vh),15px)/1.45 ui-monospace,Consolas,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt mark,.fbox .path mark{background:var(--sal);color:#0b0f14;border-radius:3px;padding:0 .2em}
+.fn{margin:.6em 0 0;font-size:clamp(13px,min(1vw,2.1vh),18px);color:var(--mute)}.fn b{color:var(--ink)}
+.fbox .path.big{display:inline-block;font-size:clamp(12px,min(.9vw,1.9vh),16px);margin:0 0 .7em;color:#6fe7ff}
+.res b{display:block;font-size:clamp(26px,min(2.6vw,5.2vh),48px);font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res span{display:block;color:var(--mute);font-size:clamp(13px,min(1vw,2.1vh),18px);margin:.3em 0 .7em}
+.ex{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.8em;align-items:center}
+.ex img{display:block;width:100%;height:auto;max-height:11vh;object-fit:contain;object-position:left center;border-radius:6px}
+.ex p{margin:0;font-size:clamp(12px,min(.95vw,2vh),17px);color:var(--mute);line-height:1.3}.ex b{color:var(--ink)}
+.hc{display:block;width:100%;height:clamp(90px,24vh,320px);object-fit:cover;border-radius:10px;margin-bottom:.9em}
+.frag{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+.frag.in{opacity:1;transform:none;pointer-events:auto}
+.print .nav,.print .hint{display:none!important}.print .frag{opacity:1;transform:none;transition:none}
+/* results, dead ends, lessons */
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vh,44px) clamp(24px,3.5vw,64px)}
+.card{border-top:3px solid var(--ink);padding-top:.7em}
+.card.im{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(14px,1.4vw,26px);align-items:start}
+.card.im img{display:block;width:100%;height:auto;max-height:30vh;object-fit:contain;object-position:right top;border-radius:8px}
+.card b{display:block;font-size:clamp(28px,min(2.8vw,5.6vh),52px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card h3,.cols3 h3{font-size:clamp(19px,min(1.6vw,3.1vh),28px);margin:.3em 0 .25em}
+.card p{margin:0;color:var(--mute);font-size:clamp(15px,min(1.2vw,2.5vh),21px);line-height:1.3}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px)}
+.cols3 h3{margin:0 0 .5em;padding-top:.45em;border-top:3px solid var(--acc,var(--ink))}
+.cols3 .big{display:block;font-size:clamp(30px,min(3.4vw,6.6vh),62px);font-weight:800;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols3 .sub{display:block;color:var(--mute);font-size:clamp(14px,min(1.2vw,2.4vh),20px);line-height:1.3;margin:.3em 0 1.1em;min-height:2.6em}
+.cols3 .pts{font-size:clamp(17px,min(1.65vw,3.2vh),29px);gap:.75em}
+.path{font:600 .95em ui-monospace,Consolas,monospace;color:var(--ink);background:#111821;border-radius:5px;padding:.1em .4em;white-space:nowrap}
+.path mark{background:var(--sal);color:#0b0f14;border-radius:3px;padding:0 .2em}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1em .9em;align-items:center;font-size:clamp(17px,min(1.6vw,3.1vh),30px)}
+.bars .track{position:relative;height:clamp(24px,5.2vh,50px);background:rgba(255,255,255,.05);border-radius:4px}
+.bars .track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#6b7a8c;border-radius:0 4px 4px 0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bars .track::after{content:"";position:absolute;top:-.45em;bottom:-.45em;left:70.4%;border-left:2px dashed var(--ink);opacity:.75}
+.slide.on .bars .track i{width:calc(var(--v) * 100%)}
+.bars .hi i{background:var(--sal)}
+.bars b{font-weight:800;font-variant-numeric:tabular-nums}
+.sp4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vh,28px) clamp(14px,1.6vw,28px)}
+.sp4 figure{margin:0}
+.sp4 img{display:block;width:100%;height:clamp(90px,24vh,270px);object-fit:cover;border-radius:10px;background:#000;box-shadow:0 0 0 2px var(--c)}
+.sp4 figcaption{display:flex;justify-content:space-between;gap:.5em;margin-top:.45em;font-size:clamp(15px,min(1.35vw,2.7vh),24px);font-weight:600}
+.sp4 figcaption b{font-weight:800;font-variant-numeric:tabular-nums}
+.mini{position:relative;display:block;height:clamp(8px,1.4vh,12px);margin-top:.35em;background:rgba(255,255,255,.06);border-radius:3px}
+.mini i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0;background:var(--c)}
+.mini i:first-child{z-index:1;background:#6b7a8c;box-shadow:2px 0 0 var(--bg)}
+button{font:inherit;font-size:16px;color:var(--ink);background:rgba(17,24,33,.92);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--match);outline-offset:2px}
+.nav{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;z-index:3100}
+.dots{display:flex;gap:7px;margin-right:6px}
+.dots button{position:relative;min-width:0;min-height:0;width:12px;height:12px;padding:0;border-radius:50%;background:#2a3645;border:0}
+.dots button::after{content:"";position:absolute;inset:-16px -3px}
+.dots button[aria-current=true]{background:var(--ink)}
+.hint{position:fixed;left:max(var(--g),env(safe-area-inset-left,0px));bottom:max(26px,env(safe-area-inset-bottom,0px));color:var(--mute);font-size:15px;transition:opacity .6s;z-index:3100;margin:0}
+.load{position:fixed;left:50%;top:20px;transform:translateX(-50%);color:var(--mute);font-size:15px;margin:0}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step .pic{height:clamp(100px,16vh,180px)}}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .card.im,.dead,.vrow,.ex{grid-template-columns:minmax(0,1fr)}
+  .grid2,.cards,.cols3,.steps,.intro,.title,.outline{grid-template-columns:minmax(0,1fr)}
+  .species{flex-wrap:wrap}.species figure{flex-basis:40%}
+  .scrim.l{left:0;right:0;width:auto;top:auto;height:62%;background:linear-gradient(0deg,rgba(11,15,20,.97) 0,rgba(11,15,20,.92) 70%,rgba(11,15,20,0))}
+  .scrim.r{display:none}
+  .slide{top:auto;height:48%;overflow:auto;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right,0px)) 76px max(16px,env(safe-area-inset-left,0px))}
+  .slide.text{top:0;height:auto;padding-top:20px}
+  .slide.on{pointer-events:auto}
+  .col{position:static;width:auto;display:block;overflow:visible;margin:0 0 18px}
+  .slide .aux{order:2}
+  h1{font-size:clamp(30px,8vw,44px)}h2{font-size:clamp(26px,7vw,38px)}
+  .pts{font-size:17px}
+  .stats b{font-size:clamp(26px,7vw,36px)}
+  .hint{display:none}
+  .nav{right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.hint,.bars .track i,.frag{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="3D map of the test photos"></canvas>
+<div class="scrim l" id="scl"></div>
+<div class="scrim r" id="scr"></div>
+<svg id="edges" aria-hidden="true"></svg>
+<div id="photos"></div>
+<svg id="matches" aria-hidden="true"></svg>
+
+<section class="slide text on" data-i="0">
+  <div class="col wide">
+    <div class="title">
+      <div>
+        <p class="kicker">MPV semester project · University of West Bohemia · AnimalCLEF 2026</p>
+        <h1>Recognising individual animals in photos</h1>
+        <p class="author">David Král</p>
+        <div class="sp-dots"><span style="--c:#ffb400">lynx</span><span style="--c:#ff5a4f">salamander</span><span style="--c:#2fd08a">sea turtle</span><span style="--c:#5b93ff">lizard</span></div>
+      </div>
+      <figure><img src="img/match.jpg" alt="Two photos of one fire salamander with lines joining matching spots"><figcaption>one salamander, two photos: matching spots</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="slide text" data-i="1">
+  <div class="col wide">
+    <p class="kicker">Outline</p>
+    <h2>What's in this talk</h2>
+    <ol class="outline">
+      <li><button type="button" data-go="2"><b>1</b><span>Task<small>four species, individuals, ARI</small></span></button></li>
+      <li><button type="button" data-go="3"><b>2</b><span>Solution<small>four steps, tuned per species</small></span></button></li>
+      <li><button type="button" data-go="4"><b>3</b><span>One salamander up close<small>3D map of test photos, spot matches</small></span></button></li>
+      <li><button type="button" data-go="9"><b>4</b><span>Results<small>Kaggle score, per species</small></span></button></li>
+      <li><button type="button" data-go="10"><b>5</b><span>Tried and dropped<small>VLM, hand-crafted patterns</small></span></button></li>
+      <li><button type="button" data-go="11"><b>6</b><span>What I learned<small>lessons for next time</small></span></button></li>
+    </ol>
+  </div>
+</section>
+<section class="slide text" data-i="2" style="--acc:#e8edf2">
+  <div class="col wide">
+    <p class="kicker">Task</p>
+    <div class="intro">
+      <h1>Recognise the individual, not just the species</h1>
+      <ul class="pts">
+        <li><b>2,409</b> test photos of <b>4</b> species</li>
+        <li>group them into individual animals</li>
+        <li>number of animals unknown; some are known from training photos</li>
+        <li>score: <b>ARI</b> per species, averaged</li>
+      </ul>
+    </div>
+    <div class="species">
+      <figure style="--c:#ffb400;--a:1"><img src="img/lynx.jpg" alt="Eurasian lynx, segmented camera-trap photo"><figcaption>Eurasian lynx<b>946</b></figcaption></figure>
+      <figure style="--c:#ff5a4f;--a:.631"><img src="img/salamander.jpg" alt="Fire salamander seen from above"><figcaption>Fire salamander<b>689</b></figcaption></figure>
+      <figure style="--c:#2fd08a;--a:1.217"><img src="img/turtle.jpg" alt="Head of a loggerhead turtle under water"><figcaption>Loggerhead turtle<b>500</b></figcaption></figure>
+      <figure style="--c:#5b93ff;--a:.681"><img src="img/lizard.jpg" alt="Belly of a Texas horned lizard held in a hand"><figcaption>Texas horned lizard<b>274</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide text" data-i="3">
+  <div class="col wide">
+    <p class="kicker">Solution</p>
+    <h2>Four steps, tuned per species</h2>
+    <div class="steps">
+      <div class="step" style="--acc:#ffb400">
+        <div class="pic nn" role="img" aria-label="A turtle photo and its three nearest photos by MiewID cosine similarity: the same turtle on another day 0.70 and 0.65, a different turtle 0.58">
+          <div class="q"><img src="img/glob_q.jpg" alt=""><span>query</span></div>
+          <ol>
+            <li style="--k:#2fd08a"><img src="img/glob_1.jpg" alt=""><div><b>0.70</b><small>same turtle, other day</small></div></li>
+            <li style="--k:#2fd08a"><img src="img/glob_2.jpg" alt=""><div><b>0.65</b><small>same turtle, other day</small></div></li>
+            <li style="--k:#ff5a4f"><img src="img/glob_3.jpg" alt=""><div><b>0.58</b><small>different turtle</small></div></li>
+          </ol>
+        </div>
+        <h3>1 · Global similarity</h3>
+        <ul class="pts"><li><b>MiewID</b> re-ID embedding</li><li>fine-tuned per species (ArcFace)</li><li>cosine similarity of every pair</li></ul>
+      </div>
+      <div class="step" style="--acc:#6fe7ff">
+        <div class="pic fit"><img src="img/match.jpg" alt="Two salamander photos with lines between matching spots"></div>
+        <h3>2 · Local pattern matching</h3>
+        <ul class="pts"><li>keypoints on the pattern (RootSIFT, ALIKED + LightGlue)</li><li><b>RANSAC</b> keeps one consistent transform</li><li>inlier count = evidence</li></ul>
+      </div>
+      <div class="step" style="--acc:#ff5a4f">
+        <div class="pic"><svg viewBox="0 0 320 180" role="img" aria-label="Test photos linked to two known individuals from training, the rest grouped into new individuals">
+          <rect x="10" y="14" width="96" height="152" rx="10" fill="none" stroke="#2a3848" stroke-width="2"/>
+          <text x="58" y="34" fill="#a3afbe" font-size="13" font-family="Figtree,sans-serif" text-anchor="middle">training</text>
+          <circle cx="40" cy="70" r="9" fill="#ffb400"/><circle cx="66" cy="60" r="9" fill="#ffb400"/>
+          <circle cx="44" cy="128" r="9" fill="#2fd08a"/><circle cx="72" cy="138" r="9" fill="#2fd08a"/>
+          <g stroke="#e8edf2" stroke-width="1.6" opacity=".7"><line x1="75" y1="60" x2="160" y2="52"/><line x1="75" y1="62" x2="168" y2="88"/><line x1="81" y1="138" x2="160" y2="140"/></g>
+          <circle cx="166" cy="52" r="8" fill="#ffb400"/><circle cx="174" cy="88" r="8" fill="#ffb400"/><circle cx="166" cy="140" r="8" fill="#2fd08a"/>
+          <ellipse cx="262" cy="64" rx="40" ry="30" fill="none" stroke="#ff5a4f" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="246" cy="58" r="8" fill="#ff5a4f"/><circle cx="276" cy="52" r="8" fill="#ff5a4f"/><circle cx="266" cy="80" r="8" fill="#ff5a4f"/>
+          <circle cx="258" cy="140" r="8" fill="#4c5a6b"/>
+          <text x="262" y="112" fill="#a3afbe" font-size="13" font-family="Figtree,sans-serif" text-anchor="middle">new</text>
+          <text x="258" y="170" fill="#a3afbe" font-size="13" font-family="Figtree,sans-serif" text-anchor="middle">alone</text>
+        </svg></div>
+        <h3>3 · Decide who is who</h3>
+        <ul class="pts"><li>similarity = global + local</li><li>match to <b>known</b> individuals</li><li>the rest → agglomerative clustering</li></ul>
+      </div>
+      <div class="step" style="--acc:#2fd08a">
+        <div class="pic four"><img src="img/lynx.jpg" alt=""><img src="img/salamander.jpg" alt=""><img src="img/turtle.jpg" alt=""><img src="img/lizard.jpg" alt=""></div>
+        <h3>4 · Tune per species</h3>
+        <ul class="pts"><li>local validation that mimics the test</li><li>turtles: max <b>5</b> photos per individual</li><li>lizards, no labels: threshold from a mirror test</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-i="4" style="--acc:#e8edf2">
+  <div class="col main left">
+    <p class="kicker">All test photos in MiewID space</p>
+    <h2>Species separate by themselves</h2>
+    <ul class="pts">
+      <li>each dot = one test photo (t-SNE 3D)</li>
+      <li>species from 5 nearest neighbours: <b>100%</b></li>
+      <li>the hard part is <b>inside</b> a species</li>
+    </ul>
+  </div>
+  <div class="col aux right">
+    <p class="kicker">Photos per species</p>
+    <ul class="legend">
+      <li><i style="background:#ffb400"></i><span>Eurasian lynx</span><b>946</b></li>
+      <li><i style="background:#ff5a4f"></i><span>Fire salamander</span><b>689</b></li>
+      <li><i style="background:#2fd08a"></i><span>Loggerhead turtle</span><b>500</b></li>
+      <li><i style="background:#5b93ff"></i><span>Texas horned lizard</span><b>274</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-i="5">
+  <div class="col aux left">
+    <div class="stats">
+      <div><b>689</b><span>salamander photos</span></div>
+      <div><b id="f-cl">556</b><span>predicted individuals, true 538</span></div>
+      <div><b id="f-single">472</b><span>photos left alone (grey)</span></div>
+      <div><b>0.52</b><span>ARI on local validation, before 0.15</span></div>
+    </div>
+  </div>
+  <div class="col main right">
+    <p class="kicker">Close-up · fire salamander</p>
+    <h2>How salamanders cluster</h2>
+    <ul class="pts">
+      <li>colour = predicted individual</li>
+      <li><b>line</b> = photo → centre of its individual</li>
+      <li><b>long lines</b>: top view + head close-up, joined through a known individual</li>
+      <li class="m">similarity: rotated MiewID + RootSIFT on yellow spots</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-i="6">
+  <div class="col main left">
+    <p class="kicker">One predicted individual</p>
+    <h2>One salamander, six photos</h2>
+    <ul class="pts">
+      <li>photographed 6× over <b id="ind-span">13 months</b></li>
+      <li id="ind-dates" class="m">18 Oct 2022 – 11 Nov 2023</li>
+      <li>held differently every time</li>
+      <li>close in space → <b>one cluster</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-i="7">
+  <div class="col aux left">
+    <div class="stats">
+      <div><b id="a-pairs">15 / 15</b><span id="a-range">pairs with ≥ 15 matches (17–37)</span></div>
+      <div><b id="a-miew">0.48–0.74</b><span>MiewID similarity alone</span></div>
+      <div><b id="a-old">5 → 1</b><span>clusters: MiewID only → with local matching</span></div>
+    </div>
+  </div>
+  <div class="col main right">
+    <p class="kicker">Links between the photos</p>
+    <h2>What links the photos</h2>
+    <ul class="pts">
+      <li><b>line</b> = pair with matching spots</li>
+      <li><b>number</b> = points that fit after RANSAC</li>
+      <li>from <b>15 matches</b> a pair is right 98% of the time</li>
+      <li class="m">click a line to open the pair</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-i="8">
+  <div class="col main left">
+    <p class="kicker" id="p-dates">4 Nov 2022 → 11 Nov 2023</p>
+    <h2>Why it is the same salamander</h2>
+    <div class="stats row">
+      <div><b id="p-inl">36</b><span>matches after RANSAC</span></div>
+      <div><b id="p-days">372</b><span>days apart</span></div>
+      <div><b id="p-miew">0.57</b><span>MiewID similarity</span></div>
+    </div>
+    <ul class="pts">
+      <li>yellow-spot mask by colour</li>
+      <li>RootSIFT keypoints, mutual nearest pairs</li>
+      <li>RANSAC: one shift, rotation and scale for all</li>
+    </ul>
+    <div class="key"><span><i></i>match that fits</span><span><i class="out"></i>rejected pair</span></div>
+    <div class="pairnav"><button id="pprev" type="button">Previous pair</button><button id="pnext" type="button">Next pair</button></div>
+  </div>
+</section>
+
+<section class="slide text" data-i="9" style="--acc:#e8edf2">
+  <div class="col wide">
+    <p class="kicker">Results · Kaggle, public leaderboard</p>
+    <h2>From 0.21 to 0.74</h2>
+    <div class="grid2">
+      <div>
+        <div class="bars" role="img" aria-label="Kaggle score: baseline 0.206, global MiewID 0.327, with local matching 0.696, with fine-tuning 0.743. Winner of AnimalCLEF 2026: 0.704.">
+          <span>Organisers' baseline</span><span class="track" style="--v:.206"><i></i></span><b>0.206</b>
+          <span>Global MiewID + clustering</span><span class="track" style="--v:.327"><i></i></span><b>0.327</b>
+          <span>+ local pattern matching</span><span class="track" style="--v:.696"><i></i></span><b>0.696</b>
+          <span>+ fine-tuning, turtles ≤ 5</span><span class="track hi" style="--v:.743"><i></i></span><b>0.743</b>
+        </div>
+        <p class="note" style="margin-top:1.1em">Dashed: winner of the original AnimalCLEF 2026, <b>0.704</b> (private LB). Scale 0–1 = mean ARI over 4 species.</p>
+        <div class="stats row" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(18px,4vh,44px) 0 0">
+          <div><b>0.743</b><span>best submission, public LB</span></div>
+          <div><b>3.6×</b><span>the organisers' baseline</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">ARI per species from probes: <span style="color:var(--ink)">grey</span> global only → <span style="color:var(--ink)">colour</span> + local matching</p>
+        <div class="sp4">
+          <figure style="--c:#ffb400"><img src="img/lynx.jpg" alt=""><figcaption>Lynx<b>0.23 → 0.51</b></figcaption><span class="mini" role="img" aria-label="Lynx 0.23 to 0.51"><i style="width:23%"></i><i style="width:51%"></i></span></figure>
+          <figure style="--c:#ff5a4f"><img src="img/salamander.jpg" alt=""><figcaption>Salamander<b>0.12 → 0.55</b></figcaption><span class="mini" role="img" aria-label="Salamander 0.12 to 0.55"><i style="width:12%"></i><i style="width:55%"></i></span></figure>
+          <figure style="--c:#2fd08a"><img src="img/turtle.jpg" alt=""><figcaption>Turtle<b>0.64 → 0.81</b></figcaption><span class="mini" role="img" aria-label="Turtle 0.64 to 0.81"><i style="width:64%"></i><i style="width:81%"></i></span></figure>
+          <figure style="--c:#5b93ff"><img src="img/lizard.jpg" alt=""><figcaption>Lizard<b>0.32 → 0.93</b></figcaption><span class="mini" role="img" aria-label="Lizard 0.32 to 0.93"><i style="width:32%"></i><i style="width:93%"></i></span></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide text" data-i="10">
+  <div class="col wide">
+    <p class="kicker">Dead ends · interesting, but the final solution is better</p>
+    <h2>Tried and dropped</h2>
+    <div class="dead">
+      <div class="dv">
+        <h3 class="dh">Large VLM as a pair judge</h3>
+        <ul class="pts dl">
+          <li><span>Models</span><div><b>Claude Opus</b> (via Claude Code CLI) · <b>Gemma 4 26B</b> (school server)</div></li>
+          <li><span>Task</span><div>two photos → probability <b>p_same</b> (0–1) + short reason</div></li>
+          <li><span>First results</span><div>Opus accuracy <b>0.90 / 0.90 / 1.00</b> (lynx / salamander / turtle), hard lynx pairs <b>AUC 0.997</b> · Gemma ≈ chance (0.45–0.59)</div></li>
+          <li><span>Cost</span><div><b>≈ $0.06</b> and <b>~7 s</b> per pair (Opus); subscription limit hit after ~200 pairs</div></li>
+          <li><span>Scale</span><div><b>every pair</b> is needed: 0.85 M test × test + 8.1 M test × gallery → <b class="nw">≈ $530k, ~6 months</b></div></li>
+        </ul>
+        <div class="vrow">
+          <div class="frag fbox">
+            <p class="ft">What the model received</p>
+<pre class="prompt">You are an expert in photo identification of
+individual animals (lynx). Decide whether the two
+images show the SAME individual.
+Image A: …/LynxID2025/train/<mark>81</mark>/b7b57a9a….jpg
+Image B: …/LynxID2025/train/<mark>81</mark>/e70af3ad….jpg
+Compare the spot / rosette pattern of the coat…
+→ {"p_same": 0–1, "reason": "…"}</pre>
+            <p class="fn">The folder in the path <b>is the identity</b>: the model could read the answer.</p>
+          </div>
+          <div class="frag fbox anon">
+            <p class="ft">Anonymized: copies under random names</p>
+            <p class="path big">data/anon/3f9c1e0a7b2d4e56.jpg</p>
+            <div class="res"><b>AUC 0.997 → 0.50</b><span>accuracy 0.52 · median p_same 0.25 for same <i>and</i> different · the earlier 0.90 / 0.90 / 1.00 had the same leak</span></div>
+            <div class="ex"><img src="img/dead_vlm.jpg" alt="Two different lynxes that Opus rated 62% likely to be the same animal"><p>two <b>different</b> lynxes → Opus: <b>62 %</b> same</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="dv frag">
+        <h3 class="dh">Hand-crafted patterns</h3>
+        <img class="hc" src="img/dead_spots.jpg" alt="Salamander with detected yellow spots joined into triangles">
+        <ul class="pts dl">
+          <li><span>Salamander</span><div>spots by colour → <b>triangles</b> AUC <b>0.58</b>, <b>spot shapes</b> AUC <b>0.74</b> (MiewID 0.75)</div></li>
+          <li><span>Lynx</span><div>flank aligned to a canonical pose: AUC <b>0.50</b> (chance)</div></li>
+          <li><span>Protocol</span><div>100 same / 100 different pairs</div></li>
+          <li><span>Outcome</span><div>spot signal is real → <b>RootSIFT + RANSAC</b> on spots</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide text" data-i="11">
+  <div class="col wide">
+    <p class="kicker">Lessons learned</p>
+    <h2>What I take away</h2>
+    <div class="cols3 lessons">
+      <div style="--acc:#6fe7ff"><h3>Now I can</h3><ul class="pts">
+        <li>go beyond embedding + threshold: <b>local matches + geometry</b> where embeddings fail</li>
+        <li>fine-tune a model (ArcFace) and <b>mix</b> it with the original</li>
+      </ul></div>
+      <div style="--acc:#ffb400"><h3>Next time</h3><ul class="pts">
+        <li>try classic <b>SIFT + RANSAC</b> early, before deep matchers</li>
+      </ul></div>
+      <div style="--acc:#ff5a4f"><h3>Underestimated</h3><ul class="pts">
+        <li><b>leaks in hidden inputs</b>: the VLM read the identity from the file path</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<p class="hint" id="hint">Arrows or space: next slide · F: full screen</p>
+<nav class="nav" aria-label="Slides">
+  <div class="dots" id="dots"></div>
+  <button id="prev" type="button" aria-label="Previous slide">‹</button>
+  <button id="next" type="button" aria-label="Next slide">›</button>
+  <button id="fs" type="button" aria-label="Full screen">⛶</button>
+</nav>
+<p class="load" id="load">Loading map…</p>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+// which side holds the main text (m), the figures (a) or the photos (x) on each slide; W = one column across the width
+const SL = [{W: 1}, {W: 1}, {L: 'm', R: 'x'}, {W: 1}, {L: 'm', R: 'a'}, {L: 'a', R: 'm'}, {L: 'm'}, {L: 'a', R: 'm'}, {L: 'm'}, {W: 1}, {W: 1}, {W: 1}];
+// position of each slide in the 3D story (0 all species … 4 pair detail); the scene is hidden before slide MAP and after it ends
+const SCN = [0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 4, 4], MAP = 4, DETAIL = 8;
+const N = SL.length, SP_COL = ['#ffb400', '#ff5a4f', '#2fd08a', '#5b93ff'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const ease = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const num = (x, d = 2) => x.toFixed(d);
+const enDate = s => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const days = (a, b) => Math.round(Math.abs(Date.parse(b) - Date.parse(a)) / 864e5);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const TAN = Math.tan(25 * Math.PI / 180);
+
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b0f14');
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 300);
+
+let s = 0, u = 0, anim = null, target = 0, D = null, selPair = 0, pairOrder = [], matchT0 = 0;
+let az = 0.6, drag = null, keys = [], X = 1;
+const L = {}, T2 = new THREE.Vector3(), base3D = [], crown = [];
+
+const ptMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, vertexColors: true,
+  uniforms: {m: {value: 0}, f: {value: 0}, h: {value: 0}, X: {value: 1}, T: {value: new THREE.Vector3()}, scale: {value: 1}},  // X = crown radius
+  vertexShader: `attribute vec3 pos2; attribute vec3 col2; attribute vec3 pos3; attribute float kind; attribute vec2 sz;
+    uniform float m, f, h, X, scale; uniform vec3 T; varying vec3 vC; varying float vA;
+    void main(){
+      bool mem = kind > 1.5;
+      vec3 p = mix(position, pos2, m);
+      if (mem) p = mix(p, T + pos3 * X, h);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      float a = kind < 0.5 ? mix(1.0, 0.035, m) : (mem ? 1.0 - 0.8 * h : mix(1.0, 0.28, f));
+      vA = a * smoothstep(0.3, 1.4, -mv.z);
+      vC = mix(color, col2, m) * (mem ? 1.0 + 0.3 * f : 1.0);
+      float s = mix(sz.x, sz.y, m) * (mem ? 1.0 + 0.8 * f : 1.0);
+      gl_PointSize = min(s * scale * (30.0 / -mv.z), (mem ? 40.0 : 24.0) * scale);
+      gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5);
+    if (d > 0.5) discard; float a = smoothstep(0.5, 0.3, d) * vA;
+    gl_FragColor = vec4(vC + 0.35 * smoothstep(0.25, 0.0, d), a); }`
+});
+const lineMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, vertexColors: true,
+  uniforms: {m: {value: 0}, f: {value: 0}, h: {value: 0}, X: {value: 1}, T: {value: new THREE.Vector3()}},
+  vertexShader: `attribute float mem; attribute vec3 pos3; uniform float m, f, h, X; uniform vec3 T; varying vec3 vC; varying float vA;
+    void main(){ vec3 p = position; if (mem > 0.5) p = mix(p, T + pos3 * X, h);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0); vC = color;
+      vA = m * m * 0.5 * (mem > 0.5 ? 1.0 + f : mix(1.0, 0.08, f)) * smoothstep(0.3, 1.4, -mv.z);
+      gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying vec3 vC; varying float vA; void main(){ gl_FragColor = vec4(vC, vA); }`
+});
+
+function clusterColor(c, known, size){
+  if (size < 2) return new THREE.Color('#4c5a6b');
+  if (known) return new THREE.Color('#ff5a4f').offsetHSL(((c * 0.13) % 0.12) - 0.06, 0, 0);
+  return new THREE.Color().setHSL((c * 0.618034) % 1, 0.72, 0.62);
+}
+
+function build(){
+  const A = D.all, S = D.sal, ind = D.individual, n = A.points.length;
+  const memberSet = new Set(ind.members);
+  const salIdx = A.sp.map((sp, i) => A.species[sp] === 'SalamanderID2025' ? A.local[i] : -1);
+  const C = new THREE.Vector3(); let cn = 0;
+  A.points.forEach((p, i) => { if (salIdx[i] >= 0){ C.x += p[0] * 10; C.y += p[1] * 10; C.z += p[2] * 10; cn++; } });
+  C.divideScalar(cn);
+  const R = 5.2, size = new Map();
+  S.points.forEach(p => size.set(p[3], (size.get(p[3]) || 0) + 1));
+  const salPos = S.points.map(p => new THREE.Vector3(p[0], p[1], p[2]).multiplyScalar(R).add(C));
+  // the individual's points move onto a zig-zag crown around their centre, so photos never hide each other
+  ind.members.forEach(k => base3D.push(salPos[k]));
+  base3D.forEach(v => T2.add(v)); T2.divideScalar(base3D.length);
+  const nm = base3D.length, slot = new Map();
+  base3D.map((v, j) => [Math.atan2(v.z - T2.z, v.x - T2.x), j]).sort((a, b) => a[0] - b[0])
+    .forEach(([, j], r) => { const a = r * 2 * Math.PI / nm; slot.set(ind.members[j], new THREE.Vector3(Math.cos(a), (r % 2 ? 0.5 : -0.5), Math.sin(a))); });
+  crown.push(...ind.members.map(k => slot.get(k)));
+  const pos3 = new Float32Array(n * 3);
+  const pos = new Float32Array(n * 3), pos2 = new Float32Array(n * 3), col = new Float32Array(n * 3),
+        col2 = new Float32Array(n * 3), kind = new Float32Array(n), sz = new Float32Array(n * 2);
+  A.points.forEach((p, i) => {
+    const v = new THREE.Vector3(p[0] * 10, p[1] * 10, p[2] * 10), k = salIdx[i], c = new THREE.Color(SP_COL[A.sp[i]]);
+    pos.set([v.x, v.y, v.z], i * 3); col.set([c.r, c.g, c.b], i * 3);
+    if (k < 0){
+      const w = v.clone().sub(C).multiplyScalar(2.2).add(C);
+      pos2.set([w.x, w.y, w.z], i * 3); col2.set([c.r, c.g, c.b], i * 3); sz.set([7, 7], i * 2);
+    } else {
+      const sp = S.points[k], m = size.get(sp[3]), cc = clusterColor(sp[3], S.known[sp[3]], m);
+      pos2.set([salPos[k].x, salPos[k].y, salPos[k].z], i * 3); col2.set([cc.r, cc.g, cc.b], i * 3);
+      kind[i] = memberSet.has(k) ? 2 : 1; sz.set([7, m > 1 ? 4.4 : 3.2], i * 2);
+      if (slot.has(k)){ const u3 = slot.get(k); pos3.set([u3.x, u3.y, u3.z], i * 3); }
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('pos2', new THREE.BufferAttribute(pos2, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('col2', new THREE.BufferAttribute(col2, 3));
+  g.setAttribute('kind', new THREE.BufferAttribute(kind, 1)); g.setAttribute('pos3', new THREE.BufferAttribute(pos3, 3)); g.setAttribute('sz', new THREE.BufferAttribute(sz, 2));
+  scene.add(new THREE.Points(g, ptMat));
+
+  // one line from every photo of a predicted individual to the individual's centre
+  const cent = new Map();
+  S.points.forEach((p, k) => { if (size.get(p[3]) < 2) return; const e = cent.get(p[3]) || [new THREE.Vector3(), 0]; e[0].add(salPos[k]); e[1]++; cent.set(p[3], e); });
+  const lp = [], lc = [], lm = [], l3 = [];
+  S.points.forEach((p, k) => { const e = cent.get(p[3]); if (!e) return;
+    const c = e[0].clone().divideScalar(e[1]), cc = clusterColor(p[3], S.known[p[3]], e[1]), mm = memberSet.has(k) ? 1 : 0;
+    lp.push(salPos[k].x, salPos[k].y, salPos[k].z, c.x, c.y, c.z); lc.push(cc.r, cc.g, cc.b, cc.r, cc.g, cc.b); lm.push(mm, mm);
+    const u3 = slot.get(k) || {x: 0, y: 0, z: 0}; l3.push(u3.x, u3.y, u3.z, 0, 0, 0); });
+  const lg = new THREE.BufferGeometry();
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(lc, 3));
+  lg.setAttribute('mem', new THREE.Float32BufferAttribute(lm, 1)); lg.setAttribute('pos3', new THREE.Float32BufferAttribute(l3, 3));
+  scene.add(new THREE.LineSegments(lg, lineMat));
+
+  ptMat.uniforms.T.value.copy(T2); lineMat.uniforms.T.value.copy(T2);
+  const mc = S.points[ind.members[0]][3];
+  L.color = '#' + clusterColor(mc, S.known[mc], ind.members.length).getHexString();
+  keys = [
+    {t: new THREE.Vector3(), d: 25, e: 0.2, spin: 0.10},
+    {t: C.clone(), d: 13.5, e: 0.28, spin: 0.05},
+    {t: T2.clone(), d: 4.2, e: 0.32, spin: 0.10},
+    {t: T2.clone(), d: 4.2, e: 0.32, spin: 0},
+    {t: T2.clone(), d: 3.6, e: 0.32, spin: 0},
+  ];
+}
+
+// ---------- photos, edges and matches drawn over the scene ----------
+const photoEls = [], edgeEls = [];
+function buildOverlay(){
+  const ind = D.individual, ph = ind.photos;
+  ph.forEach(p => {
+    const d = document.createElement('div'); d.className = 'ph'; d.style.setProperty('--c', L.color);
+    const img = document.createElement('img'); img.src = p.src; img.alt = 'Salamander photo ' + enDate(p.date);
+    const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = enDate(p.date);
+    d.append(img, cap); $('photos').append(d); photoEls.push({d, cap, w: p.w, h: p.h});
+  });
+  ind.pairs.forEach((p, i) => {
+    const g = el('g'), line = el('line', {stroke: L.color, 'stroke-linecap': 'round', 'stroke-width': 1.4 + clamp((p.inliers - 15) / 22) * 5}),
+          hit = el('line', {class: 'hit'}), txt = el('text', {'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    txt.textContent = p.inliers;
+    hit.addEventListener('click', () => { if (Math.abs(s - (DETAIL - 1)) < 0.1){ selPair = i; showPair(); go(DETAIL); } });
+    g.append(line, txt, hit); $('edges').append(g); edgeEls.push({g, line, hit, txt});
+  });
+  pairOrder = ind.pairs.map((p, i) => i).sort((a, b) => ind.pairs[b].inliers - ind.pairs[a].inliers);
+  const far = pairOrder.filter(i => days(ph[ind.pairs[i].a].date, ph[ind.pairs[i].b].date) >= 300);
+  selPair = far.length ? far[0] : pairOrder[0];
+  const miews = ind.pairs.map(p => p.miew), inls = ind.pairs.map(p => p.inliers);
+  const first = ph[0].date, lastD = ph[ph.length - 1].date;
+  $('ind-span').textContent = `${Math.round(days(first, lastD) / 30.44)} months`;
+  $('ind-dates').textContent = `${enDate(first)} – ${enDate(lastD)}`;
+  $('a-pairs').textContent = `${inls.filter(v => v >= 15).length} / ${inls.length}`;
+  $('a-range').textContent = `pairs with ≥ 15 matches (${Math.min(...inls)}–${Math.max(...inls)})`;
+  $('a-miew').textContent = `${num(Math.min(...miews))}–${num(Math.max(...miews))}`;
+  $('a-old').textContent = `${ind.old_clusters} → 1`;
+  showPair();
+}
+
+function showPair(){
+  const ind = D.individual, p = ind.pairs[selPair], a = ind.photos[p.a], b = ind.photos[p.b];
+  $('p-dates').textContent = `${enDate(a.date)} → ${enDate(b.date)}`;
+  $('p-inl').textContent = `${p.inliers} / ${p.putative}`;
+  $('p-days').textContent = days(a.date, b.date);
+  $('p-miew').textContent = num(p.miew);
+  const svg = $('matches'); svg.replaceChildren();
+  p.m.forEach(m => {
+    const g = el('g', {opacity: 0});
+    g.append(el('line', m[4] ? {stroke: '#6fe7ff', 'stroke-width': 1.8} : {stroke: 'rgba(255,90,79,.55)', 'stroke-width': 1}));
+    if (m[4]) g.append(el('circle', {r: 4, fill: 'none', stroke: '#6fe7ff', 'stroke-width': 1.8}), el('circle', {r: 4, fill: 'none', stroke: '#6fe7ff', 'stroke-width': 1.8}));
+    svg.append(g);
+  });
+  matchT0 = performance.now();
+}
+function cyclePair(dir){ const k = pairOrder.indexOf(selPair); selPair = pairOrder[(k + dir + pairOrder.length) % pairOrder.length]; showPair(); }
+
+// free area between the text columns of slide i
+function region(i){
+  const {W, H, narrow} = L;
+  if (narrow){ const r = {x: 12, y: 12, w: W - 24, h: H * 0.52 - 24}; return {...r, cx: r.x + r.w / 2, cy: r.y + r.h / 2}; }
+  const g = clamp(W * 0.03, 24, 56), mw = clamp(W * 0.32, 340, 580), aw = clamp(W * 0.22, 240, 400);
+  const side = c => c === 'm' ? mw : c === 'a' ? aw : 0, sl = SL[i];
+  const x0 = g + side(sl.L) + (sl.L ? 40 : 0), x1 = W - g - side(sl.R) - (sl.R ? 40 : 56);
+  const r = {x: x0, y: 36, w: x1 - x0, h: H - 116};
+  return {...r, cx: r.x + r.w / 2, cy: r.y + r.h / 2};
+}
+
+function resize(){
+  const W = innerWidth, H = innerHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  Object.assign(L, {W, H, narrow: W <= 760 || W <= H});
+  L.reg = SL.map((_, i) => region(i));
+  ptMat.uniforms.scale.value = Math.min(W, H * 1.4) / 900 * renderer.getPixelRatio();
+}
+addEventListener('resize', resize);
+
+function camAt(x){
+  const i = Math.min(keys.length - 2, Math.floor(x)), t = sm(x - i), a = keys[i], b = keys[i + 1];
+  return {t: a.t.clone().lerp(b.t, t), d: Math.exp(lerp(Math.log(a.d), Math.log(b.d), t)), e: lerp(a.e, b.e, t), spin: lerp(a.spin, b.spin, t)};
+}
+function regAt(x){
+  const i = Math.min(N - 2, Math.floor(x)), t = sm(x - i), a = L.reg[Math.max(i, MAP)], b = L.reg[Math.max(i + 1, MAP)];
+  return {cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t)};
+}
+
+const proj = new THREE.Vector3(), tmp = new THREE.Vector3();
+function member3D(k, h){ return tmp.copy(crown[k]).multiplyScalar(X).add(T2).sub(base3D[k]).multiplyScalar(h).add(base3D[k]); }
+function toScreen(v){ proj.copy(v).project(camera); return [(proj.x + 1) / 2 * L.W, (1 - proj.y) / 2 * L.H]; }
+
+function overlay(h){
+  const ind = D.individual, n = ind.photos.length, r3 = L.reg[DETAIL - 2], r4 = L.reg[DETAIL - 1], r5 = L.reg[DETAIL];
+  const q = ease(clamp((u - 1.4) / 0.6)), g4 = ease(clamp(u - 2)), d = ease(clamp(u - 3)), out = 1 - sm((s - DETAIL) / 0.45);
+  const fade = sm((g4 - 0.55) / 0.45) * (1 - sm(d * 2.5));
+  const Rr = Math.min(r4.w, r4.h) * (L.narrow ? 0.38 : 0.37), P = Rr * 0.56, P3 = Math.min(r3.w, r3.h) * 0.2;
+  const ring = Array.from({length: n}, (_, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / n; return [r4.cx + Rr * Math.cos(a), r4.cy + Rr * Math.sin(a)]; });
+  const pr = ind.pairs[selPair], [ia, ib] = ring[pr.a][0] <= ring[pr.b][0] ? [pr.a, pr.b] : [pr.b, pr.a];
+  const gap = 28, bw = (r5.w - gap) / 2;
+  const big = k => { const e = photoEls[k], sc = Math.min(bw / e.w, r5.h * 0.94 / e.h), w = e.w * sc, h2 = e.h * sc;
+    return [k === ia ? r5.x + bw - w / 2 : r5.x + bw + gap + w / 2, r5.cy, w, h2]; };
+  const cur = [];
+  photoEls.forEach((e, k) => {
+    const v = member3D(k, h), depth = camera.position.distanceTo(v), [sx, sy] = toScreen(v);
+    const w3 = P3 * keys[2].d / depth;
+    let x = lerp(sx, ring[k][0], g4), y = lerp(sy, ring[k][1], g4), w = lerp(lerp(16, w3, q), P, g4), hh = w, o = clamp(q * 3);
+    if (k === ia || k === ib){ const [bx, by, bw2, bh] = big(k); x = lerp(x, bx, d); y = lerp(y, by, d); w = lerp(w, bw2, d); hh = lerp(hh, bh, d); }
+    else o *= 1 - sm(d * 2);
+    o *= out;
+    cur.push([x, y, w, hh]);
+    e.d.style.opacity = o; e.d.style.width = w + 'px'; e.d.style.height = hh + 'px';
+    e.d.style.transform = `translate(${x - w / 2}px,${y - hh / 2}px)`;
+    e.d.style.zIndex = 1000 - Math.round(depth * 50);
+    e.cap.style.opacity = q * (1 - d);
+  });
+  ind.pairs.forEach((p, i) => {
+    const E = edgeEls[i], [x1, y1] = cur[p.a], [x2, y2] = cur[p.b], t = n === 6 && p.b - p.a === 3 ? 0.35 : 0.5;
+    for (const ln of [E.line, E.hit]){ ln.setAttribute('x1', x1); ln.setAttribute('y1', y1); ln.setAttribute('x2', x2); ln.setAttribute('y2', y2); }
+    E.txt.setAttribute('x', lerp(x1, x2, t)); E.txt.setAttribute('y', lerp(y1, y2, t));
+    E.g.setAttribute('opacity', fade * (i === selPair ? 1 : 0.85));
+    E.line.setAttribute('stroke', i === selPair ? '#ffffff' : L.color);
+    E.hit.style.pointerEvents = fade > 0.9 ? 'stroke' : 'none';
+  });
+  const mp = sm((u - 3.75) / 0.25) * clamp((performance.now() - matchT0) / 700);
+  const rect = R => [R[0] - R[2] / 2, R[1] - R[3] / 2, R[2], R[3]], ra = rect(cur[pr.a]), rb = rect(cur[pr.b]);
+  [...$('matches').children].forEach((g, j) => {
+    const m = pr.m[j], x1 = ra[0] + m[0] * ra[2], y1 = ra[1] + m[1] * ra[3], x2 = rb[0] + m[2] * rb[2], y2 = rb[1] + m[3] * rb[3];
+    const tj = clamp(mp * 1.6 - (j / pr.m.length) * 0.6), ex = lerp(x1, x2, tj), ey = lerp(y1, y2, tj);
+    g.setAttribute('opacity', tj > 0 ? out : 0);
+    const [line, c1, c2] = g.children;
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1); line.setAttribute('x2', ex); line.setAttribute('y2', ey);
+    if (c1){ c1.setAttribute('cx', x1); c1.setAttribute('cy', y1); c2.setAttribute('cx', x2); c2.setAttribute('cy', y2); c2.setAttribute('opacity', tj >= 1 ? 1 : 0); }
+  });
+}
+
+const slides = [...document.querySelectorAll('.slide')];
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (anim){ const p = clamp((now - anim.t0) / anim.dur); s = lerp(anim.from, anim.to, ease(p)); if (p >= 1) anim = null; }
+  let sl = 0, sr = 0;
+  slides.forEach((t, i) => {
+    const o = clamp(1 - Math.abs(s - i) * 2.2), dir = SL[i].L === 'm' ? -1 : 1;
+    t.style.opacity = o;
+    t.style.transform = L.narrow ? `translateY(${(s - i) * -20}px)` : `translateX(${Math.abs(s - i) * 40 * dir}px)`;
+    t.classList.toggle('on', o > 0.6);
+    if (i >= MAP && SL[i].L) sl = Math.max(sl, o);
+    if (i >= MAP && SL[i].R) sr = Math.max(sr, o);
+  });
+  $('scl').style.opacity = sl; $('scr').style.opacity = sr;
+  if (D){
+    const k = Math.min(N - 2, Math.floor(s)); u = lerp(SCN[k], SCN[k + 1], s - k);
+    const c = camAt(u), rg = regAt(s), h = sm((u - 1.4) / 0.6), r3 = L.reg[DETAIL - 2];
+    if (!drag && !reduce) az += dt * c.spin;
+    camera.position.set(c.t.x + c.d * Math.cos(c.e) * Math.sin(az), c.t.y + c.d * Math.sin(c.e), c.t.z + c.d * Math.cos(c.e) * Math.cos(az));
+    camera.lookAt(c.t);
+    camera.setViewOffset(L.W, L.H, -(rg.cx - L.W / 2), -(rg.cy - L.H / 2), L.W, L.H);
+    camera.updateMatrixWorld();
+    // crown radius in world units so that the photos fill the free area of the individual's slide
+    X = Math.min(r3.w, r3.h) * 0.38 * 2 * keys[2].d * TAN / L.H;
+    for (const mat of [ptMat, lineMat]){ const U = mat.uniforms; U.m.value = sm(u); U.f.value = sm(u - 1); U.h.value = h; U.X.value = X; }
+    // the scene appears on the species map and leaves from the links slide on
+    canvas.style.opacity = sm(s - (MAP - 1)) * (1 - sm((u - 2) / 0.8));
+    renderer.render(scene, camera);
+    overlay(h);
+  }
+  requestAnimationFrame(frame);
+}
+
+// in-slide steps: elements with class "frag" appear one per click before the deck moves on
+let fragN = 0;
+const frags = i => [...document.querySelectorAll(`.slide[data-i="${i}"] .frag`)];
+const showFrags = (i, n) => { fragN = n; frags(i).forEach((f, k) => f.classList.toggle('in', k < n)); };
+function step(d){
+  const f = frags(target);
+  if (d > 0 && fragN < f.length) return showFrags(target, fragN + 1);
+  if (d < 0 && fragN > 0) return showFrags(target, fragN - 1);
+  go(target + d, d < 0);
+}
+function go(i, back){
+  i = clamp(Math.round(i), 0, N - 1);
+  if (i !== target) showFrags(i, back ? frags(i).length : 0);
+  const dist = Math.abs(i - s), dur = reduce ? 1 : 2400 * Math.sqrt(dist);
+  anim = dist < 1e-3 ? null : {from: s, to: i, t0: performance.now(), dur};
+  if (i === DETAIL) matchT0 = performance.now() + dur * 0.6;
+  target = i;
+  document.querySelectorAll('#dots button').forEach((b, k) => b.setAttribute('aria-current', k === i));
+  try { history.replaceState(null, '', '#slide-' + (i + 1)); } catch (e) {}
+  if (i > 0) $('hint').style.opacity = 0;
+}
+$('dots').innerHTML = SL.map((_, k) => `<button type="button" aria-label="Slide ${k + 1}" aria-current="${k === 0}"></button>`).join('');
+document.querySelectorAll('#dots button').forEach((b, k) => b.onclick = () => go(k));
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('pprev').onclick = () => cyclePair(-1);
+$('pnext').onclick = () => cyclePair(1);
+const fullscreen = () => { try { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); } catch (e) {} };
+$('fs').onclick = fullscreen;
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)){ e.preventDefault(); step(1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)){ e.preventDefault(); step(-1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(N - 1);
+  else if (e.key === 'f' || e.key === 'F') fullscreen();
+});
+canvas.addEventListener('pointerdown', e => { drag = {x: e.clientX, az}; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (drag) az = drag.az - (e.clientX - drag.x) * 0.006; });
+canvas.addEventListener('pointerup', () => { drag = null; });
+const fromHash = () => { const k = /^#slide-(\d+)$/.exec(location.hash); return k ? clamp(+k[1] - 1, 0, N - 1) : 0; };
+addEventListener('hashchange', () => { const k = fromHash(); if (k !== target) go(k); });
+
+// fit: on a smaller screen (laptop) shrink each text column's content with CSS zoom until it fits whole
+if (new URLSearchParams(location.search).has('print')) document.documentElement.classList.add('print');
+const narrow = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
+function fitCols(){
+  document.querySelectorAll('.col').forEach(c => {
+    const kids = [...c.children];
+    kids.forEach(k => k.style.zoom = '');
+    if (narrow.matches) return;
+    let z = 1;
+    for (let n = 0; n < 6; n++){
+      const r = Math.min(c.clientHeight / c.scrollHeight, c.clientWidth / c.scrollWidth);
+      if (r >= 0.999) break;
+      z *= r * 0.99;
+      kids.forEach(k => k.style.zoom = z);
+    }
+  });
+}
+let fitQ = 0;
+const fitSoon = () => { cancelAnimationFrame(fitQ); fitQ = requestAnimationFrame(fitCols); };
+addEventListener('resize', fitSoon);
+addEventListener('load', fitSoon);
+document.querySelectorAll('.slide img').forEach(im => im.complete || im.addEventListener('load', fitSoon));
+if (document.fonts) document.fonts.ready.then(fitSoon);
+fitCols();
+
+resize();
+requestAnimationFrame(frame);
+const inline = document.getElementById('deck-data');  // embedded copy: works when opened straight from disk
+(inline ? Promise.resolve(JSON.parse(inline.textContent)) : fetch('deck.json').then(r => r.json())).then(j => {
+  D = j; build(); buildOverlay(); $('load').hidden = true;
+  const S = D.sal, size = new Map(); S.points.forEach(p => size.set(p[3], (size.get(p[3]) || 0) + 1));
+  $('f-cl').textContent = S.clusters;
+  $('f-single').textContent = [...size.values()].filter(v => v === 1).length;
+  const k = fromHash(); if (k){ s = k; go(k); }
+}).catch(() => { $('load').textContent = 'The data failed to load.'; });
+}
+</script>
+</body>
+</html>

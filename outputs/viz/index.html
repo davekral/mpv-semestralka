@@ -1,0 +1,252 @@
+<title>AnimalCLEF26 mapa shluků</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technická vizualizace výsledků semestrálky, ukazuje se na prezentaci
+   IDEA hvězdná mapa: každý snímek je hvězda, každý jedinec souhvězdí spojené čarami do středu
+   PICTURE celoplošná 3D scéna t-SNE rozložení testovacích snímků, barva = předpovězený shluk
+   COLOUR noční modročerná #0b0f14, světlý inkoust, barva druhu jako akcent (jantar, červená, zelená, modrá)
+   TYPE Figtree 800 nadpisy + Figtree text
+   LAYOUT laptop: scéna vlevo přes celou výšku, panel 340 px vpravo; telefon: scéna 62svh nahoře, panel pod ní */
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#111821;--ink:#e8edf2;--mute:#97a3b2;--rule:#223040;--acc:#ffb400}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100%}
+.stage{position:relative;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.title{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px));pointer-events:none}
+.title h1{margin:0;font-weight:800;font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-.02em}
+.title p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:46ch}
+.tools{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;color:var(--ink);background:rgba(17,24,33,.85);border:1px solid var(--rule);border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.panel{background:var(--panel);border-left:1px solid var(--rule);overflow-y:auto;padding:20px 20px max(20px,env(safe-area-inset-bottom,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.tabs button{text-align:left;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.tabs button.all{grid-column:1/-1}
+.tabs button i{width:10px;height:10px;border-radius:50%;flex:none}
+.tabs button[aria-pressed=true]{background:#18222e}
+h2{font-size:22px;font-weight:800;margin:0 0 2px;letter-spacing:-.01em}
+.latin{color:var(--mute);font-size:14px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.stat{padding:10px 0;border-bottom:1px solid var(--rule)}
+.stat:nth-child(odd){padding-right:10px;border-right:1px solid var(--rule)}
+.stat:nth-child(even){padding-left:10px}
+.stat b{display:block;font-size:24px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.method{font-size:14px;color:var(--mute);margin:14px 0 18px}
+.method b{color:var(--ink);font-weight:600}
+h3{font-size:15px;margin:0 0 8px;font-weight:800}
+.legend{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%;flex:none}
+.sel{border-top:1px solid var(--rule);padding-top:14px}
+.sel p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.th{aspect-ratio:1;border-radius:6px;background-repeat:no-repeat;border:1px solid var(--rule);position:relative}
+.th small{position:absolute;left:3px;bottom:2px;font-size:11px;background:rgba(0,0,0,.6);padding:0 3px;border-radius:3px}
+.tip{position:absolute;pointer-events:none;background:rgba(11,15,20,.94);border:1px solid var(--rule);border-radius:8px;padding:6px;display:flex;gap:8px;align-items:center;font-size:13px;z-index:2}
+.tip .th{width:72px;flex:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+@media(max-width:760px){.tabs button.all{grid-column:auto}body{overflow:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:62svh}.panel{border-left:0;border-top:1px solid var(--rule);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:13px;padding:8px 6px}.tabs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+</style>
+
+<div class="app">
+  <div class="stage">
+    <canvas id="gl"></canvas>
+    <div class="load" id="load">Načítám data…</div>
+    <div class="title">
+      <h1>Mapa shluků</h1>
+      <p>Každý bod je testovací snímek rozložený t-SNE: u jednotlivých druhů podle podobnosti, na které pipeline shlukuje, u všech druhů podle společného MiewID. Čáry do středu = jeden předpovězený jedinec.</p>
+    </div>
+    <div class="tools">
+      <button id="spin" aria-pressed="true">Otáčení</button>
+      <button id="singles" aria-pressed="true">Samostatné snímky</button>
+      <button id="colors" aria-pressed="false">Barvy shluků</button>
+      <button id="reset">Zrušit výběr</button>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <aside class="panel">
+    <div class="tabs" id="tabs"></div>
+    <h2 id="name"></h2>
+    <p class="latin" id="latin"></p>
+    <div class="stats" id="stats"></div>
+    <p class="method" id="method"></p>
+    <h3>Jak číst mapu</h3>
+    <div class="legend" id="legend"></div>
+    <div class="sel" id="sel"><h3>Vybraný shluk</h3><p>Najeďte na bod pro náhled, kliknutím vyberete celý shluk.</p></div>
+  </aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const SPECIES = {
+  ALL: {name:'Všechny druhy', latin:'společný prostor MiewID · druhy se oddělí samy', color:'#e8edf2', kaggle:'~0,56', kaggleNote:'odhad pro Kaggle',
+    method:'Rozložení ze <b>společného deskriptoru MiewID</b> pro všechny snímky, barva = druh. Shluky jsou ale počítané zvlášť pro každý druh jeho vlastní metodou, proto můžou být v tomto prostoru roztažené.'},
+  LynxID2025: {name:'Rys ostrovid', latin:'Lynx lynx · fotopasti, segmentované', color:'#ffb400', kaggle:'0,49', kaggleNote:'lokální ARI (Kaggle čeká)',
+    method:'<b>MiewID + ALIKED / LightGlue</b>: lokální shody (MAGSAC inliery) pro 50 nejbližších kandidátů každého snímku, ukotvení k jedincům z trainu a průměrová HAC.'},
+  SalamanderID2025: {name:'Mlok skvrnitý', latin:'Salamandra salamandra · shora a detail hlavy', color:'#ff5a4f', kaggle:'0,52', kaggleNote:'lokální ARI (Kaggle čeká)',
+    method:'<b>RootSIFT na žlutých skvrnách + RANSAC</b> pro všechny páry se stejným pohledem, kombinace s MiewID invariantním k otočení.'},
+  SeaTurtleID2022: {name:'Kareta obecná', latin:'Caretta caretta · hlava', color:'#2fd08a', kaggle:'~0,67', kaggleNote:'odhad pro Kaggle',
+    method:'<b>MegaDescriptor + MiewID</b> (0,25 : 0,75) s bonusem za snímky ze stejného dne, HAC bez ukotvení.'},
+  TexasHornedLizards: {name:'Ropucha rohatá', latin:'Phrynosoma cornutum · břicho', color:'#5b93ff', kaggle:'~0,85', kaggleNote:'odhad bez labelů',
+    method:'<b>RootSIFT na břiše + RANSAC</b> pro všech 37 tisíc párů, jedinci = komponenty grafu s ≥ 12 shodami (práh ze zrcadlového testu).'}
+};
+
+const canvas = document.getElementById('gl'), stage = canvas.parentElement, tip = document.getElementById('tip');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b0f14');
+scene.fog = new THREE.FogExp2('#0b0f14', 0.035);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+camera.position.set(0, 4, 24);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed = 0.6;
+const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.25;
+const mouse = new THREE.Vector2(-9, -9);
+
+const material = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, vertexColors:true,
+  uniforms:{scale:{value:1}},
+  vertexShader:`attribute float size; attribute float alpha; varying vec3 vC; varying float vA;
+    uniform float scale; void main(){ vC=color; vA=alpha; vec4 mv=modelViewMatrix*vec4(position,1.0);
+    gl_PointSize=size*scale*(30.0/-mv.z); gl_Position=projectionMatrix*mv; }`,
+  fragmentShader:`varying vec3 vC; varying float vA; void main(){ float d=length(gl_PointCoord-0.5);
+    if(d>0.5) discard; float a=smoothstep(0.5,0.32,d)*vA; vec3 c=vC+0.35*smoothstep(0.25,0.0,d); gl_FragColor=vec4(c,a); }`
+});
+
+let data = null, cur = null, points = null, lines = null, sel = -1, showSingles = true, clusterColors = false;
+const group = new THREE.Group(); scene.add(group);
+
+function clusterColor(c, known, size, accent){
+  if (size < 2) return new THREE.Color('#3a4656');
+  if (known) return new THREE.Color(accent).offsetHSL(((c*0.13)%0.12)-0.06, 0, 0);
+  return new THREE.Color().setHSL((c*0.618034)%1, 0.72, 0.62);
+}
+
+function build(ds){
+  cur = ds; sel = -1;
+  const d = data[ds], sp = SPECIES[ds];
+  group.clear();
+  const n = d.points.length, size = new Map();
+  d.points.forEach(p => size.set(p[3], (size.get(p[3])||0)+1));
+  const pos = new Float32Array(n*3), col = new Float32Array(n*3), sz = new Float32Array(n), al = new Float32Array(n);
+  const cent = new Map();
+  d.points.forEach((p,i) => {
+    pos.set([p[0]*10, p[1]*10, p[2]*10], i*3);
+    const s = size.get(p[3]);
+    const c = ds === 'ALL' && !clusterColors
+      ? new THREE.Color(SPECIES[d.species[d.sp[i]]].color).multiplyScalar(s > 1 ? 1 : 0.55)
+      : clusterColor(p[3], d.known[p[3]], s, ds === 'ALL' ? SPECIES[d.species[d.sp[i]]].color : sp.color);
+    col.set([c.r,c.g,c.b], i*3); sz[i] = s>1 ? 7+Math.min(s,20)*0.35 : 5; al[i] = 1;
+    if (s>1){ const e = cent.get(p[3]) || [0,0,0,0]; e[0]+=pos[i*3]; e[1]+=pos[i*3+1]; e[2]+=pos[i*3+2]; e[3]++; cent.set(p[3], e); }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('color', new THREE.BufferAttribute(col,3));
+  g.setAttribute('size', new THREE.BufferAttribute(sz,1)); g.setAttribute('alpha', new THREE.BufferAttribute(al,1));
+  points = new THREE.Points(g, material); group.add(points);
+  const lp = [], lc = [];
+  d.points.forEach((p,i) => { const e = cent.get(p[3]); if (!e) return;
+    lp.push(pos[i*3],pos[i*3+1],pos[i*3+2], e[0]/e[3],e[1]/e[3],e[2]/e[3]);
+    lc.push(col[i*3],col[i*3+1],col[i*3+2], col[i*3],col[i*3+1],col[i*3+2]); });
+  const lg = new THREE.BufferGeometry();
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(lp,3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(lc,3));
+  lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:0.45, depthWrite:false}));
+  lines.userData.base = Float32Array.from(lc); group.add(lines);
+  document.documentElement.style.setProperty('--acc', sp.color);
+  document.getElementById('name').textContent = sp.name;
+  document.getElementById('latin').textContent = sp.latin;
+  document.getElementById('method').innerHTML = sp.method;
+  document.getElementById('legend').innerHTML = ds === 'ALL' && !clusterColors
+    ? d.species.map(k => `<div><i style="background:${SPECIES[k].color}"></i>${SPECIES[k].name}</div>`).join('') + '<div>tmavší bod = snímek, který zůstal sám</div>'
+    : `<div><i style="background:${ds === 'ALL' ? '#ffb400' : sp.color}"></i>shluk ukotvený ke známému jedinci z trainu</div><div><i style="background:#5bc0ff"></i>nově objevený jedinec (barva podle shluku)</div><div><i style="background:#3a4656"></i>snímek, který zůstal sám</div>`;
+  const stats = [[d.n.toLocaleString('cs-CZ'),'testovacích snímků'],[d.clusters,'předpovězených jedinců'],[d.true_population,'skutečně jedinců (článek)'],[sp.kaggle, sp.kaggleNote]];
+  document.getElementById('stats').innerHTML = stats.map(([v,l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ds === ds));
+  resetSel(); applyAlpha();
+}
+
+function thumb(i, label){
+  const d = data[cur], ds = cur === 'ALL' ? d.species[d.sp[i]] : cur, k = cur === 'ALL' ? d.local[i] : i;
+  const T = d.thumb, c = k % d.cols, r = Math.floor(k / d.cols);
+  return `<div class="th" style="background-image:url('sprite_${ds}.jpg');background-position:-${c*T}px -${r*T}px;background-size:${d.cols*T}px auto;width:100%;max-width:${T}px">${label?`<small>${label}</small>`:''}</div>`;
+}
+
+function applyAlpha(){
+  if (!points) return;
+  const d = data[cur], al = points.geometry.attributes.alpha, size = new Map();
+  d.points.forEach(p => size.set(p[3], (size.get(p[3])||0)+1));
+  d.points.forEach((p,i) => {
+    let a = 1;
+    if (!showSingles && size.get(p[3]) < 2) a = 0;
+    if (sel >= 0) a = p[3] === sel ? 1 : a * 0.12;
+    al.array[i] = a; });
+  al.needsUpdate = true;
+  const lc = lines.geometry.attributes.color, base = lines.userData.base; let k = 0;
+  d.points.forEach(p => { if (size.get(p[3]) < 2) return;
+    const f = sel < 0 || p[3] === sel ? 1 : 0.08;
+    for (let j=0;j<6;j++) lc.array[k*6+j] = base[k*6+j]*f; k++; });
+  lc.needsUpdate = true;
+}
+
+function select(c){
+  sel = c; applyAlpha();
+  const d = data[cur], members = d.points.map((p,i)=>[p,i]).filter(([p]) => p[3]===c);
+  const kind = d.known[c] ? 'ukotvený ke známému jedinci z trainu' : (members.length>1 ? 'nově objevený jedinec' : 'samostatný snímek');
+  document.getElementById('sel').innerHTML = `<h3>Vybraný shluk · ${members.length} ${members.length===1?'snímek':members.length<5?'snímky':'snímků'}</h3><p>${kind}</p><div class="thumbs">${members.slice(0,48).map(([p,i]) => thumb(i, d.orientation[i])).join('')}</div>${members.length>48?`<p>… a dalších ${members.length-48}</p>`:''}`;
+}
+function resetSel(){ sel = -1; applyAlpha(); document.getElementById('sel').innerHTML = '<h3>Vybraný shluk</h3><p>Najeďte na bod pro náhled, kliknutím vyberete celý shluk.</p>'; }
+
+function pick(){
+  if (!points) return -1;
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObject(points).filter(h => points.geometry.attributes.alpha.array[h.index] > 0.5);
+  return hits.length ? hits[0].index : -1;
+}
+
+canvas.addEventListener('pointermove', e => {
+  const r = canvas.getBoundingClientRect();
+  mouse.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  const i = pick();
+  if (i < 0){ tip.hidden = true; canvas.style.cursor = 'grab'; return; }
+  const d = data[cur], c = d.points[i][3], n = d.points.filter(p => p[3]===c).length;
+  const spn = cur === 'ALL' ? SPECIES[d.species[d.sp[i]]].name + '<br>' : '';
+  tip.innerHTML = thumb(i) + `<div>${spn}snímek ${d.image_id[i]}<br>${d.orientation[i]||''}<br>shluk: ${n} ${n===1?'snímek':'snímků'}</div>`;
+  tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 220) + 'px';
+  tip.style.top = Math.min(e.clientY - r.top + 14, r.height - 100) + 'px';
+  tip.hidden = false; canvas.style.cursor = 'pointer';
+});
+canvas.addEventListener('click', () => { const i = pick(); if (i >= 0) select(data[cur].points[i][3]); });
+canvas.addEventListener('pointerdown', () => { controls.autoRotate = false; document.getElementById('spin').setAttribute('aria-pressed', false); });
+document.getElementById('spin').onclick = e => { controls.autoRotate = !controls.autoRotate; e.currentTarget.setAttribute('aria-pressed', controls.autoRotate); };
+document.getElementById('singles').onclick = e => { showSingles = !showSingles; e.currentTarget.setAttribute('aria-pressed', showSingles); applyAlpha(); };
+document.getElementById('reset').onclick = resetSel;
+document.getElementById('colors').onclick = e => { clusterColors = !clusterColors; e.currentTarget.setAttribute('aria-pressed', clusterColors); build(cur); };
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  material.uniforms.scale.value = h / 700 * renderer.getPixelRatio();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage);
+
+function loop(){ controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }
+
+fetch('data.json').then(r => r.json()).then(j => {
+  data = j;
+  document.getElementById('tabs').innerHTML = Object.keys(SPECIES).filter(k => data[k]).map(k =>
+    `<button data-ds="${k}" class="${k === 'ALL' ? 'all' : ''}" aria-pressed="false"><i style="background:${SPECIES[k].color}"></i><span>${SPECIES[k].name}</span></button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => build(b.dataset.ds));
+  document.getElementById('load').hidden = true;
+  resize(); build('ALL'); loop();
+}).catch(() => { document.getElementById('load').textContent = 'Data se nepodařilo načíst.'; });
+</script>

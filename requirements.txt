@@ -1,0 +1,18 @@
+# Tested with Python 3.12 on Windows 11, RTX 5070 (CUDA 12.8).
+# torch for RTX 50xx needs the CUDA 12.8 build, install it first:
+#   pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+# The quick mode of run.py (precomputed embeddings) only needs numpy, pandas, scipy and scikit-learn.
+torch
+torchvision
+timm==1.0.31
+transformers==4.57.6            # MiewID remote code breaks on transformers 5.x
+huggingface_hub==0.36.2
+scikit-learn==1.9.1
+scipy==1.18.1
+pandas==3.1.2
+numpy==2.5.4
+pillow
+opencv-python==5.1.0.95
+kornia==0.9.2
+lightglue @ git+https://github.com/cvg/LightGlue.git
+kaggle                          # only for downloading the competition data
