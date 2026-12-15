@@ -131,7 +131,7 @@ def compare():
     for ds, g in meta[meta.split == "test"].groupby("dataset"):
         ids = g.image_id.values
         print(f"  {ds:20s} ARI {adjusted_rand_score(ref.loc[ids], new.loc[ids]):.4f}")
-    same = (OUT / "submission.csv").read_bytes() == REFERENCE.read_bytes()
+    same = new.sort_index().equals(ref.sort_index())  # content, not bytes (git may change line endings)
     print("  identical file:", "YES" if same else "no (small differences are possible after recomputing on a GPU)")
 
 
