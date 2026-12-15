@@ -18,7 +18,7 @@ rozdělit do shluků tak, aby jeden shluk odpovídal jednomu jedinci. Počet jed
 
 | Část | Kde |
 |---|---|
-| **Prezentace** | [`presentation/slides.pdf`](presentation/slides.pdf) (PDF). Interaktivní verze je [`presentation/index.html`](presentation/index.html): stáhnout složku `presentation/`, otevřít v prohlížeči, šipky / mezerník, F = celá obrazovka. |
+| **Prezentace** | **Animovaná verze online: <https://claude.ai/artifact/8tPQ1cR8ZGnjbXJUC2QSjK>**. Stejná verze je i v [`presentation/index.html`](presentation/index.html): stáhnout složku `presentation/`, otevřít `index.html` v prohlížeči (potřebuje internet kvůli three.js). Ovládání: šipky nebo mezerník, F = celá obrazovka. Statická verze: [`presentation/slides.pdf`](presentation/slides.pdf). |
 | **Kód** | `src/` (pipeline), `kernels/01_features/` (globální embeddingy), `exp/` (experimenty a validace), `pristup2/` (slepé cesty: VLM, ručně navržené vzory) |
 | **Model** | tři dotrénované MiewID (`*.pt`) a předpočítané embeddingy v [GitHub Release v1.0](../../releases/tag/v1.0); `run.py` je stáhne sám |
 | **Výsledek** | `outputs/submission_v3.csv` (odevzdáno na Kaggle, 0.74257), parametry `outputs/params_v3.json` |
